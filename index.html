@@ -1558,10 +1558,22 @@
       lector.onload = async function(e) {
         const base64Data = e.target.result.split(',')[1];
         
+        const folioActual =
+          document.getElementById("pirFolio")?.value.trim() ||
+          document.getElementById("opFolio")?.value.trim() ||
+          document.getElementById("progFolio")?.value.trim() ||
+          document.getElementById("evVisitaNo")?.value.trim() ||
+          document.getElementById("nombreTitular")?.value.trim() ||
+          "Sin_Folio";
+
+        const tramiteActual =
+          document.getElementById("migajaTexto")?.textContent.trim() || "Tramite";
+
         const payload = {
           fileName: file.name,
           mimeType: file.type || 'application/octet-stream',
-          fileContent: base64Data
+          fileContent: base64Data,
+          folderName: `${tramiteActual} - ${folioActual}`
         };
 
         try {
@@ -1576,7 +1588,8 @@
           if (resultado.success) {
             btn.textContent = "✅ Subido";
             btn.style.background = "#16a34a"; // Verde éxito
-            linkResultado.innerHTML = `<a href="${resultado.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">Ver archivo en Drive</a>`;
+            const carpetaInfo = resultado.carpeta ? ` (Carpeta: ${resultado.carpeta})` : "";
+            linkResultado.innerHTML = `<a href="${resultado.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">Ver archivo en Drive</a>${carpetaInfo}`;
           } else {
             throw new Error(resultado.error || "Error desconocido");
           }
