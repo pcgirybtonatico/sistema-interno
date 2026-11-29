@@ -30,7 +30,7 @@
     }
 
     .contenedor {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--tarjeta);
       border-radius: 14px;
@@ -310,8 +310,14 @@
       gap: 12px;
     }
 
-    @media (max-width: 560px) {
-      .fila-2 { grid-template-columns: 1fr; }
+    .fila-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .fila-2, .fila-3 { grid-template-columns: 1fr; }
     }
 
     .campo {
@@ -327,6 +333,7 @@
 
     input[type="text"],
     input[type="tel"],
+    input[type="email"],
     input[type="date"],
     input[type="time"],
     input[type="number"],
@@ -415,6 +422,66 @@
       color: #9a3412;
       font-size: 12px;
       font-weight: bold;
+    }
+
+    .tabla-verif {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #fff;
+    }
+
+    .tabla-verif th,
+    .tabla-verif td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 6px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .tabla-verif th {
+      background: #f1f5f9;
+      color: var(--texto);
+      font-weight: bold;
+    }
+
+    .tabla-verif td.col-desc {
+      text-align: left;
+      font-weight: bold;
+      min-width: 170px;
+    }
+
+    .tabla-verif input[type="text"],
+    .tabla-verif input[type="number"],
+    .tabla-verif select {
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    .tabla-scroll {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .fundamento-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #334155;
+      margin-top: 10px;
+    }
+
+    .fundamento-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .fundamento-box li {
+      margin-bottom: 4px;
     }
 
     .drive-box {
@@ -590,7 +657,7 @@
 
     .texto-generado {
       width: 100%;
-      min-height: 220px;
+      min-height: 240px;
       background: #fff;
       border: 1px solid var(--borde);
       border-radius: 8px;
@@ -633,7 +700,7 @@
     <!-- VISTA 1: MENÚ GENERAL -->
     <div id="vistaMenu" class="cuerpo">
       <p class="menu-intro">
-        Selecciona el trámite o servicio que vas a atender. Los trámites activos (<strong>01</strong>, <strong>05</strong> y <strong>06</strong>) cuentan con formulario de recolección; las secciones en construcción muestran el aviso de <strong>Apoyo Técnico y Difusión Digital</strong>.
+        Selecciona el trámite o servicio que vas a atender. Los trámites activos (<strong>01</strong>, <strong>02</strong>, <strong>05</strong> y <strong>06</strong>) cuentan con formulario de recolección; las secciones en construcción muestran el aviso de <strong>Apoyo Técnico y Difusión Digital</strong>.
       </p>
 
       <div class="grid-tramites">
@@ -648,14 +715,14 @@
           </div>
         </button>
 
-        <button type="button" class="tramite-card" onclick="abrirEnConstruccion('2. Inspección y verificación de establecimientos', 'Visita para confirmar que tu lugar puede operar con seguridad; el dueño debe estar presente.')">
+        <button type="button" class="tramite-card activo-operativo" onclick="abrirEvaluacion02()">
           <div class="tramite-top">
             <span class="tramite-num">02</span>
-            <span class="badge-construccion">EN CONSTRUCCIÓN</span>
+            <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
             <h2 class="tramite-titulo">Inspección y verificación de establecimientos</h2>
-            <p class="tramite-desc">Visita para confirmar que tu lugar puede operar con seguridad, el dueño debe estar presente.</p>
+            <p class="tramite-desc">Formato de evaluación técnica oficial: datos del inmueble, señalización y medidas de seguridad, gas, extintores, firmas y fundamento legal.</p>
           </div>
         </button>
 
@@ -920,7 +987,331 @@
       </form>
     </div>
 
-    <!-- VISTA 3: MÓDULOS OPERATIVOS 05 Y 06 (EVENTOS MASIVOS / CURSOS, PLÁTICAS Y SIMULACROS) -->
+    <!-- VISTA 3A: FORMATO DE EVALUACIÓN TÉCNICA OFICIAL (02) -->
+    <div id="vistaEvaluacion02" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2>02. Inspección y verificación de establecimientos — Evaluación Técnica</h2>
+        <p>
+          Registra los datos antes de iniciar la evaluación. <strong>El responsable del inmueble debe estar presente durante la visita.</strong>
+        </p>
+      </div>
+
+      <form id="formEvaluacion02" onsubmit="event.preventDefault(); generarEvaluacion02();">
+        <!-- 1. DATOS GENERALES DEL INMUEBLE A EVALUAR -->
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos generales del inmueble a evaluar</div>
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="evVisitaNo">Visita No.</label>
+              <input type="text" id="evVisitaNo" placeholder="Ej. 001/2026" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="evFecha">Fecha (día/mes/año)</label>
+              <input type="date" id="evFecha" required>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="evResponsable">Nombre del responsable (presente durante la visita)</label>
+              <input type="text" id="evResponsable" placeholder="Ciudadano presente durante la visita de verificación" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="evSolicitante">Solicitante (persona física o moral)</label>
+              <input type="text" id="evSolicitante" placeholder="Quien ingresa la solicitud de verificación" required>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="evDenominacion">Denominación comercial</label>
+              <input type="text" id="evDenominacion" placeholder="Nombre del establecimiento o negocio" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="evCapacidad">Capacidad del inmueble (cupo máximo en hora pico)</label>
+              <input type="text" id="evCapacidad" placeholder="Ej. 45 personas">
+            </div>
+          </div>
+
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="evCalle">Calle</label>
+              <input type="text" id="evCalle" placeholder="Calle del inmueble">
+            </div>
+            <div class="campo">
+              <label class="etq" for="evColonia">Colonia o barrio</label>
+              <input type="text" id="evColonia" placeholder="Colonia, barrio o localidad">
+            </div>
+            <div class="campo">
+              <label class="etq" for="evDireccion">Dirección completa</label>
+              <input type="text" id="evDireccion" placeholder="Dirección / referencia en Tonatico" required>
+            </div>
+          </div>
+
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="evEmpleados">No. de empleados</label>
+              <input type="number" id="evEmpleados" min="0" placeholder="Ej. 8">
+            </div>
+            <div class="campo">
+              <label class="etq" for="evTelefonoFijo">Número de teléfono fijo / solicitante</label>
+              <input type="tel" id="evTelefonoFijo" placeholder="Ej. 7221234567">
+            </div>
+            <div class="campo">
+              <label class="etq" for="evHorario">Horario de atención</label>
+              <input type="text" id="evHorario" placeholder="Ej. Lun a Vie 09:00 - 18:00">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="etq" for="evCorreo">Correo electrónico</label>
+            <input type="email" id="evCorreo" placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+
+        <!-- 2. SEÑALIZACIÓN Y MEDIDAS DE SEGURIDAD EN CASO DE EMERGENCIA -->
+        <div class="seccion">
+          <div class="seccion-titulo">2. Señalización y medidas de seguridad en caso de emergencia</div>
+          <div class="tabla-scroll">
+            <table class="tabla-verif" id="tablaMedidas02">
+              <thead>
+                <tr>
+                  <th>Descripción / Señalamiento</th>
+                  <th>Aplica</th>
+                  <th>Cantidad</th>
+                  <th>Observaciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoMedidas02"></tbody>
+            </table>
+          </div>
+
+          <div class="fila-3" style="margin-top:12px;">
+            <div class="campo">
+              <label class="etq" for="evProgramaEsp">Programa Específico de Protección Civil (NTE-001-CGPC-2016)</label>
+              <select id="evProgramaEsp">
+                <option value="No">No</option>
+                <option value="Si">Sí</option>
+                <option value="En proceso">En proceso</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="evFechaProg">Fecha de elaboración del programa</label>
+              <input type="date" id="evFechaProg">
+            </div>
+            <div class="campo">
+              <label class="etq" for="evObsProg">Observaciones del programa</label>
+              <input type="text" id="evObsProg" placeholder="Notas sobre programa específico">
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ABASTECIMIENTO DE GAS Y COMBUSTIBLE -->
+        <div class="seccion">
+          <div class="seccion-titulo">3. Abastecimiento de gas y combustible</div>
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="gasTipo">Tipo (LP, estacionario, cilindro, etc.)</label>
+              <input type="text" id="gasTipo" placeholder="Ej. Cilindro 30 kg / Tanque estacionario">
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasCantidad">Cantidad</label>
+              <input type="number" id="gasCantidad" min="0" placeholder="Ej. 1">
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasFechaFab">Fecha de fabricación</label>
+              <input type="text" id="gasFechaFab" placeholder="Ej. 2022 o MM/AAAA">
+            </div>
+          </div>
+
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="gasUbicacion">Ubicación</label>
+              <input type="text" id="gasUbicacion" placeholder="Patio trasero, azotea, exterior...">
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasEstado">Estado físico</label>
+              <select id="gasEstado">
+                <option value="N/A">N/A</option>
+                <option value="Buen estado">Buen estado</option>
+                <option value="Regular">Regular</option>
+                <option value="Mal estado">Mal estado</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasLeyenda">Leyenda de identificación</label>
+              <select id="gasLeyenda">
+                <option value="N/A">N/A</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="gasVentilado">Ventilado</label>
+              <select id="gasVentilado">
+                <option value="N/A">N/A</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasRegulador">Regulador</label>
+              <select id="gasRegulador">
+                <option value="N/A">N/A</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasValvula">Válvula de cierre rápido</label>
+              <select id="gasValvula">
+                <option value="N/A">N/A</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="gasIgnicion">Retirado de fuente de ignición</label>
+              <select id="gasIgnicion">
+                <option value="N/A">N/A</option>
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="gasBocatoma">Bocatoma</label>
+              <input type="text" id="gasBocatoma" placeholder="Estado o ubicación de bocatoma">
+            </div>
+          </div>
+
+          <div class="campo" style="margin-bottom:0;">
+            <label class="etq" for="gasObservaciones">Observaciones de gas y combustible</label>
+            <input type="text" id="gasObservaciones" placeholder="Observaciones adicionales del sistema de gas">
+          </div>
+        </div>
+
+        <!-- 4. EQUIPO DE EXTINCIÓN DE INCENDIOS (EXTINTORES) -->
+        <div class="seccion">
+          <div class="seccion-titulo">4. Equipo de extinción de incendios (Extintores)</div>
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="extDesc">Descripción / Tipo</label>
+              <input type="text" id="extDesc" placeholder="Ej. PQS ABC">
+            </div>
+            <div class="campo">
+              <label class="etq" for="extCantidad">Cantidad</label>
+              <input type="number" id="extCantidad" min="0" placeholder="Ej. 2">
+            </div>
+            <div class="campo">
+              <label class="etq" for="extCapacidad">Capacidad</label>
+              <input type="text" id="extCapacidad" placeholder="Ej. 4.5 kg / 6 kg">
+            </div>
+          </div>
+
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="extContenido">Contenido</label>
+              <input type="text" id="extContenido" placeholder="Ej. Polvo químico seco">
+            </div>
+            <div class="campo">
+              <label class="etq" for="extRecarga">Recarga / Última recarga</label>
+              <input type="text" id="extRecarga" placeholder="Ej. Vigente / Fecha">
+            </div>
+            <div class="campo">
+              <label class="etq" for="extVigencia">Vigencia</label>
+              <input type="text" id="extVigencia" placeholder="Ej. Vigente hasta 2027">
+            </div>
+          </div>
+
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="extSenalizado">Señalizado</label>
+              <select id="extSenalizado">
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+                <option value="N/A">N/A</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="extObstaculos">Libre de obstáculos</label>
+              <select id="extObstaculos">
+                <option value="Si">Sí</option>
+                <option value="No">No</option>
+                <option value="N/A">N/A</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="extObs">Observaciones de extintores</label>
+              <input type="text" id="extObs" placeholder="Presión, altura, ubicación...">
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. RECOMENDACIONES GENERALES, FIRMAS Y FUNDAMENTO LEGAL -->
+        <div class="seccion">
+          <div class="seccion-titulo">5. Recomendaciones generales y firmas</div>
+          <div class="campo">
+            <label class="etq" for="evRecomendaciones">Recomendaciones generales</label>
+            <textarea id="evRecomendaciones" placeholder="Anota las recomendaciones emitidas durante la evaluación técnica..."></textarea>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="evServidor">Nombre completo del servidor público que realiza la evaluación técnica</label>
+              <input type="text" id="evServidor" placeholder="Nombre del inspector / elemento">
+            </div>
+            <div class="campo">
+              <label class="etq" for="evCiudadanoFirma">Nombre completo del ciudadano responsable del inmueble</label>
+              <input type="text" id="evCiudadanoFirma" placeholder="Nombre de quien firma de enterado">
+            </div>
+          </div>
+
+          <div class="campo" style="margin-bottom:0;">
+            <label class="etq" for="evCoordinador">Coordinador Municipal (titular del área)</label>
+            <input type="text" id="evCoordinador" value="TUM. EDGAR EDUARDO ZAVALA CELIS">
+          </div>
+
+          <div class="fundamento-box">
+            <strong>Fundamento legal (Bando Municipal de Tonatico 2026, publicado en la Gaceta Municipal el 5 de febrero de 2026):</strong>
+            <ul>
+              <li><strong>Art. 20, dep. 5:</strong> crea la Coordinación Municipal de Protección Civil, Gestión Integral del Riesgo y Bomberos.</li>
+              <li><strong>Art. 114, frac. I, incisos h e i:</strong> licencia comercial exige medidas de seguridad y visto bueno de protección civil.</li>
+              <li><strong>Art. 162, frac. VII y VIII:</strong> verificación del cumplimiento normativo y expedición de visto bueno a unidades económicas.</li>
+              <li><strong>Art. 163:</strong> simulacros al menos una vez al año, con señalización de salidas de emergencia y zonas de seguridad.</li>
+              <li><strong>Art. 164:</strong> permisos de construcción, remodelación o ampliación requieren visto bueno o dictamen de la Unidad Municipal.</li>
+              <li><strong>Art. 165:</strong> plan específico de protección civil y brigadas si la plantilla supera 10 personas; si son menos de 10, curso de manejo de extintores.</li>
+              <li><strong>Art. 179:</strong> inmuebles con afluencia masiva y permanente deben operar un programa específico de protección civil.</li>
+              <li><strong>Art. 185:</strong> evaluación técnica de bienes muebles e inmuebles expuestos a fenómenos perturbadores.</li>
+              <li><strong>Art. 221, frac. II:</strong> clausura provisional de instalaciones cuando se vulneran las disposiciones.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar acta / resumen de evaluación técnica</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarEvaluacion02()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox02" class="salida-box">
+          <span id="estatusBadge02" class="estatus-badge estatus-completo">EVALUACIÓN TÉCNICA REGISTRADA</span>
+          <h3>Resumen del Formato de Evaluación Técnica Oficial</h3>
+          <textarea id="textoResumen02" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTextoEv02()">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / Guardar PDF</button>
+          </div>
+          <div id="msgCopiado02" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 3B: MÓDULOS OPERATIVOS 05 Y 06 (EVENTOS MASIVOS / CURSOS, PLÁTICAS Y SIMULACROS) -->
     <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2 id="tituloModulo0506">Módulo operativo</h2>
@@ -930,7 +1321,6 @@
       </div>
 
       <form id="formOperativo0506" onsubmit="event.preventDefault(); generarReporte0506();">
-        <!-- 1. DATOS GENERALES Y REENVÍO PRESIDENCIA -->
         <div class="seccion">
           <div class="seccion-titulo">1. Datos de recepción y canalización</div>
           <div class="fila-2">
@@ -986,7 +1376,6 @@
           </div>
         </div>
 
-        <!-- 2. OFICIO PROMOVIENTE Y ORDENANTE -->
         <div class="seccion">
           <div class="seccion-titulo">2. Oficio promoviente y ordenante</div>
           <div class="fila-2">
@@ -1037,7 +1426,6 @@
           </div>
         </div>
 
-        <!-- 3. EVIDENCIA PARA CARGA DE FOTOS -->
         <div class="seccion">
           <div class="seccion-titulo">3. Evidencia para carga de fotos</div>
           <div class="drive-box">
@@ -1056,7 +1444,6 @@
           </div>
         </div>
 
-        <!-- 4. EVALUACIÓN DE MEDIDAS DE SEGURIDAD -->
         <div class="seccion">
           <div class="seccion-titulo">4. Evaluación de medidas de seguridad</div>
           <div class="checklist">
@@ -1142,7 +1529,7 @@
       </form>
     </div>
 
-    <!-- VISTA 4: SECCIONES EN CONSTRUCCIÓN (02, 03, 04) -->
+    <!-- VISTA 4: SECCIONES EN CONSTRUCCIÓN (03, 04) -->
     <div id="vistaConstruccion" class="cuerpo" style="display:none;">
       <div class="aviso-en-construccion">
         <img src="apoyo-tecnico-difusion.jpg" alt="Apoyo Técnico y Difusión Digital — Tonatico" class="sello-area" onerror="this.style.display='none'">
@@ -1157,6 +1544,50 @@
   </div>
 
   <script>
+    const MEDIDAS_02 = [
+      { id: 'rutaEvac', label: 'Rutas de evacuación (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'salidaEmerg', label: 'Salidas de emergencia (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'puntoReunion', label: 'Punto de reunión (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'zonaMenorRiesgo', label: 'Zona de menor riesgo (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'extintorSenal', label: 'Extintor (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'botiquinSenal', label: 'Botiquín (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'sismoIncendio', label: 'Indicativos de qué hacer en caso de sismo o incendio (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'altoVoltaje', label: 'Peligro por alto voltaje (señalamiento)', aplicaDefault: 'N/A' },
+      { id: 'nrosEmergencia', label: 'Listado de números de emergencia (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'botiquinFisico', label: 'Botiquín (equipo / existencia)', aplicaDefault: 'Si' },
+      { id: 'lucesEmerg', label: 'Luces de emergencia', aplicaDefault: 'Si' },
+      { id: 'detectorHumo', label: 'Detector de humo', aplicaDefault: 'No' },
+      { id: 'cintaAntiderrapante', label: 'Cinta antiderrapante', aplicaDefault: 'N/A' },
+      { id: 'tuberiasSenal', label: 'Tuberías señalizadas de acuerdo a su contenido', aplicaDefault: 'N/A' }
+    ];
+
+    function renderTablaMedidas02() {
+      const tbody = document.getElementById('cuerpoMedidas02');
+      tbody.innerHTML = '';
+      MEDIDAS_02.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="col-desc">${item.label}</td>
+          <td>
+            <select id="aplica_${item.id}">
+              <option value="Si" ${item.aplicaDefault === 'Si' ? 'selected' : ''}>Sí</option>
+              <option value="No" ${item.aplicaDefault === 'No' ? 'selected' : ''}>No</option>
+              <option value="N/A" ${item.aplicaDefault === 'N/A' ? 'selected' : ''}>N/A</option>
+            </select>
+          </td>
+          <td>
+            <input type="text" id="cant_${item.id}" placeholder="${item.aplicaDefault === 'N/A' ? 'N/A' : '0'}">
+          </td>
+          <td>
+            <input type="text" id="obs_${item.id}" placeholder="Observaciones">
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    renderTablaMedidas02();
+
     let modalidadOpinion = 'Traslado de dominio';
     let moduloActual0506 = '05';
     const archivosSeleccionados = {};
@@ -1165,11 +1596,13 @@
     let evidenciasOpSeleccionadas = [];
 
     document.getElementById('fechaRecepcion').valueAsDate = new Date();
+    document.getElementById('evFecha').valueAsDate = new Date();
     document.getElementById('opFecha').valueAsDate = new Date();
 
     function ocultarTodasLasVistas() {
       document.getElementById('vistaMenu').style.display = 'none';
       document.getElementById('vistaOpinion').style.display = 'none';
+      document.getElementById('vistaEvaluacion02').style.display = 'none';
       document.getElementById('vistaOperativo0506').style.display = 'none';
       document.getElementById('vistaConstruccion').style.display = 'none';
     }
@@ -1186,6 +1619,14 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '01. Opinión técnica de riesgo / Traslado de dominio';
       document.getElementById('vistaOpinion').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirEvaluacion02() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      document.getElementById('migajaTexto').textContent = '02. Inspección y verificación de establecimientos';
+      document.getElementById('vistaEvaluacion02').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1418,7 +1859,8 @@
         ...lineasEvidencias,
         '',
         `OBSERVACIONES: ${obs}`
-      ].join('\n');
+      ].join('
+');
 
       const asuntoOficio = modalidadOpinion === 'Traslado de dominio'
         ? 'la Opinión Técnica de Riesgo correspondiente al trámite de traslado de dominio'
@@ -1441,7 +1883,8 @@
         '',
         'ATENTAMENTE',
         promovente !== 'Titular' && representante ? `${representante} (En representación de ${titular})` : titular
-      ].join('\n');
+      ].join('
+');
 
       document.getElementById('textoResumen').value = resumen;
       document.getElementById('textoOficio').value = oficio;
@@ -1476,6 +1919,119 @@
       document.getElementById('btnSubirEvidencias').disabled = true;
       document.getElementById('linkEvidencias').innerHTML = '';
       document.getElementById('salidaBox').style.display = 'none';
+    }
+
+    /* Funciones para Evaluación Técnica Oficial (02) */
+    function generarEvaluacion02() {
+      const visitaNo = document.getElementById('evVisitaNo').value.trim();
+      const fecha = document.getElementById('evFecha').value;
+      const responsable = document.getElementById('evResponsable').value.trim();
+      const solicitante = document.getElementById('evSolicitante').value.trim();
+      const denominacion = document.getElementById('evDenominacion').value.trim();
+      const capacidad = document.getElementById('evCapacidad').value.trim() || 'No especificado';
+      const calle = document.getElementById('evCalle').value.trim();
+      const colonia = document.getElementById('evColonia').value.trim();
+      const direccion = document.getElementById('evDireccion').value.trim();
+      const empleados = document.getElementById('evEmpleados').value.trim() || 'No especificado';
+      const telFijo = document.getElementById('evTelefonoFijo').value.trim() || 'No registrado';
+      const horario = document.getElementById('evHorario').value.trim() || 'No especificado';
+      const correo = document.getElementById('evCorreo').value.trim() || 'No registrado';
+
+      const lineasMedidas = MEDIDAS_02.map(item => {
+        const apl = document.getElementById('aplica_' + item.id).value;
+        const cant = document.getElementById('cant_' + item.id).value.trim() || '-';
+        const obs = document.getElementById('obs_' + item.id).value.trim() || 'Sin observaciones';
+        return `- ${item.label}: ${apl} | Cant: ${cant} | Obs: ${obs}`;
+      });
+
+      const progEsp = document.getElementById('evProgramaEsp').value;
+      const fechaProg = document.getElementById('evFechaProg').value || 'N/A';
+      const obsProg = document.getElementById('evObsProg').value.trim() || 'Sin observaciones';
+
+      const gasTipo = document.getElementById('gasTipo').value.trim() || 'N/A';
+      const gasCant = document.getElementById('gasCantidad').value.trim() || '0';
+      const gasFab = document.getElementById('gasFechaFab').value.trim() || 'N/A';
+      const gasUbi = document.getElementById('gasUbicacion').value.trim() || 'N/A';
+      const gasEst = document.getElementById('gasEstado').value;
+      const gasLey = document.getElementById('gasLeyenda').value;
+      const gasVent = document.getElementById('gasVentilado').value;
+      const gasReg = document.getElementById('gasRegulador').value;
+      const gasValv = document.getElementById('gasValvula').value;
+      const gasIgn = document.getElementById('gasIgnicion').value;
+      const gasBoc = document.getElementById('gasBocatoma').value.trim() || 'N/A';
+      const gasObs = document.getElementById('gasObservaciones').value.trim() || 'Sin observaciones';
+
+      const extDesc = document.getElementById('extDesc').value.trim() || 'N/A';
+      const extCant = document.getElementById('extCantidad').value.trim() || '0';
+      const extCap = document.getElementById('extCapacidad').value.trim() || 'N/A';
+      const extCont = document.getElementById('extContenido').value.trim() || 'N/A';
+      const extRec = document.getElementById('extRecarga').value.trim() || 'N/A';
+      const extVig = document.getElementById('extVigencia').value.trim() || 'N/A';
+      const extSen = document.getElementById('extSenalizado').value;
+      const extObsLibre = document.getElementById('extObstaculos').value;
+      const extObs = document.getElementById('extObs').value.trim() || 'Sin observaciones';
+
+      const recs = document.getElementById('evRecomendaciones').value.trim() || 'Ninguna';
+      const servidor = document.getElementById('evServidor').value.trim() || 'No especificado';
+      const ciudadanoFirma = document.getElementById('evCiudadanoFirma').value.trim() || responsable;
+      const coordinador = document.getElementById('evCoordinador').value.trim() || 'TUM. EDGAR EDUARDO ZAVALA CELIS';
+
+      const resumen = [
+        'FORMATO DE EVALUACIÓN TÉCNICA OFICIAL — 02. INSPECCIÓN Y VERIFICACIÓN DE ESTABLECIMIENTOS',
+        'COORDINACIÓN MUNICIPAL DE PROTECCIÓN CIVIL, GESTIÓN INTEGRAL DEL RIESGO Y BOMBEROS, TONATICO, MÉXICO',
+        `VISITA NO.: ${visitaNo} | FECHA: ${fecha}`,
+        '',
+        'DATOS GENERALES DEL INMUEBLE A EVALUAR:',
+        `- Responsable presente durante la visita: ${responsable}`,
+        `- Solicitante: ${solicitante}`,
+        `- Denominación comercial: ${denominacion}`,
+        `- Dirección: ${direccion} (Calle: ${calle || '-'} | Colonia/Barrio: ${colonia || '-'})`,
+        `- No. de empleados: ${empleados} | Capacidad del inmueble: ${capacidad}`,
+        `- Teléfono: ${telFijo} | Horario de atención: ${horario} | Correo: ${correo}`,
+        '',
+        'MEDIDAS DE SEGURIDAD EN CASO DE EMERGENCIA / SEÑALAMIENTO:',
+        ...lineasMedidas,
+        `- Programa Específico de Protección Civil (NTE-001-CGPC-2016): ${progEsp} | Fecha elaboración: ${fechaProg} | Obs: ${obsProg}`,
+        '',
+        'ABASTECIMIENTO DE GAS Y COMBUSTIBLE:',
+        `- Tipo: ${gasTipo} | Cantidad: ${gasCant} | Fabricación: ${gasFab} | Ubicación: ${gasUbi}`,
+        `- Estado: ${gasEst} | Leyenda: ${gasLey} | Ventilado: ${gasVent} | Regulador: ${gasReg} | Válvula cierre rápido: ${gasValv}`,
+        `- Retirado de fuente de ignición: ${gasIgn} | Bocatoma: ${gasBoc} | Obs: ${gasObs}`,
+        '',
+        'EQUIPO DE EXTINCIÓN DE INCENDIOS (EXTINTORES):',
+        `- Descripción: ${extDesc} | Cantidad: ${extCant} | Capacidad: ${extCap} | Contenido: ${extCont}`,
+        `- Recarga: ${extRec} | Vigencia: ${extVig} | Señalizado: ${extSen} | Libre de obstáculos: ${extObsLibre} | Obs: ${extObs}`,
+        '',
+        'RECOMENDACIONES GENERALES:',
+        recs,
+        '',
+        'FIRMAS:',
+        `- Servidor público que realiza la evaluación técnica: ${servidor}`,
+        `- Ciudadano responsable del inmueble: ${ciudadanoFirma}`,
+        `- Coordinador Municipal: ${coordinador} (Bando Municipal de Tonatico 2026: Arts. 20, 114, 162, 163, 164, 165, 179, 185 y 221)`
+      ].join('
+');
+
+      document.getElementById('textoResumen02').value = resumen;
+      document.getElementById('salidaBox02').style.display = 'block';
+      document.getElementById('salidaBox02').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTextoEv02() {
+      const el = document.getElementById('textoResumen02');
+      el.select();
+      document.execCommand('copy');
+      const msg = document.getElementById('msgCopiado02');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 2200);
+    }
+
+    function limpiarEvaluacion02() {
+      document.getElementById('formEvaluacion02').reset();
+      document.getElementById('evFecha').valueAsDate = new Date();
+      document.getElementById('evCoordinador').value = 'TUM. EDGAR EDUARDO ZAVALA CELIS';
+      renderTablaMedidas02();
+      document.getElementById('salidaBox02').style.display = 'none';
     }
 
     /* Funciones para Módulos 05 y 06 */
@@ -1614,7 +2170,8 @@
         ...(faltantes.length ? faltantes : ['Ninguna']),
         '',
         `OBSERVACIONES: ${obs}`
-      ].join('\n');
+      ].join('
+');
 
       document.getElementById('textoResumen0506').value = resumen;
       document.getElementById('salidaBox0506').style.display = 'block';
