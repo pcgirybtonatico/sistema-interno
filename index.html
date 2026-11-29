@@ -1978,8 +1978,7 @@
         ...lineasEvidencias,
         '',
         `OBSERVACIONES: ${obs}`
-      ].join('
-');
+      ].join('\n');
 
       const asuntoOficio = modalidadOpinion === 'Traslado de dominio'
         ? 'la Opinión Técnica de Riesgo correspondiente al trámite de traslado de dominio'
@@ -2002,8 +2001,7 @@
         '',
         'ATENTAMENTE',
         promovente !== 'Titular' && representante ? `${representante} (En representación de ${titular})` : titular
-      ].join('
-');
+      ].join('\n');
 
       document.getElementById('textoResumen').value = resumen;
       document.getElementById('textoOficio').value = oficio;
@@ -2128,8 +2126,7 @@
         `- Servidor público que realiza la evaluación técnica: ${servidor}`,
         `- Ciudadano responsable del inmueble: ${ciudadanoFirma}`,
         `- Coordinador Municipal: ${coordinador} (Bando Municipal de Tonatico 2026: Arts. 20, 114, 162, 163, 164, 165, 179, 185 y 221)`
-      ].join('
-');
+      ].join('\n');
 
       document.getElementById('textoResumen02').value = resumen;
       document.getElementById('salidaBox02').style.display = 'block';
@@ -2238,8 +2235,7 @@
         ...lineasResp,
         '',
         `OBSERVACIONES Y MEDIDAS DE SEGURIDAD: ${obs}`
-      ].join('
-');
+      ].join('\n');
 
       document.getElementById('textoResumen04').value = resumen;
       document.getElementById('salidaBox04').style.display = 'block';
@@ -2408,8 +2404,7 @@
         ...(faltantes.length ? faltantes : ['Ninguna']),
         '',
         `OBSERVACIONES: ${obs}`
-      ].join('
-');
+      ].join('\n');
 
       document.getElementById('textoResumen0506').value = resumen;
       document.getElementById('salidaBox0506').style.display = 'block';
