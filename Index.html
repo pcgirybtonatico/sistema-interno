@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Interno — PCGIRyB Tonatico</title>
+  <style>
+    :root {
+      --naranja: #ea580c;
+      --naranja-oscuro: #c2410c;
+      --naranja-suave: #fff7ed;
+      --azul: #2563eb;
+      --verde: #16a34a;
+      --oscuro: #0f172a;
+      --fondo: #f8fafc;
+      --tarjeta: #ffffff;
+      --texto: #1e293b;
+      --muted: #64748b;
+      --borde: #e2e8f0;
+      --dorado: #eab308;
+      --sombra: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
+      --sombra-hover: 0 6px 16px rgba(15, 23, 42, 0.08), 0 16px 40px rgba(15, 23, 42, 0.06);
+      --radio: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .contenedor {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--tarjeta);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 1px solid var(--borde);
+    }
+
+    /* HEADER minimalista con logo */
+    .encabezado {
+      background: #fff;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--borde);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .encabezado::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--naranja), var(--dorado));
+    }
+
+    .logo-svg {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(234, 88, 12, 0.2));
+    }
+
+    .brand-text { flex: 1; min-width: 0; }
+
+    .etiqueta {
+      display: inline-block;
+      color: var(--naranja);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .encabezado h1 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--texto);
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .encabezado p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* NAV */
+    .barra-nav {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--borde);
+      flex-wrap: wrap;
+    }
+    .barra-nav.activa { display: flex; }
+
+    .btn-menu {
+      background: #fff;
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .btn-menu:hover { border-color: var(--naranja); color: var(--naranja); }
+
+    .migaja {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cuerpo { padding: 24px; }
+
+    .menu-intro {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .grid-tramites {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .grid-tramites { grid-template-columns: 1fr; } }
+
+    .tramite-card {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all .18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: inherit;
+    }
+    .tramite-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--naranja);
+      box-shadow: var(--sombra-hover);
+    }
+
+    .tramite-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tramite-num {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: var(--texto);
+      letter-spacing: 0.3px;
+    }
+    .tramite-card:hover .tramite-num {
+      background: var(--naranja);
+      color: #fff;
+    }
+
+    .badge-activo {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #166534;
+      letter-spacing: 0.3px;
+    }
+
+    .tramite-titulo {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--texto);
+      line-height: 1.35;
+      letter-spacing: -0.1px;
+    }
+
+    .tramite-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .selector-modalidad {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .selector-modalidad h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--azul);
+      font-weight: 700;
+    }
+    .selector-modalidad p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    .opciones-opinion {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .opciones-opinion { grid-template-columns: 1fr; } }
+
+    .btn-modalidad {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--azul);
+      background: #fff;
+      color: var(--azul);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+      transition: all .15s ease;
+      font-family: inherit;
+    }
+    .btn-modalidad:hover { background: #dbeafe; }
+    .btn-modalidad.seleccionada { background: var(--azul); color: #fff; }
+
+    /* Secciones */
+    .seccion {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--borde);
+    }
+    .seccion:last-of-type { border-bottom: none; }
+
+    .seccion-titulo {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--azul);
+      margin: 0 0 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .fila-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .fila-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .fila-2, .fila-3 { grid-template-columns: 1fr; }
+    }
+
+    .campo { margin-bottom: 12px; }
+
+    label.etq {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--texto);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--texto);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--naranja);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+    }
+
+    textarea { resize: vertical; min-height: 85px; }
+
+    .gps-barra {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .btn-gps {
+      background: var(--azul);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: inherit;
+    }
+    .btn-gps:hover { background: #1d4ed8; }
+
+    .gps-estado { font-size: 12px; color: var(--muted); }
+
+    .checklist { display: flex; flex-direction: column; gap: 10px; }
+
+    .req-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 13px;
+      transition: border-color .15s;
+    }
+    .req-item:hover { border-color: #cbd5e1; }
+    .req-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--verde);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .req-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .alerta-requisito {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      background: #fff7ed;
+      border-left: 3px solid var(--naranja);
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tabla-verif {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #fff;
+    }
+    .tabla-verif th, .tabla-verif td {
+      border: 1px solid var(--borde);
+      padding: 8px 7px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .tabla-verif th {
+      background: #f8fafc;
+      color: var(--texto);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .tabla-verif td.col-desc {
+      text-align: left;
+      font-weight: 600;
+      min-width: 170px;
+    }
+    .tabla-verif input[type="text"],
+    .tabla-verif input[type="number"],
+    .tabla-verif select { padding: 6px; font-size: 12px; }
+
+    .tabla-scroll {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--borde);
+    }
+
+    .fundamento-box {
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #334155;
+      margin-top: 12px;
+    }
+    .fundamento-box ul { margin: 8px 0 0; padding-left: 18px; }
+    .fundamento-box li { margin-bottom: 5px; }
+
+    .drive-box {
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .drive-nota {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 14px;
+    }
+
+    .adjunto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .adjunto-grid { grid-template-columns: 1fr; } }
+
+    .adjunto-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .adjunto-card h4 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      color: var(--texto);
+      font-weight: 700;
+    }
+    .adjunto-card small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+    .adjunto-card input[type="file"] {
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .archivo-info {
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--texto);
+      word-break: break-all;
+    }
+
+    .btn-subir-drive {
+      margin-top: 9px;
+      background: var(--azul);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: inherit;
+    }
+    .btn-subir-drive:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-subir-drive:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .drive-link-resultado {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--verde);
+      word-break: break-all;
+    }
+
+    .evidencia-lista {
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .evidencia-item {
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-primario {
+      flex: 1;
+      min-width: 200px;
+      background: var(--verde);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      font-family: inherit;
+    }
+    .btn-primario:hover { background: #15803d; }
+    .btn-primario:active { transform: scale(0.99); }
+
+    .btn-secundario {
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: inherit;
+    }
+    .btn-secundario:hover { background: #1e293b; }
+
+    .btn-limpiar {
+      background: #f1f5f9;
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: inherit;
+    }
+    .btn-limpiar:hover { background: #e2e8f0; }
+
+    .salida-box {
+      display: none;
+      margin-top: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .estatus-badge {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    .estatus-completo { background: #dcfce7; color: #166534; }
+    .estatus-pendiente { background: #fee2e2; color: #991b1b; }
+
+    .salida-box h3 {
+      margin: 12px 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--texto);
+    }
+
+    .texto-generado {
+      width: 100%;
+      min-height: 240px;
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      padding: 13px;
+      font-family: 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--texto);
+    }
+
+    .msg-copiado {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--verde);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .contenedor { box-shadow: none; border: none; }
+      .barra-nav, .cuerpo > .seccion, .cuerpo > form > .seccion,
+      .selector-modalidad, .acciones, .btn-gps, .gps-barra,
+      .btn-subir-drive, .salida-box .acciones-salida { display: none !important; }
+      .salida-box { display: block !important; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <!-- HEADER con LOGO -->
+    <header class="encabezado">
+      <svg class="logo-svg" viewBox="0 0 120 120" aria-label="Logo Tonatico">
+        <defs>
+          <linearGradient id="lg-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fcd34d"/>
+            <stop offset="45%" stop-color="#d97706"/>
+            <stop offset="100%" stop-color="#78350f"/>
+          </linearGradient>
+          <linearGradient id="lg-pyramid-l" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="lg-pyramid-r" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#d97706"/>
+            <stop offset="100%" stop-color="#92400e"/>
+          </linearGradient>
+        </defs>
+        <!-- anillo exterior -->
+        <circle cx="60" cy="60" r="56" fill="none" stroke="url(#lg-gold)" stroke-width="5"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="url(#lg-gold)" stroke-width="2"/>
+        <!-- muescas decorativas -->
+        <g stroke="url(#lg-gold)" stroke-width="2.5" fill="none">
+          <rect x="54" y="2" width="12" height="9"/>
+          <rect x="54" y="109" width="12" height="9"/>
+          <rect x="2" y="54" width="9" height="12"/>
+          <rect x="109" y="54" width="9" height="12"/>
+          <rect x="24" y="24" width="9" height="9"/>
+          <rect x="87" y="24" width="9" height="9"/>
+          <rect x="24" y="87" width="9" height="9"/>
+          <rect x="87" y="87" width="9" height="9"/>
+        </g>
+        <!-- pirámide -->
+        <polygon points="60,30 34,82 60,82" fill="url(#lg-pyramid-l)"/>
+        <polygon points="60,30 60,82 86,82" fill="url(#lg-pyramid-r)"/>
+        <polygon points="34,82 60,82 86,82" fill="#92400e" opacity="0.9"/>
+        <!-- texto -->
+        <text x="60" y="99" text-anchor="middle" font-size="10.5" font-weight="800"
+              fill="url(#lg-gold)" font-family="Arial, sans-serif" letter-spacing="0.6">TONATICO</text>
+      </svg>
+      <div class="brand-text">
+        <span class="etiqueta">Sistema Interno</span>
+        <h1>PCGIRyB Tonatico</h1>
+        <p>Panel interno de trámites y servicios · Protección Civil, GIR y Bomberos</p>
+      </div>
+    </header>
+
+    <div id="barraNav" class="barra-nav">
+      <button type="button" class="btn-menu" onclick="irAlMenu()">← Menú general</button>
+      <span id="migajaTexto" class="migaja">Menú general</span>
+    </div>
+
+    <!-- VISTA 1: MENÚ -->
+    <div id="vistaMenu" class="cuerpo">
+      <p class="menu-intro">
+        Selecciona el trámite o servicio. Los seis módulos cuentan con formulario y carga de archivos.
+        La vinculación con <strong>Google Drive</strong> queda pendiente para una siguiente etapa.
+      </p>
+
+      <div class="grid-tramites">
+        <button type="button" class="tramite-card" onclick="abrirOpinionTecnica()">
+          <div class="tramite-top">
+            <span class="tramite-num">01</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Opinión técnica de riesgo / Traslado de dominio</h2>
+            <p class="tramite-desc">Revisión de riesgos (laderas, inundación, gas) y traslado de dominio como opinión técnica.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tramite-card" onclick="abrirEvaluacion02()">
+          <div class="tramite-top">
+            <span class="tramite-num">02</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Inspección y verificación de establecimientos</h2>
+            <p class="tramite-desc">Formato oficial: datos del inmueble, señalización, gas, extintores, firmas y fundamento legal.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tramite-card" onclick="abrirPrograma03()">
+          <div class="tramite-top">
+            <span class="tramite-num">03</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Validación de Programa Interno de Protección Civil</h2>
+            <p class="tramite-desc">Carga del programa interno, acta de brigadas, evidencias de simulacros y planos de señalización.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tramite-card" onclick="abrirPirotecnia04()">
+          <div class="tramite-top">
+            <span class="tramite-num">04</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Quema y venta de pirotecnia</h2>
+            <p class="tramite-desc">Carga de archivos y respaldo 📂. Trámite presencial L-V de 9:00 a 15:00 h.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tramite-card" onclick="abrirModuloOperativo('05')">
+          <div class="tramite-top">
+            <span class="tramite-num">05</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Cobertura de eventos masivos</h2>
+            <p class="tramite-desc">Oficios promoviente y ordenante, fotos de evidencia y evaluación de medidas de seguridad.</p>
+          </div>
+        </button>
+
+        <button type="button" class="tramite-card" onclick="abrirModuloOperativo('06')">
+          <div class="tramite-top">
+            <span class="tramite-num">06</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Cursos, pláticas y simulacros</h2>
+            <p class="tramite-desc">Oficios, evidencias fotográficas y evaluación de medidas de seguridad de la actividad.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- VISTA 01: OPINIÓN TÉCNICA -->
+    <div id="vistaOpinion" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2>¿Qué modalidad de Opinión Técnica vas a trabajar?</h2>
+        <p>El <strong>traslado de dominio</strong> se tramita como opinión técnica de riesgo.</p>
+        <div class="opciones-opinion">
+          <button type="button" id="btnModRiesgo" class="btn-modalidad" onclick="elegirModalidadOpinion('Opinión técnica de riesgo')">Opinión técnica de riesgo</button>
+          <button type="button" id="btnModTraslado" class="btn-modalidad seleccionada" onclick="elegirModalidadOpinion('Traslado de dominio')">Traslado de dominio</button>
+        </div>
+      </div>
+
+      <form id="formTraslado" onsubmit="event.preventDefault(); generarExpediente();">
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos de recepción y promovente</div>
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="fechaRecepcion">Fecha de recolección</label>
+              <input type="date" id="fechaRecepcion" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="gestorNombre">Gestor / Elemento que recolecta</label>
+              <input type="text" id="gestorNombre" placeholder="Nombre de quien recibe" required>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="tipoPromovente">Quién realiza el trámite</label>
+              <select id="tipoPromovente" onchange="evaluarPromovente()">
+                <option value="Titular">Titular del predio</option>
+                <option value="Representante / Gestor">Tercero / Gestor con carta poder</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="telefonoContacto">Teléfono de contacto</label>
+              <input type="tel" id="telefonoContacto" placeholder="Ej. 7221234567">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="etq" for="nombreTitular">Nombre completo del titular (según título / INE)</label>
+            <input type="text" id="nombreTitular" placeholder="Nombre completo del propietario" required>
+          </div>
+
+          <div class="campo" id="campoRepresentante" style="display:none;">
+            <label class="etq" for="nombreRepresentante">Nombre de quien presenta el trámite (tercero / gestor)</label>
+            <input type="text" id="nombreRepresentante" placeholder="Nombre completo de la persona autorizada">
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">2. Ubicación y coordenadas del terreno</div>
+          <div class="campo">
+            <label class="etq" for="ubicacionPredio">Ubicación / Barrio / Localidad en Tonatico</label>
+            <input type="text" id="ubicacionPredio" placeholder="Ej. Barrio La Vega, camino a..., Tonatico, Méx." required>
+          </div>
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="latitud">Latitud</label>
+              <input type="text" id="latitud" placeholder="Ej. 18.804123">
+            </div>
+            <div class="campo">
+              <label class="etq" for="longitud">Longitud</label>
+              <input type="text" id="longitud" placeholder="Ej. -99.668412">
+            </div>
+          </div>
+          <div class="gps-barra">
+            <button type="button" class="btn-gps" onclick="obtenerGPS()">📍 Obtener GPS actual</button>
+            <span id="gpsEstado" class="gps-estado">Usa GPS en campo o pega coordenadas de Maps.</span>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">3. Requisitos del Departamento de GIR</div>
+          <div class="checklist">
+            <label class="req-item">
+              <input type="checkbox" id="reqOficio" onchange="actualizarChecklist()">
+              <div><strong>Oficio dirigido a la Coordinación</strong>
+                <small>Solicitud formal dirigida a PCGIRyB de Tonatico.</small></div>
+            </label>
+            <label class="req-item">
+              <input type="checkbox" id="reqCoordenadas" onchange="actualizarChecklist()">
+              <div><strong>Coordenadas del terreno</strong>
+                <small>Georreferenciación verificada o capturada arriba.</small></div>
+            </label>
+            <label class="req-item">
+              <input type="checkbox" id="reqTitulo" onchange="actualizarChecklist()">
+              <div><strong>Título de propiedad</strong>
+                <small>Documento que acredita propiedad o posesión.</small></div>
+            </label>
+            <label class="req-item">
+              <input type="checkbox" id="reqIne" onchange="actualizarChecklist()">
+              <div><strong>INE del titular</strong>
+                <small>Identificación oficial vigente.</small></div>
+            </label>
+            <label class="req-item">
+              <input type="checkbox" id="reqCartaPoder" onchange="actualizarChecklist()">
+              <div><strong>Carta poder (si aplica)</strong>
+                <small>Requerida cuando el trámite lo presenta un tercero.</small></div>
+            </label>
+          </div>
+          <div id="alertaCartaPoder" class="alerta-requisito">
+            Trámite por tercero/gestor: verifica y marca la Carta poder.
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">4. Carga de archivos y evidencias</div>
+          <div class="drive-box">
+            <p class="drive-nota">Adjunta foto o PDF de los documentos y fotos de evidencia del predio. La vinculación con Google Drive queda pendiente.</p>
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Oficio dirigido a la Coordinación</h4>
+                <small>Foto o PDF del oficio</small>
+                <input type="file" id="fileOficio" accept="image/*,application/pdf" onchange="prepararArchivo('oficio', this)">
+                <div id="infoOficio" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirOficio" class="btn-subir-drive" onclick="avisoDrivePendiente('oficio')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkOficio" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Título de propiedad</h4>
+                <small>Foto o PDF del título</small>
+                <input type="file" id="fileTitulo" accept="image/*,application/pdf" onchange="prepararArchivo('titulo', this)">
+                <div id="infoTitulo" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirTitulo" class="btn-subir-drive" onclick="avisoDrivePendiente('titulo')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkTitulo" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>INE del titular</h4>
+                <small>Foto o PDF de la identificación</small>
+                <input type="file" id="fileIne" accept="image/*,application/pdf" onchange="prepararArchivo('ine', this)">
+                <div id="infoIne" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirIne" class="btn-subir-drive" onclick="avisoDrivePendiente('ine')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkIne" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Carta poder (si aplica)</h4>
+                <small>Foto o PDF de la carta poder</small>
+                <input type="file" id="fileCarta" accept="image/*,application/pdf" onchange="prepararArchivo('carta', this)">
+                <div id="infoCarta" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirCarta" class="btn-subir-drive" onclick="avisoDrivePendiente('carta')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkCarta" class="drive-link-resultado"></div>
+              </div>
+            </div>
+
+            <div class="adjunto-card" style="margin-top:12px;">
+              <h4>Fotos de evidencia del terreno / entorno</h4>
+              <small>Laderas, inundación, gas, colindancias o accesos</small>
+              <input type="file" id="fileEvidencias" accept="image/*" multiple onchange="prepararEvidencias(this)">
+              <div id="infoEvidencias" class="archivo-info">Sin fotos de evidencia seleccionadas.</div>
+              <div id="listaEvidencias" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="avisoDrivePendiente('evidencias')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <div id="linkEvidencias" class="drive-link-resultado"></div>
+            </div>
+
+            <div class="campo" style="margin-top:14px; margin-bottom:0;">
+              <label class="etq" for="observaciones">Observaciones / notas de evidencia</label>
+              <textarea id="observaciones" placeholder="Ej. Falta copia legible del título, pendiente carta poder..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar resumen y borrador de oficio</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarFormulario()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox" class="salida-box">
+          <span id="estatusBadge" class="estatus-badge"></span>
+          <h3>Resumen de recolección para el gestor</h3>
+          <textarea id="textoResumen" class="texto-generado" readonly></textarea>
+          <h3>Borrador de oficio dirigido a la Coordinación</h3>
+          <textarea id="textoOficio" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTexto('textoResumen')">Copiar resumen</button>
+            <button type="button" class="btn-secundario" onclick="copiarTexto('textoOficio')">Copiar oficio</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+          <div id="msgCopiado" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 02: EVALUACIÓN TÉCNICA -->
+    <div id="vistaEvaluacion02" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2>02. Inspección y verificación de establecimientos</h2>
+        <p>Registra los datos antes de la evaluación. <strong>El responsable del inmueble debe estar presente.</strong></p>
+      </div>
+
+      <form id="formEvaluacion02" onsubmit="event.preventDefault(); generarEvaluacion02();">
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos generales del inmueble</div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="evVisitaNo">Visita No.</label>
+              <input type="text" id="evVisitaNo" placeholder="Ej. 001/2026" required></div>
+            <div class="campo"><label class="etq" for="evFecha">Fecha</label>
+              <input type="date" id="evFecha" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="evResponsable">Responsable presente durante la visita</label>
+              <input type="text" id="evResponsable" placeholder="Ciudadano presente" required></div>
+            <div class="campo"><label class="etq" for="evSolicitante">Solicitante (persona física o moral)</label>
+              <input type="text" id="evSolicitante" placeholder="Quien ingresa la solicitud" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="evDenominacion">Denominación comercial</label>
+              <input type="text" id="evDenominacion" placeholder="Nombre del establecimiento" required></div>
+            <div class="campo"><label class="etq" for="evCapacidad">Capacidad (cupo máximo en hora pico)</label>
+              <input type="text" id="evCapacidad" placeholder="Ej. 45 personas"></div>
+          </div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="evCalle">Calle</label>
+              <input type="text" id="evCalle" placeholder="Calle del inmueble"></div>
+            <div class="campo"><label class="etq" for="evColonia">Colonia o barrio</label>
+              <input type="text" id="evColonia" placeholder="Colonia / localidad"></div>
+            <div class="campo"><label class="etq" for="evDireccion">Dirección completa</label>
+              <input type="text" id="evDireccion" placeholder="Referencia en Tonatico" required></div>
+          </div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="evEmpleados">No. de empleados</label>
+              <input type="number" id="evEmpleados" min="0" placeholder="Ej. 8"></div>
+            <div class="campo"><label class="etq" for="evTelefonoFijo">Teléfono fijo / solicitante</label>
+              <input type="tel" id="evTelefonoFijo" placeholder="Ej. 7221234567"></div>
+            <div class="campo"><label class="etq" for="evHorario">Horario de atención</label>
+              <input type="text" id="evHorario" placeholder="Ej. Lun-Vie 09:00-18:00"></div>
+          </div>
+          <div class="campo"><label class="etq" for="evCorreo">Correo electrónico</label>
+            <input type="email" id="evCorreo" placeholder="correo@ejemplo.com"></div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">2. Señalización y medidas de seguridad</div>
+          <div class="tabla-scroll">
+            <table class="tabla-verif" id="tablaMedidas02">
+              <thead>
+                <tr><th>Descripción / Señalamiento</th><th>Aplica</th><th>Cantidad</th><th>Observaciones</th></tr>
+              </thead>
+              <tbody id="cuerpoMedidas02"></tbody>
+            </table>
+          </div>
+          <div class="fila-3" style="margin-top:12px;">
+            <div class="campo"><label class="etq" for="evProgramaEsp">Programa Específico PC (NTE-001-CGPC-2016)</label>
+              <select id="evProgramaEsp">
+                <option value="No">No</option><option value="Si">Sí</option><option value="En proceso">En proceso</option>
+              </select></div>
+            <div class="campo"><label class="etq" for="evFechaProg">Fecha de elaboración del programa</label>
+              <input type="date" id="evFechaProg"></div>
+            <div class="campo"><label class="etq" for="evObsProg">Observaciones del programa</label>
+              <input type="text" id="evObsProg" placeholder="Notas"></div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">3. Abastecimiento de gas y combustible</div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="gasTipo">Tipo</label>
+              <input type="text" id="gasTipo" placeholder="Cilindro 30 kg / estacionario"></div>
+            <div class="campo"><label class="etq" for="gasCantidad">Cantidad</label>
+              <input type="number" id="gasCantidad" min="0" placeholder="Ej. 1"></div>
+            <div class="campo"><label class="etq" for="gasFechaFab">Fecha de fabricación</label>
+              <input type="text" id="gasFechaFab" placeholder="MM/AAAA"></div>
+          </div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="gasUbicacion">Ubicación</label>
+              <input type="text" id="gasUbicacion" placeholder="Patio, azotea, exterior..."></div>
+            <div class="campo"><label class="etq" for="gasEstado">Estado físico</label>
+              <select id="gasEstado"><option>N/A</option><option>Buen estado</option><option>Regular</option><option>Mal estado</option></select></div>
+            <div class="campo"><label class="etq" for="gasLeyenda">Leyenda de identificación</label>
+              <select id="gasLeyenda"><option>N/A</option><option>Si</option><option>No</option></select></div>
+          </div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="gasVentilado">Ventilado</label>
+              <select id="gasVentilado"><option>N/A</option><option>Si</option><option>No</option></select></div>
+            <div class="campo"><label class="etq" for="gasRegulador">Regulador</label>
+              <select id="gasRegulador"><option>N/A</option><option>Si</option><option>No</option></select></div>
+            <div class="campo"><label class="etq" for="gasValvula">Válvula de cierre rápido</label>
+              <select id="gasValvula"><option>N/A</option><option>Si</option><option>No</option></select></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="gasIgnicion">Retirado de fuente de ignición</label>
+              <select id="gasIgnicion"><option>N/A</option><option>Si</option><option>No</option></select></div>
+            <div class="campo"><label class="etq" for="gasBocatoma">Bocatoma</label>
+              <input type="text" id="gasBocatoma" placeholder="Estado / ubicación"></div>
+          </div>
+          <div class="campo" style="margin-bottom:0;"><label class="etq" for="gasObservaciones">Observaciones de gas</label>
+            <input type="text" id="gasObservaciones" placeholder="Observaciones adicionales"></div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">4. Equipo de extinción de incendios</div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="extDesc">Descripción / Tipo</label>
+              <input type="text" id="extDesc" placeholder="PQS ABC"></div>
+            <div class="campo"><label class="etq" for="extCantidad">Cantidad</label>
+              <input type="number" id="extCantidad" min="0" placeholder="Ej. 2"></div>
+            <div class="campo"><label class="etq" for="extCapacidad">Capacidad</label>
+              <input type="text" id="extCapacidad" placeholder="4.5 kg / 6 kg"></div>
+          </div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="extContenido">Contenido</label>
+              <input type="text" id="extContenido" placeholder="Polvo químico seco"></div>
+            <div class="campo"><label class="etq" for="extRecarga">Última recarga</label>
+              <input type="text" id="extRecarga" placeholder="Vigente / fecha"></div>
+            <div class="campo"><label class="etq" for="extVigencia">Vigencia</label>
+              <input type="text" id="extVigencia" placeholder="Ej. 2027"></div>
+          </div>
+          <div class="fila-3">
+            <div class="campo"><label class="etq" for="extSenalizado">Señalizado</label>
+              <select id="extSenalizado"><option>Si</option><option>No</option><option>N/A</option></select></div>
+            <div class="campo"><label class="etq" for="extObstaculos">Libre de obstáculos</label>
+              <select id="extObstaculos"><option>Si</option><option>No</option><option>N/A</option></select></div>
+            <div class="campo"><label class="etq" for="extObs">Observaciones</label>
+              <input type="text" id="extObs" placeholder="Presión, altura, ubicación"></div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">5. Evidencias fotográficas (opcional)</div>
+          <div class="drive-box">
+            <p class="drive-nota">Carga fotos del establecimiento (fachada, señalización, extintores, gas). Vinculación con Drive pendiente.</p>
+            <div class="adjunto-card">
+              <h4>Fotos de evidencia 02</h4>
+              <small>Una o varias fotografías JPG / PNG / WebP</small>
+              <input type="file" id="fileEv02" accept="image/*" multiple onchange="prepararEvidencias02(this)">
+              <div id="infoEv02" class="archivo-info">Sin fotos seleccionadas.</div>
+              <div id="listaEv02" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirEv02" class="btn-subir-drive" onclick="avisoDriveEv02()" disabled>Subir evidencias a Drive (pendiente)</button>
+              <div id="linkEv02" class="drive-link-resultado"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">6. Recomendaciones generales y firmas</div>
+          <div class="campo"><label class="etq" for="evRecomendaciones">Recomendaciones generales</label>
+            <textarea id="evRecomendaciones" placeholder="Recomendaciones emitidas..."></textarea></div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="evServidor">Servidor público que evalúa</label>
+              <input type="text" id="evServidor" placeholder="Nombre del inspector"></div>
+            <div class="campo"><label class="etq" for="evCiudadanoFirma">Ciudadano responsable del inmueble</label>
+              <input type="text" id="evCiudadanoFirma" placeholder="Nombre de quien firma"></div>
+          </div>
+          <div class="campo" style="margin-bottom:0;"><label class="etq" for="evCoordinador">Coordinador Municipal</label>
+            <input type="text" id="evCoordinador" value="TUM. EDGAR EDUARDO ZAVALA CELIS"></div>
+
+          <div class="fundamento-box">
+            <strong>Fundamento legal (Bando Municipal de Tonatico 2026):</strong>
+            <ul>
+              <li><strong>Art. 20, dep. 5:</strong> crea la Coordinación Municipal de PC, GIR y Bomberos.</li>
+              <li><strong>Art. 114, frac. I, inc. h e i:</strong> licencia comercial exige visto bueno de PC.</li>
+              <li><strong>Art. 162, frac. VII y VIII:</strong> verificación y expedición de visto bueno.</li>
+              <li><strong>Art. 163:</strong> simulacros anuales con señalización.</li>
+              <li><strong>Art. 164:</strong> permisos de construcción requieren dictamen.</li>
+              <li><strong>Art. 165:</strong> plan específico y brigadas si plantilla &gt; 10.</li>
+              <li><strong>Art. 179:</strong> programa específico para afluencia masiva.</li>
+              <li><strong>Art. 185:</strong> evaluación técnica de bienes expuestos.</li>
+              <li><strong>Art. 221, frac. II:</strong> clausura provisional por incumplimiento.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar acta / resumen de evaluación</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarEvaluacion02()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox02" class="salida-box">
+          <span id="estatusBadge02" class="estatus-badge estatus-completo">EVALUACIÓN TÉCNICA REGISTRADA</span>
+          <h3>Resumen del Formato de Evaluación Técnica Oficial</h3>
+          <textarea id="textoResumen02" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTextoEv02()">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+          <div id="msgCopiado02" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 03: PROGRAMA INTERNO -->
+    <div id="vistaPrograma03" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2>03. Validación de Programa Interno de Protección Civil</h2>
+        <p>Para negocios, escuelas y empresas que ya cuentan con su programa. PC lo revisa y lo valida; sin validación, otros trámites no lo aceptan.</p>
+      </div>
+
+      <form id="formPrograma03" onsubmit="event.preventDefault(); generarPrograma03();">
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos del inmueble / empresa</div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="progFecha">Fecha de recepción</label>
+              <input type="date" id="progFecha" required></div>
+            <div class="campo"><label class="etq" for="progFolio">Folio / expediente</label>
+              <input type="text" id="progFolio" placeholder="Ej. PROG-2026-014"></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="progRazon">Razón social / Denominación</label>
+              <input type="text" id="progRazon" placeholder="Nombre del negocio, escuela o empresa" required></div>
+            <div class="campo"><label class="etq" for="progRepresentante">Representante legal</label>
+              <input type="text" id="progRepresentante" placeholder="Nombre del representante" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="progDireccion">Dirección del inmueble</label>
+              <input type="text" id="progDireccion" placeholder="Calle, número, colonia" required></div>
+            <div class="campo"><label class="etq" for="progTelefono">Teléfono de contacto</label>
+              <input type="tel" id="progTelefono" placeholder="Ej. 7221234567"></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="progGiro">Giro / actividad</label>
+              <input type="text" id="progGiro" placeholder="Ej. Restaurante, escuela primaria, fábrica..."></div>
+            <div class="campo"><label class="etq" for="progAforo">Aforo / plantilla</label>
+              <input type="text" id="progAforo" placeholder="Ej. 80 personas / 15 empleados"></div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">2. Carga de documentos del Programa Interno</div>
+          <div class="drive-box">
+            <p class="drive-nota">
+              Adjunta los documentos del Programa Interno de Protección Civil. La vinculación con Google Drive queda pendiente para más adelante.
+            </p>
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Programa Interno (documento completo)</h4>
+                <small>PDF del programa firmado y vigente</small>
+                <input type="file" id="fileProgDoc" accept="application/pdf,image/*" onchange="prepararArchivoProg('doc', this)">
+                <div id="infoProgDoc" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirProgDoc" class="btn-subir-drive" onclick="avisoNubeProg('doc')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkProgDoc" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Acta de constitución de brigadas</h4>
+                <small>PDF o imagen del acta firmada</small>
+                <input type="file" id="fileProgActa" accept="application/pdf,image/*" onchange="prepararArchivoProg('acta', this)">
+                <div id="infoProgActa" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirProgActa" class="btn-subir-drive" onclick="avisoNubeProg('acta')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkProgActa" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Planos / croquis con señalización</h4>
+                <small>Plano de rutas de evacuación y puntos de reunión</small>
+                <input type="file" id="fileProgPlano" accept="application/pdf,image/*" onchange="prepararArchivoProg('plano', this)">
+                <div id="infoProgPlano" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirProgPlano" class="btn-subir-drive" onclick="avisoNubeProg('plano')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkProgPlano" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Directorio de brigadistas</h4>
+                <small>Listado con nombres y funciones</small>
+                <input type="file" id="fileProgDirectorio" accept="application/pdf,.doc,.docx,.xls,.xlsx" onchange="prepararArchivoProg('directorio', this)">
+                <div id="infoProgDirectorio" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirProgDirectorio" class="btn-subir-drive" onclick="avisoNubeProg('directorio')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkProgDirectorio" class="drive-link-resultado"></div>
+              </div>
+            </div>
+
+            <div class="adjunto-card" style="margin-top:12px;">
+              <h4>Evidencias de simulacros</h4>
+              <small>Fotos o PDF de simulacros realizados</small>
+              <input type="file" id="fileProgSimulacros" accept="image/*,application/pdf" multiple onchange="prepararSimulacrosProg(this)">
+              <div id="infoProgSimulacros" class="archivo-info">Sin archivos seleccionados.</div>
+              <div id="listaProgSimulacros" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirProgSimulacros" class="btn-subir-drive" onclick="avisoNubeProg('simulacros')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <div id="linkProgSimulacros" class="drive-link-resultado"></div>
+            </div>
+
+            <div class="campo" style="margin-top:14px; margin-bottom:0;">
+              <label class="etq" for="progObservaciones">Observaciones / pendientes del expediente</label>
+              <textarea id="progObservaciones" placeholder="Anota faltantes, aclaraciones o pendientes del programa..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar resumen de validación</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarPrograma03()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox03" class="salida-box">
+          <span id="estatusBadge03" class="estatus-badge estatus-completo">EXPEDIENTE DE PROGRAMA REGISTRADO</span>
+          <h3>Resumen para validación</h3>
+          <textarea id="textoResumen03" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTextoProg03()">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+          <div id="msgCopiado03" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 04: PIROTECNIA -->
+    <div id="vistaPirotecnia04" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2>04. Quema y venta de pirotecnia — Respaldo 📂</h2>
+        <p>Único trámite presencial (L-V de 9:00 a 15:00 h). Carga de archivos y respaldo 📂 para el sistema compartido en la nube con el archivo.</p>
+      </div>
+
+      <form id="formPirotecnia04" onsubmit="event.preventDefault(); generarRespaldo04();">
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos del trámite y respaldo 📂</div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="pirFecha">Fecha de recepción / registro</label>
+              <input type="date" id="pirFecha" required></div>
+            <div class="campo"><label class="etq" for="pirFolio">Folio / Clave de expediente 📂</label>
+              <input type="text" id="pirFolio" placeholder="Ej. PIR-2026-014"></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="pirSolicitante">Solicitante / Responsable</label>
+              <input type="text" id="pirSolicitante" placeholder="Nombre completo" required></div>
+            <div class="campo"><label class="etq" for="pirModalidad">Modalidad</label>
+              <select id="pirModalidad">
+                <option value="Quema de pirotecnia">Quema de pirotecnia</option>
+                <option value="Venta de pirotecnia">Venta de pirotecnia</option>
+                <option value="Quema y venta de pirotecnia">Quema y venta de pirotecnia</option>
+              </select></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="pirUbicacion">Lugar / Ubicación en Tonatico</label>
+              <input type="text" id="pirUbicacion" placeholder="Lugar de quema o punto de venta" required></div>
+            <div class="campo"><label class="etq" for="pirHorario">Fecha / Horario programado</label>
+              <input type="text" id="pirHorario" placeholder="Ej. Lun a Vie 09:00 - 15:00"></div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">2. Carga de archivos y respaldo 📂</div>
+          <div class="drive-box">
+            <p class="drive-nota">Carga los archivos del trámite. La conexión al sistema compartido en la nube con el archivo se configurará después.</p>
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Solicitud / Oficio del trámite</h4>
+                <small>Foto o PDF de solicitud / oficio</small>
+                <input type="file" id="filePirSolicitud" accept="image/*,application/pdf" onchange="prepararArchivoPir('solicitud', this)">
+                <div id="infoPirSolicitud" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirPirSolicitud" class="btn-subir-drive" onclick="avisoNubePendiente04('solicitud')" disabled>Respaldar en nube (pendiente)</button>
+                <div id="linkPirSolicitud" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Identificación / Carta responsiva</h4>
+                <small>Foto o PDF de identificación o responsiva</small>
+                <input type="file" id="filePirResponsiva" accept="image/*,application/pdf" onchange="prepararArchivoPir('responsiva', this)">
+                <div id="infoPirResponsiva" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirPirResponsiva" class="btn-subir-drive" onclick="avisoNubePendiente04('responsiva')" disabled>Respaldar en nube (pendiente)</button>
+                <div id="linkPirResponsiva" class="drive-link-resultado"></div>
+              </div>
+            </div>
+
+            <div class="adjunto-card" style="margin-top:12px;">
+              <h4>Archivos de respaldo 📂 y evidencia</h4>
+              <small>Uno o varios archivos (PDF, imágenes, documentos)</small>
+              <input type="file" id="filePirRespaldo" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" multiple onchange="prepararRespaldoPir(this)">
+              <div id="infoPirRespaldo" class="archivo-info">Sin archivos de respaldo 📂 seleccionados.</div>
+              <div id="listaPirRespaldo" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="avisoNubePendiente04('respaldo')" disabled>Enviar respaldo 📂 a nube (pendiente)</button>
+              <div id="linkPirRespaldo" class="drive-link-resultado"></div>
+            </div>
+
+            <div class="campo" style="margin-top:14px; margin-bottom:0;">
+              <label class="etq" for="pirObservaciones">Observaciones y medidas de seguridad verificadas</label>
+              <textarea id="pirObservaciones" placeholder="Medidas al implementar artefactos, notas del expediente..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar registro y respaldo 📂</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarPirotecnia04()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox04" class="salida-box">
+          <span id="estatusBadge04" class="estatus-badge estatus-completo">REGISTRO Y RESPALDO 📂 LISTO</span>
+          <h3>Resumen para Respaldo 📂</h3>
+          <textarea id="textoResumen04" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTextoPir04()">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+          <div id="msgCopiado04" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 05/06: MÓDULOS OPERATIVOS -->
+    <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2 id="tituloModulo0506">Módulo operativo</h2>
+        <p id="descModulo0506">Registro de solicitudes (incluyendo reenvíos por Presidencia), oficios, fotos y evaluación de medidas de seguridad.</p>
+      </div>
+
+      <form id="formOperativo0506" onsubmit="event.preventDefault(); generarReporte0506();">
+        <div class="seccion">
+          <div class="seccion-titulo">1. Recepción y canalización</div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="opFecha">Fecha de recepción</label>
+              <input type="date" id="opFecha" required></div>
+            <div class="campo"><label class="etq" for="opGestor">Gestor / Elemento que registra</label>
+              <input type="text" id="opGestor" placeholder="Nombre" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="opCanal">Vía de ingreso</label>
+              <select id="opCanal" onchange="evaluarCanalPresidencia()">
+                <option value="Reenviado por Presidencia">Reenviado por Presidencia</option>
+                <option value="Solicitud directa a la Coordinación">Solicitud directa a la Coordinación</option>
+              </select></div>
+            <div class="campo"><label class="etq" for="opFolio">Folio / Referencia de oficio</label>
+              <input type="text" id="opFolio" placeholder="Ej. PRES-TON-2026-045"></div>
+          </div>
+          <div class="campo" id="bloquePresidencia">
+            <label class="etq" for="opAreaPresidencia">Área o turno de Presidencia que reenvía</label>
+            <input type="text" id="opAreaPresidencia" placeholder="Ej. Secretaría Particular">
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="opFechaActividad">Fecha programada</label>
+              <input type="date" id="opFechaActividad"></div>
+            <div class="campo"><label class="etq" for="opHoraActividad">Hora programada</label>
+              <input type="time" id="opHoraActividad"></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="opLugar">Lugar / Sede en Tonatico</label>
+              <input type="text" id="opLugar" placeholder="Plaza, auditorio, escuela..." required></div>
+            <div class="campo"><label class="etq" for="opAsistentes">Aforo / Asistentes estimados</label>
+              <input type="number" id="opAsistentes" min="1" placeholder="Ej. 150"></div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">2. Oficios promoviente y ordenante</div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="opPromovente">Promovente</label>
+              <input type="text" id="opPromovente" placeholder="Quién solicita / organiza" required></div>
+            <div class="campo"><label class="etq" for="opOrdenante">Ordenante</label>
+              <input type="text" id="opOrdenante" placeholder="Autoridad que instruye" required></div>
+          </div>
+          <div class="fila-2">
+            <div class="campo"><label class="etq" for="opTelefono">Teléfono del promovente</label>
+              <input type="tel" id="opTelefono" placeholder="Ej. 7221234567"></div>
+            <div class="campo" id="campoSubtipo0506">
+              <label class="etq" id="etqSubtipo0506" for="opSubtipo">Tipo de actividad</label>
+              <input type="text" id="opSubtipo" placeholder="Ej. Evento masivo / Curso / Simulacro"></div>
+          </div>
+
+          <div class="drive-box" style="margin-top:8px;">
+            <p class="drive-nota">Adjunta foto o PDF de los oficios. La vinculación con Google Drive se configurará más adelante.</p>
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Oficio promoviente</h4>
+                <small>Foto o PDF</small>
+                <input type="file" id="fileOpPromovente" accept="image/*,application/pdf" onchange="prepararArchivoOp('promovente', this)">
+                <div id="infoOpPromovente" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirOpPromovente" class="btn-subir-drive" onclick="avisoDriveOpPendiente('promovente')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkOpPromovente" class="drive-link-resultado"></div>
+              </div>
+              <div class="adjunto-card">
+                <h4>Oficio ordenante</h4>
+                <small>Foto o PDF</small>
+                <input type="file" id="fileOpOrdenante" accept="image/*,application/pdf" onchange="prepararArchivoOp('ordenante', this)">
+                <div id="infoOpOrdenante" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirOpOrdenante" class="btn-subir-drive" onclick="avisoDriveOpPendiente('ordenante')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkOpOrdenante" class="drive-link-resultado"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">3. Fotos de evidencia</div>
+          <div class="drive-box">
+            <p class="drive-nota">Carga fotografías del sitio, accesos, rutas de evacuación o desarrollo de la actividad.</p>
+            <div class="adjunto-card">
+              <h4>Fotos de evidencia</h4>
+              <small>JPG / PNG / WebP</small>
+              <input type="file" id="fileOpEvidencias" accept="image/*" multiple onchange="prepararEvidenciasOp(this)">
+              <div id="infoOpEvidencias" class="archivo-info">Sin fotos seleccionadas.</div>
+              <div id="listaOpEvidencias" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="avisoDriveOpPendiente('evidencias')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <div id="linkOpEvidencias" class="drive-link-resultado"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">4. Evaluación de medidas de seguridad</div>
+          <div class="checklist">
+            <label class="req-item"><input type="checkbox" id="segRutasEvacuacion">
+              <div><strong>Rutas de evacuación y salidas despejadas</strong>
+                <small>Accesos libres, señalización visible y flujo seguro.</small></div></label>
+            <label class="req-item"><input type="checkbox" id="segPuntoReunion">
+              <div><strong>Punto de reunión definido</strong>
+                <small>Área segura identificada en caso de incidente.</small></div></label>
+            <label class="req-item"><input type="checkbox" id="segExtintoresBotiquin">
+              <div><strong>Extintores / botiquín / primeros auxilios</strong>
+                <small>Equipo preventivo disponible y accesible.</small></div></label>
+            <label class="req-item"><input type="checkbox" id="segControlAforoAccesos">
+              <div><strong>Control de aforo y delimitación perimetral</strong>
+                <small>Orden en entradas/salidas y perímetros seguros.</small></div></label>
+            <label class="req-item"><input type="checkbox" id="segInstalacionesRiesgo">
+              <div><strong>Instalaciones eléctricas, gas o fuentes de calor</strong>
+                <small>Revisión preventiva de conexiones, plantas o cilindros.</small></div></label>
+          </div>
+
+          <div class="fila-2" style="margin-top:12px;">
+            <div class="campo"><label class="etq" for="opDictamenSeguridad">Resultado de evaluación</label>
+              <select id="opDictamenSeguridad">
+                <option value="Condiciones favorables / medidas completas">Condiciones favorables / completas</option>
+                <option value="Condicionado a correcciones previas">Condicionado a correcciones</option>
+                <option value="Con observaciones / riesgo detectado">Con observaciones / riesgo detectado</option>
+              </select></div>
+            <div class="campo"><label class="etq" for="opResponsableSeguridad">Evaluador / Elemento que revisa</label>
+              <input type="text" id="opResponsableSeguridad" placeholder="Nombre de quien evalúa"></div>
+          </div>
+
+          <div class="campo" style="margin-bottom:0;">
+            <label class="etq" for="opObservaciones">Observaciones y recomendaciones</label>
+            <textarea id="opObservaciones" placeholder="Hallazgos, recomendaciones, pendientes..."></textarea>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar reporte del servicio</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarFormulario0506()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox0506" class="salida-box">
+          <span id="estatusBadge0506" class="estatus-badge"></span>
+          <h3>Resumen de registro y evaluación</h3>
+          <textarea id="textoResumen0506" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTexto0506('textoResumen0506')">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / PDF</button>
+          </div>
+          <div id="msgCopiado0506" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const MEDIDAS_02 = [
+      { id: 'rutaEvac', label: 'Rutas de evacuación (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'salidaEmerg', label: 'Salidas de emergencia (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'puntoReunion', label: 'Punto de reunión (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'zonaMenorRiesgo', label: 'Zona de menor riesgo (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'extintorSenal', label: 'Extintor (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'botiquinSenal', label: 'Botiquín (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'sismoIncendio', label: 'Qué hacer en sismo o incendio (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'altoVoltaje', label: 'Peligro por alto voltaje (señalamiento)', aplicaDefault: 'N/A' },
+      { id: 'nrosEmergencia', label: 'Listado de números de emergencia (señalamiento)', aplicaDefault: 'Si' },
+      { id: 'botiquinFisico', label: 'Botiquín (equipo / existencia)', aplicaDefault: 'Si' },
+      { id: 'lucesEmerg', label: 'Luces de emergencia', aplicaDefault: 'Si' },
+      { id: 'detectorHumo', label: 'Detector de humo', aplicaDefault: 'No' },
+      { id: 'cintaAntiderrapante', label: 'Cinta antiderrapante', aplicaDefault: 'N/A' },
+      { id: 'tuberiasSenal', label: 'Tuberías señalizadas según contenido', aplicaDefault: 'N/A' }
+    ];
+
+    function renderTablaMedidas02() {
+      const tbody = document.getElementById('cuerpoMedidas02');
+      tbody.innerHTML = '';
+      MEDIDAS_02.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="col-desc">${item.label}</td>
+          <td>
+            <select id="aplica_${item.id}">
+              <option value="Si" ${item.aplicaDefault === 'Si' ? 'selected' : ''}>Sí</option>
+              <option value="No" ${item.aplicaDefault === 'No' ? 'selected' : ''}>No</option>
+              <option value="N/A" ${item.aplicaDefault === 'N/A' ? 'selected' : ''}>N/A</option>
+            </select>
+          </td>
+          <td><input type="text" id="cant_${item.id}" placeholder="${item.aplicaDefault === 'N/A' ? 'N/A' : '0'}"></td>
+          <td><input type="text" id="obs_${item.id}" placeholder="Observaciones"></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+    renderTablaMedidas02();
+
+    let modalidadOpinion = 'Traslado de dominio';
+    let moduloActual0506 = '05';
+    const archivosSeleccionados = {};
+    let evidenciasSeleccionadas = [];
+    const archivosPirSeleccionados = {};
+    let respaldosPirSeleccionados = [];
+    const archivosOpSeleccionados = {};
+    let evidenciasOpSeleccionadas = [];
+    const archivosProgSeleccionados = {};
+    let simulacrosProgSeleccionados = [];
+    let evidencias02Seleccionadas = [];
+
+    document.getElementById('fechaRecepcion').valueAsDate = new Date();
+    document.getElementById('evFecha').valueAsDate = new Date();
+    document.getElementById('pirFecha').valueAsDate = new Date();
+    document.getElementById('opFecha').valueAsDate = new Date();
+    document.getElementById('progFecha').valueAsDate = new Date();
+
+    function ocultarTodasLasVistas() {
+      ['vistaMenu','vistaOpinion','vistaEvaluacion02','vistaPrograma03',
+       'vistaPirotecnia04','vistaOperativo0506'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+    }
+
+    function irAlMenu() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.remove('activa');
+      document.getElementById('vistaMenu').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirOpinionTecnica() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      document.getElementById('migajaTexto').textContent = '01. Opinión técnica / Traslado de dominio';
+      document.getElementById('vistaOpinion').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirEvaluacion02() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      document.getElementById('migajaTexto').textContent = '02. Inspección y verificación de establecimientos';
+      document.getElementById('vistaEvaluacion02').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirPrograma03() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      document.getElementById('migajaTexto').textContent = '03. Validación de Programa Interno de PC';
+      document.getElementById('vistaPrograma03').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirPirotecnia04() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      document.getElementById('migajaTexto').textContent = '04. Quema y venta de pirotecnia';
+      document.getElementById('vistaPirotecnia04').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirModuloOperativo(codigo) {
+      moduloActual0506 = codigo;
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      const subtipoInput = document.getElementById('opSubtipo');
+      const etqSubtipo = document.getElementById('etqSubtipo0506');
+      if (codigo === '05') {
+        document.getElementById('migajaTexto').textContent = '05. Cobertura de eventos masivos';
+        document.getElementById('tituloModulo0506').textContent = '05. Cobertura de eventos masivos';
+        document.getElementById('descModulo0506').textContent =
+          'Registro de coberturas de eventos masivos (incluyendo reenvíos por Presidencia), oficios, fotos y evaluación de medidas de seguridad.';
+        etqSubtipo.textContent = 'Tipo de evento masivo';
+        subtipoInput.placeholder = 'Ej. Fiesta patronal, jaripeo, evento deportivo';
+      } else {
+        document.getElementById('migajaTexto').textContent = '06. Cursos, pláticas y simulacros';
+        document.getElementById('tituloModulo0506').textContent = '06. Cursos, pláticas y simulacros';
+        document.getElementById('descModulo0506').textContent =
+          'Registro de cursos, pláticas y simulacros (incluyendo reenvíos por Presidencia), oficios, fotos y evaluación.';
+        etqSubtipo.textContent = 'Modalidad / Tema';
+        subtipoInput.placeholder = 'Ej. Simulacro de evacuación, plática de primeros auxilios';
+      }
+      evaluarCanalPresidencia();
+      document.getElementById('vistaOperativo0506').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function elegirModalidadOpinion(modalidad) {
+      modalidadOpinion = modalidad;
+      document.getElementById('btnModRiesgo').classList.toggle('seleccionada', modalidad === 'Opinión técnica de riesgo');
+      document.getElementById('btnModTraslado').classList.toggle('seleccionada', modalidad === 'Traslado de dominio');
+    }
+
+    function evaluarPromovente() {
+      const esTercero = document.getElementById('tipoPromovente').value !== 'Titular';
+      document.getElementById('campoRepresentante').style.display = esTercero ? 'block' : 'none';
+      actualizarChecklist();
+    }
+
+    function actualizarChecklist() {
+      const esTercero = document.getElementById('tipoPromovente').value !== 'Titular';
+      const cartaMarcada = document.getElementById('reqCartaPoder').checked;
+      document.getElementById('alertaCartaPoder').style.display = (esTercero && !cartaMarcada) ? 'block' : 'none';
+    }
+
+    function obtenerGPS() {
+      const estado = document.getElementById('gpsEstado');
+      if (!navigator.geolocation) {
+        estado.textContent = 'Este equipo no soporta geolocalización.';
+        return;
+      }
+      estado.textContent = 'Obteniendo coordenadas GPS...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById('latitud').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('longitud').value = pos.coords.longitude.toFixed(6);
+          document.getElementById('reqCoordenadas').checked = true;
+          actualizarChecklist();
+          estado.textContent = 'Coordenadas capturadas con éxito.';
+        },
+        () => { estado.textContent = 'No se pudo obtener GPS. Ingresa manualmente.'; },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    function capClave(clave) { return clave.charAt(0).toUpperCase() + clave.slice(1); }
+
+    /* --- Helpers genéricos para archivos --- */
+    function prepararArchivo(clave, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const infoEl = document.getElementById('info' + capClave(clave));
+      const btnEl = document.getElementById('btnSubir' + capClave(clave));
+      const linkEl = document.getElementById('link' + capClave(clave));
+      linkEl.innerHTML = '';
+      if (!archivo) {
+        delete archivosSeleccionados[clave];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+      archivosSeleccionados[clave] = archivo;
+      infoEl.textContent = `${archivo.name} (${(archivo.size / 1024).toFixed(1)} KB) — listo.`;
+      btnEl.disabled = false;
+      if (clave === 'oficio') document.getElementById('reqOficio').checked = true;
+      if (clave === 'titulo') document.getElementById('reqTitulo').checked = true;
+      if (clave === 'ine') document.getElementById('reqIne').checked = true;
+      if (clave === 'carta') document.getElementById('reqCartaPoder').checked = true;
+      actualizarChecklist();
+    }
+
+    function prepararEvidencias(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoEvidencias');
+      const listaEl = document.getElementById('listaEvidencias');
+      const btnEl = document.getElementById('btnSubirEvidencias');
+      const linkEl = document.getElementById('linkEvidencias');
+      linkEl.innerHTML = ''; listaEl.innerHTML = '';
+      if (!lista.length) {
+        evidenciasSeleccionadas = [];
+        infoEl.textContent = 'Sin fotos de evidencia seleccionadas.';
+        btnEl.disabled = true;
+        return;
+      }
+      evidenciasSeleccionadas = lista;
+      infoEl.textContent = `${lista.length} foto(s) seleccionada(s):`;
+      btnEl.disabled = false;
+      lista.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'evidencia-item';
+        d.textContent = `Evidencia ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(d);
+      });
+    }
+
+    function avisoDrivePendiente(clave) {
+      const linkEl = document.getElementById('link' + capClave(clave));
+      linkEl.innerHTML = '<span style="color:#92400e;">Conexión a Google Drive pendiente. El archivo queda registrado en el resumen.</span>';
+    }
+
+    /* --- 01: Resumen --- */
+    function generarExpediente() {
+      const fecha = document.getElementById('fechaRecepcion').value;
+      const gestor = document.getElementById('gestorNombre').value.trim();
+      const promovente = document.getElementById('tipoPromovente').value;
+      const telefono = document.getElementById('telefonoContacto').value.trim() || 'No registrado';
+      const titular = document.getElementById('nombreTitular').value.trim();
+      const representante = document.getElementById('nombreRepresentante').value.trim();
+      const ubicacion = document.getElementById('ubicacionPredio').value.trim();
+      const lat = document.getElementById('latitud').value.trim();
+      const lon = document.getElementById('longitud').value.trim();
+      const obs = document.getElementById('observaciones').value.trim() || 'Ninguna';
+
+      const reqs = [
+        { nombre: 'Oficio dirigido a la Coordinación', ok: document.getElementById('reqOficio').checked || Boolean(archivosSeleccionados.oficio) },
+        { nombre: 'Coordenadas del terreno', ok: document.getElementById('reqCoordenadas').checked || (Boolean(lat) && Boolean(lon)) },
+        { nombre: 'Título de propiedad', ok: document.getElementById('reqTitulo').checked || Boolean(archivosSeleccionados.titulo) },
+        { nombre: 'INE del titular', ok: document.getElementById('reqIne').checked || Boolean(archivosSeleccionados.ine) }
+      ];
+      if (promovente !== 'Titular') reqs.push({ nombre: 'Carta poder', ok: document.getElementById('reqCartaPoder').checked || Boolean(archivosSeleccionados.carta) });
+
+      const completos = reqs.filter(r => r.ok).map(r => '✓ ' + r.nombre);
+      const pendientes = reqs.filter(r => !r.ok).map(r => '✗ ' + r.nombre);
+
+      const etiquetas = { oficio: 'Oficio', titulo: 'Título', ine: 'INE', carta: 'Carta poder' };
+      const lineasAdjuntos = Object.keys(etiquetas).map(clave => {
+        const a = archivosSeleccionados[clave];
+        return `- ${etiquetas[clave]}: ${a ? a.name : 'Sin archivo adjunto'}`;
+      });
+      const lineasEvidencias = evidenciasSeleccionadas.length
+        ? evidenciasSeleccionadas.map((f, i) => `- Foto evidencia ${i + 1}: ${f.name}`)
+        : ['- Sin fotos de evidencia adjuntas'];
+
+      const badge = document.getElementById('estatusBadge');
+      if (pendientes.length === 0) {
+        badge.textContent = 'EXPEDIENTE COMPLETO';
+        badge.className = 'estatus-badge estatus-completo';
+      } else {
+        badge.textContent = 'PENDIENTES (' + pendientes.length + ')';
+        badge.className = 'estatus-badge estatus-pendiente';
+      }
+
+      const coordsTexto = (lat || lon) ? `${lat || '?'}, ${lon || '?'}` : 'Pendientes';
+      const etiquetaModalidad = modalidadOpinion === 'Traslado de dominio'
+        ? 'Traslado de dominio (como opinión técnica de riesgo)'
+        : 'Opinión técnica de riesgo';
+
+      const resumen = [
+        `TRÁMITE: ${etiquetaModalidad}`,
+        `FECHA: ${fecha}`,
+        `GESTOR: ${gestor}`,
+        `TITULAR: ${titular}`,
+        promovente !== 'Titular' ? `REPRESENTANTE: ${representante || 'No especificado'}` : 'MODALIDAD: Trámite directo por el titular',
+        `TELÉFONO: ${telefono}`,
+        `UBICACIÓN: ${ubicacion}`,
+        `COORDENADAS: ${coordsTexto}`,
+        '',
+        'REQUISITOS RECIBIDOS:',
+        ...(completos.length ? completos : ['Ninguno marcado aún']),
+        '',
+        'REQUISITOS PENDIENTES:',
+        ...(pendientes.length ? pendientes : ['Ninguno']),
+        '',
+        'ARCHIVOS DE REQUISITOS:',
+        ...lineasAdjuntos,
+        '',
+        'FOTOS DE EVIDENCIA:',
+        ...lineasEvidencias,
+        '',
+        `OBSERVACIONES: ${obs}`
+      ].join('\n');
+
+      const asunto = modalidadOpinion === 'Traslado de dominio'
+        ? 'la Opinión Técnica de Riesgo para el traslado de dominio'
+        : 'la Opinión Técnica de Riesgo';
+
+      const oficio = [
+        `Tonatico, Estado de México, a ${fecha}.`,
+        '',
+        'COORDINACIÓN MUNICIPAL DE PROTECCIÓN CIVIL,',
+        'GESTIÓN INTEGRAL DEL RIESGO Y BOMBEROS DE TONATICO',
+        'DEPARTAMENTO DE GESTIÓN INTEGRAL DEL RIESGO',
+        'PRESENTE.',
+        '',
+        `Por medio del presente se solicita ${asunto} del predio ubicado en ${ubicacion}, a nombre del titular ${titular}${promovente !== 'Titular' && representante ? `, presentado por ${representante}` : ''}.`,
+        '',
+        `Coordenadas del terreno: ${coordsTexto}.`,
+        `Teléfono de contacto: ${telefono}.`,
+        '',
+        'Sin otro particular, se anexan los requisitos para la revisión técnica conducente.',
+        '',
+        'ATENTAMENTE',
+        promovente !== 'Titular' && representante ? `${representante} (En representación de ${titular})` : titular
+      ].join('\n');
+
+      document.getElementById('textoResumen').value = resumen;
+      document.getElementById('textoOficio').value = oficio;
+      document.getElementById('salidaBox').style.display = 'block';
+      document.getElementById('salidaBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTexto(id) {
+      const el = document.getElementById(id);
+      el.select();
+      document.execCommand('copy');
+      const m = document.getElementById('msgCopiado');
+      m.style.display = 'block';
+      setTimeout(() => m.style.display = 'none', 2200);
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('formTraslado').reset();
+      document.getElementById('fechaRecepcion').valueAsDate = new Date();
+      document.getElementById('campoRepresentante').style.display = 'none';
+      document.getElementById('alertaCartaPoder').style.display = 'none';
+      document.getElementById('gpsEstado').textContent = 'Usa GPS en campo o pega coordenadas de Maps.';
+      ['oficio','titulo','ine','carta'].forEach(clave => {
+        delete archivosSeleccionados[clave];
+        document.getElementById('info' + capClave(clave)).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubir' + capClave(clave)).disabled = true;
+        document.getElementById('link' + capClave(clave)).innerHTML = '';
+      });
+      evidenciasSeleccionadas = [];
+      document.getElementById('infoEvidencias').textContent = 'Sin fotos de evidencia seleccionadas.';
+      document.getElementById('listaEvidencias').innerHTML = '';
+      document.getElementById('btnSubirEvidencias').disabled = true;
+      document.getElementById('linkEvidencias').innerHTML = '';
+      document.getElementById('salidaBox').style.display = 'none';
+    }
+
+    /* --- 02: Evaluación --- */
+    function prepararEvidencias02(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoEv02');
+      const listaEl = document.getElementById('listaEv02');
+      const btnEl = document.getElementById('btnSubirEv02');
+      document.getElementById('linkEv02').innerHTML = '';
+      listaEl.innerHTML = '';
+      if (!lista.length) {
+        evidencias02Seleccionadas = [];
+        infoEl.textContent = 'Sin fotos seleccionadas.';
+        btnEl.disabled = true;
+        return;
+      }
+      evidencias02Seleccionadas = lista;
+      infoEl.textContent = `${lista.length} foto(s) seleccionada(s):`;
+      btnEl.disabled = false;
+      lista.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'evidencia-item';
+        d.textContent = `Foto ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(d);
+      });
+    }
+    function avisoDriveEv02() {
+      document.getElementById('linkEv02').innerHTML =
+        '<span style="color:#92400e;">Conexión a Google Drive pendiente. El archivo queda registrado en el resumen.</span>';
+    }
+
+    function generarEvaluacion02() {
+      const visitaNo = document.getElementById('evVisitaNo').value.trim();
+      const fecha = document.getElementById('evFecha').value;
+      const responsable = document.getElementById('evResponsable').value.trim();
+      const solicitante = document.getElementById('evSolicitante').value.trim();
+      const denominacion = document.getElementById('evDenominacion').value.trim();
+      const capacidad = document.getElementById('evCapacidad').value.trim() || 'No especificado';
+      const calle = document.getElementById('evCalle').value.trim();
+      const colonia = document.getElementById('evColonia').value.trim();
+      const direccion = document.getElementById('evDireccion').value.trim();
+      const empleados = document.getElementById('evEmpleados').value.trim() || 'No especificado';
+      const telFijo = document.getElementById('evTelefonoFijo').value.trim() || 'No registrado';
+      const horario = document.getElementById('evHorario').value.trim() || 'No especificado';
+      const correo = document.getElementById('evCorreo').value.trim() || 'No registrado';
+
+      const lineasMedidas = MEDIDAS_02.map(item => {
+        const apl = document.getElementById('aplica_' + item.id).value;
+        const cant = document.getElementById('cant_' + item.id).value.trim() || '-';
+        const obs = document.getElementById('obs_' + item.id).value.trim() || 'Sin obs.';
+        return `- ${item.label}: ${apl} | Cant: ${cant} | Obs: ${obs}`;
+      });
+
+      const progEsp = document.getElementById('evProgramaEsp').value;
+      const fechaProg = document.getElementById('evFechaProg').value || 'N/A';
+      const obsProg = document.getElementById('evObsProg').value.trim() || 'Sin obs.';
+      const gasTipo = document.getElementById('gasTipo').value.trim() || 'N/A';
+      const gasCant = document.getElementById('gasCantidad').value.trim() || '0';
+      const gasFab = document.getElementById('gasFechaFab').value.trim() || 'N/A';
+      const gasUbi = document.getElementById('gasUbicacion').value.trim() || 'N/A';
+      const gasEst = document.getElementById('gasEstado').value;
+      const gasLey = document.getElementById('gasLeyenda').value;
+      const gasVent = document.getElementById('gasVentilado').value;
+      const gasReg = document.getElementById('gasRegulador').value;
+      const gasValv = document.getElementById('gasValvula').value;
+      const gasIgn = document.getElementById('gasIgnicion').value;
+      const gasBoc = document.getElementById('gasBocatoma').value.trim() || 'N/A';
+      const gasObs = document.getElementById('gasObservaciones').value.trim() || 'Sin obs.';
+      const extDesc = document.getElementById('extDesc').value.trim() || 'N/A';
+      const extCant = document.getElementById('extCantidad').value.trim() || '0';
+      const extCap = document.getElementById('extCapacidad').value.trim() || 'N/A';
+      const extCont = document.getElementById('extContenido').value.trim() || 'N/A';
+      const extRec = document.getElementById('extRecarga').value.trim() || 'N/A';
+      const extVig = document.getElementById('extVigencia').value.trim() || 'N/A';
+      const extSen = document.getElementById('extSenalizado').value;
+      const extObsLibre = document.getElementById('extObstaculos').value;
+      const extObs = document.getElementById('extObs').value.trim() || 'Sin obs.';
+      const recs = document.getElementById('evRecomendaciones').value.trim() || 'Ninguna';
+      const servidor = document.getElementById('evServidor').value.trim() || 'No especificado';
+      const ciudadanoFirma = document.getElementById('evCiudadanoFirma').value.trim() || responsable;
+      const coordinador = document.getElementById('evCoordinador').value.trim() || 'TUM. EDGAR EDUARDO ZAVALA CELIS';
+
+      const lineasFotos = evidencias02Seleccionadas.length
+        ? evidencias02Seleccionadas.map((f, i) => `- Foto ${i + 1}: ${f.name}`)
+        : ['- Sin fotos adjuntas'];
+
+      const resumen = [
+        'FORMATO DE EVALUACIÓN TÉCNICA OFICIAL — 02. INSPECCIÓN Y VERIFICACIÓN DE ESTABLECIMIENTOS',
+        'COORDINACIÓN MUNICIPAL DE PC, GIR Y BOMBEROS, TONATICO, MÉXICO',
+        `VISITA NO.: ${visitaNo} | FECHA: ${fecha}`,
+        '',
+        'DATOS GENERALES:',
+        `- Responsable: ${responsable}`,
+        `- Solicitante: ${solicitante}`,
+        `- Denominación: ${denominacion}`,
+        `- Dirección: ${direccion} (Calle: ${calle || '-'} | Colonia: ${colonia || '-'})`,
+        `- Empleados: ${empleados} | Capacidad: ${capacidad}`,
+        `- Tel: ${telFijo} | Horario: ${horario} | Correo: ${correo}`,
+        '',
+        'MEDIDAS / SEÑALAMIENTO:',
+        ...lineasMedidas,
+        `- Programa Específico PC: ${progEsp} | Fecha: ${fechaProg} | Obs: ${obsProg}`,
+        '',
+        'GAS Y COMBUSTIBLE:',
+        `- Tipo: ${gasTipo} | Cant: ${gasCant} | Fab: ${gasFab} | Ubic: ${gasUbi}`,
+        `- Estado: ${gasEst} | Leyenda: ${gasLey} | Ventilado: ${gasVent} | Regulador: ${gasReg} | Válvula: ${gasValv}`,
+        `- Ignición: ${gasIgn} | Bocatoma: ${gasBoc} | Obs: ${gasObs}`,
+        '',
+        'EXTINTORES:',
+        `- Desc: ${extDesc} | Cant: ${extCant} | Cap: ${extCap} | Cont: ${extCont}`,
+        `- Recarga: ${extRec} | Vig: ${extVig} | Señalizado: ${extSen} | Libre: ${extObsLibre} | Obs: ${extObs}`,
+        '',
+        'EVIDENCIAS FOTOGRÁFICAS:',
+        ...lineasFotos,
+        '',
+        'RECOMENDACIONES:',
+        recs,
+        '',
+        'FIRMAS:',
+        `- Servidor público: ${servidor}`,
+        `- Ciudadano responsable: ${ciudadanoFirma}`,
+        `- Coordinador: ${coordinador}`
+      ].join('\n');
+
+      document.getElementById('textoResumen02').value = resumen;
+      document.getElementById('salidaBox02').style.display = 'block';
+      document.getElementById('salidaBox02').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTextoEv02() {
+      document.getElementById('textoResumen02').select();
+      document.execCommand('copy');
+      const m = document.getElementById('msgCopiado02');
+      m.style.display = 'block';
+      setTimeout(() => m.style.display = 'none', 2200);
+    }
+
+    function limpiarEvaluacion02() {
+      document.getElementById('formEvaluacion02').reset();
+      document.getElementById('evFecha').valueAsDate = new Date();
+      document.getElementById('evCoordinador').value = 'TUM. EDGAR EDUARDO ZAVALA CELIS';
+      renderTablaMedidas02();
+      evidencias02Seleccionadas = [];
+      document.getElementById('infoEv02').textContent = 'Sin fotos seleccionadas.';
+      document.getElementById('listaEv02').innerHTML = '';
+      document.getElementById('btnSubirEv02').disabled = true;
+      document.getElementById('linkEv02').innerHTML = '';
+      document.getElementById('salidaBox02').style.display = 'none';
+    }
+
+    /* --- 03: Programa Interno --- */
+    function prepararArchivoProg(tipo, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const sufijo = capClave(tipo);
+      const infoEl = document.getElementById('infoProg' + sufijo);
+      const btnEl = document.getElementById('btnSubirProg' + sufijo);
+      const linkEl = document.getElementById('linkProg' + sufijo);
+      linkEl.innerHTML = '';
+      if (!archivo) {
+        delete archivosProgSeleccionados[tipo];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+      archivosProgSeleccionados[tipo] = archivo;
+      infoEl.textContent = `${archivo.name} (${(archivo.size / 1024).toFixed(1)} KB) — listo.`;
+      btnEl.disabled = false;
+    }
+
+    function prepararSimulacrosProg(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoProgSimulacros');
+      const listaEl = document.getElementById('listaProgSimulacros');
+      const btnEl = document.getElementById('btnSubirProgSimulacros');
+      document.getElementById('linkProgSimulacros').innerHTML = '';
+      listaEl.innerHTML = '';
+      if (!lista.length) {
+        simulacrosProgSeleccionados = [];
+        infoEl.textContent = 'Sin archivos seleccionados.';
+        btnEl.disabled = true;
+        return;
+      }
+      simulacrosProgSeleccionados = lista;
+      infoEl.textContent = `${lista.length} archivo(s) seleccionado(s):`;
+      btnEl.disabled = false;
+      lista.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'evidencia-item';
+        d.textContent = `Evidencia ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(d);
+      });
+    }
+
+    function avisoNubeProg(clave) {
+      document.getElementById('linkProg' + capClave(clave)).innerHTML =
+        '<span style="color:#92400e;">Vinculación con Google Drive pendiente. El archivo queda registrado en el resumen.</span>';
+    }
+
+    function generarPrograma03() {
+      const fecha = document.getElementById('progFecha').value;
+      const folio = document.getElementById('progFolio').value.trim() || 'Sin folio';
+      const razon = document.getElementById('progRazon').value.trim();
+      const representante = document.getElementById('progRepresentante').value.trim();
+      const direccion = document.getElementById('progDireccion').value.trim();
+      const telefono = document.getElementById('progTelefono').value.trim() || 'No registrado';
+      const giro = document.getElementById('progGiro').value.trim() || 'No especificado';
+      const aforo = document.getElementById('progAforo').value.trim() || 'No especificado';
+      const obs = document.getElementById('progObservaciones').value.trim() || 'Ninguna';
+
+      const etiquetas = {
+        doc: 'Programa Interno (documento)',
+        acta: 'Acta de brigadas',
+        plano: 'Planos / croquis',
+        directorio: 'Directorio de brigadistas'
+      };
+      const lineasDocs = Object.keys(etiquetas).map(clave => {
+        const a = archivosProgSeleccionados[clave];
+        return `- ${etiquetas[clave]}: ${a ? a.name : 'Sin archivo adjunto'}`;
+      });
+      const lineasSim = simulacrosProgSeleccionados.length
+        ? simulacrosProgSeleccionados.map((f, i) => `- Evidencia simulacro ${i + 1}: ${f.name}`)
+        : ['- Sin evidencias de simulacros adjuntas'];
+
+      const docsCargados = Object.keys(archivosProgSeleccionados).length;
+      const badge = document.getElementById('estatusBadge03');
+      if (docsCargados >= 3) {
+        badge.textContent = 'EXPEDIENTE DE PROGRAMA REGISTRADO';
+        badge.className = 'estatus-badge estatus-completo';
+      } else {
+        badge.textContent = 'EXPEDIENTE PARCIAL (' + docsCargados + '/4 documentos)';
+        badge.className = 'estatus-badge estatus-pendiente';
+      }
+
+      const resumen = [
+        'TRÁMITE: 03. Validación de Programa Interno de Protección Civil',
+        `FECHA: ${fecha} | FOLIO: ${folio}`,
+        `RAZÓN SOCIAL: ${razon}`,
+        `REPRESENTANTE LEGAL: ${representante}`,
+        `DIRECCIÓN: ${direccion}`,
+        `TELÉFONO: ${telefono}`,
+        `GIRO / ACTIVIDAD: ${giro}`,
+        `AFORO / PLANTILLA: ${aforo}`,
+        '',
+        'DOCUMENTOS DEL PROGRAMA INTERNO:',
+        ...lineasDocs,
+        '',
+        'EVIDENCIAS DE SIMULACROS:',
+        ...lineasSim,
+        '',
+        `OBSERVACIONES: ${obs}`
+      ].join('\n');
+
+      document.getElementById('textoResumen03').value = resumen;
+      document.getElementById('salidaBox03').style.display = 'block';
+      document.getElementById('salidaBox03').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTextoProg03() {
+      document.getElementById('textoResumen03').select();
+      document.execCommand('copy');
+      const m = document.getElementById('msgCopiado03');
+      m.style.display = 'block';
+      setTimeout(() => m.style.display = 'none', 2200);
+    }
+
+    function limpiarPrograma03() {
+      document.getElementById('formPrograma03').reset();
+      document.getElementById('progFecha').valueAsDate = new Date();
+      ['doc','acta','plano','directorio'].forEach(tipo => {
+        delete archivosProgSeleccionados[tipo];
+        const sufijo = capClave(tipo);
+        document.getElementById('infoProg' + sufijo).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubirProg' + sufijo).disabled = true;
+        document.getElementById('linkProg' + sufijo).innerHTML = '';
+      });
+      simulacrosProgSeleccionados = [];
+      document.getElementById('infoProgSimulacros').textContent = 'Sin archivos seleccionados.';
+      document.getElementById('listaProgSimulacros').innerHTML = '';
+      document.getElementById('btnSubirProgSimulacros').disabled = true;
+      document.getElementById('linkProgSimulacros').innerHTML = '';
+      document.getElementById('salidaBox03').style.display = 'none';
+    }
+
+    /* --- 04: Pirotecnia --- */
+    function prepararArchivoPir(tipo, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const sufijo = capClave(tipo);
+      const infoEl = document.getElementById('infoPir' + sufijo);
+      const btnEl = document.getElementById('btnSubirPir' + sufijo);
+      const linkEl = document.getElementById('linkPir' + sufijo);
+      linkEl.innerHTML = '';
+      if (!archivo) {
+        delete archivosPirSeleccionados[tipo];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+      archivosPirSeleccionados[tipo] = archivo;
+      infoEl.textContent = `${archivo.name} (${(archivo.size / 1024).toFixed(1)} KB) — listo.`;
+      btnEl.disabled = false;
+    }
+
+    function prepararRespaldoPir(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoPirRespaldo');
+      const listaEl = document.getElementById('listaPirRespaldo');
+      const btnEl = document.getElementById('btnSubirPirRespaldo');
+      document.getElementById('linkPirRespaldo').innerHTML = '';
+      listaEl.innerHTML = '';
+      if (!lista.length) {
+        respaldosPirSeleccionados = [];
+        infoEl.textContent = 'Sin archivos de respaldo 📂 seleccionados.';
+        btnEl.disabled = true;
+        return;
+      }
+      respaldosPirSeleccionados = lista;
+      infoEl.textContent = `${lista.length} archivo(s) seleccionado(s):`;
+      btnEl.disabled = false;
+      lista.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'evidencia-item';
+        d.textContent = `Respaldo 📂 ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(d);
+      });
+    }
+
+    function avisoNubePendiente04(clave) {
+      document.getElementById('linkPir' + capClave(clave)).innerHTML =
+        '<span style="color:#92400e;">Sistema compartido en la nube pendiente. Queda registrado en el resumen.</span>';
+    }
+
+    function generarRespaldo04() {
+      const fecha = document.getElementById('pirFecha').value;
+      const folio = document.getElementById('pirFolio').value.trim() || 'Sin folio';
+      const solicitante = document.getElementById('pirSolicitante').value.trim();
+      const modalidad = document.getElementById('pirModalidad').value;
+      const ubicacion = document.getElementById('pirUbicacion').value.trim();
+      const horario = document.getElementById('pirHorario').value.trim() || 'Lun-Vie 09:00-15:00';
+      const obs = document.getElementById('pirObservaciones').value.trim() || 'Ninguna';
+
+      const archSol = archivosPirSeleccionados.solicitud ? archivosPirSeleccionados.solicitud.name : 'Sin archivo';
+      const archResp = archivosPirSeleccionados.responsiva ? archivosPirSeleccionados.responsiva.name : 'Sin archivo';
+      const lineasResp = respaldosPirSeleccionados.length
+        ? respaldosPirSeleccionados.map((f, i) => `- Respaldo 📂 ${i + 1}: ${f.name}`)
+        : ['- Sin archivos de respaldo 📂'];
+
+      const resumen = [
+        'TRÁMITE: 04. Quema y venta de pirotecnia — Respaldo 📂',
+        `FECHA: ${fecha} | FOLIO: ${folio}`,
+        `SOLICITANTE: ${solicitante}`,
+        `MODALIDAD: ${modalidad}`,
+        `UBICACIÓN: ${ubicacion} | HORARIO: ${horario}`,
+        '',
+        'ARCHIVOS CARGADOS:',
+        `- Solicitud / Oficio: ${archSol}`,
+        `- Identificación / Responsiva: ${archResp}`,
+        '',
+        'ARCHIVOS DE RESPALDO 📂:',
+        ...lineasResp,
+        '',
+        `OBSERVACIONES: ${obs}`
+      ].join('\n');
+
+      document.getElementById('textoResumen04').value = resumen;
+      document.getElementById('salidaBox04').style.display = 'block';
+      document.getElementById('salidaBox04').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTextoPir04() {
+      document.getElementById('textoResumen04').select();
+      document.execCommand('copy');
+      const m = document.getElementById('msgCopiado04');
+      m.style.display = 'block';
+      setTimeout(() => m.style.display = 'none', 2200);
+    }
+
+    function limpiarPirotecnia04() {
+      document.getElementById('formPirotecnia04').reset();
+      document.getElementById('pirFecha').valueAsDate = new Date();
+      ['solicitud','responsiva'].forEach(tipo => {
+        delete archivosPirSeleccionados[tipo];
+        const sufijo = capClave(tipo);
+        document.getElementById('infoPir' + sufijo).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubirPir' + sufijo).disabled = true;
+        document.getElementById('linkPir' + sufijo).innerHTML = '';
+      });
+      respaldosPirSeleccionados = [];
+      document.getElementById('infoPirRespaldo').textContent = 'Sin archivos de respaldo 📂 seleccionados.';
+      document.getElementById('listaPirRespaldo').innerHTML = '';
+      document.getElementById('btnSubirPirRespaldo').disabled = true;
+      document.getElementById('linkPirRespaldo').innerHTML = '';
+      document.getElementById('salidaBox04').style.display = 'none';
+    }
+
+    /* --- 05/06: Módulos operativos --- */
+    function evaluarCanalPresidencia() {
+      const canal = document.getElementById('opCanal').value;
+      document.getElementById('bloquePresidencia').style.display =
+        canal === 'Reenviado por Presidencia' ? 'block' : 'none';
+    }
+
+    function prepararArchivoOp(tipo, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const sufijo = capClave(tipo);
+      const infoEl = document.getElementById('infoOp' + sufijo);
+      const btnEl = document.getElementById('btnSubirOp' + sufijo);
+      const linkEl = document.getElementById('linkOp' + sufijo);
+      linkEl.innerHTML = '';
+      if (!archivo) {
+        delete archivosOpSeleccionados[tipo];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+      archivosOpSeleccionados[tipo] = archivo;
+      infoEl.textContent = `${archivo.name} (${(archivo.size / 1024).toFixed(1)} KB) — listo.`;
+      btnEl.disabled = false;
+    }
+
+    function prepararEvidenciasOp(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoOpEvidencias');
+      const listaEl = document.getElementById('listaOpEvidencias');
+      const btnEl = document.getElementById('btnSubirOpEvidencias');
+      document.getElementById('linkOpEvidencias').innerHTML = '';
+      listaEl.innerHTML = '';
+      if (!lista.length) {
+        evidenciasOpSeleccionadas = [];
+        infoEl.textContent = 'Sin fotos seleccionadas.';
+        btnEl.disabled = true;
+        return;
+      }
+      evidenciasOpSeleccionadas = lista;
+      infoEl.textContent = `${lista.length} foto(s) seleccionada(s):`;
+      btnEl.disabled = false;
+      lista.forEach((f, i) => {
+        const d = document.createElement('div');
+        d.className = 'evidencia-item';
+        d.textContent = `Evidencia ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(d);
+      });
+    }
+
+    function avisoDriveOpPendiente(clave) {
+      document.getElementById('linkOp' + capClave(clave)).innerHTML =
+        '<span style="color:#92400e;">Conexión a Google Drive pendiente. Queda asentado en el resumen.</span>';
+    }
+
+    function generarReporte0506() {
+      const nombreServicio = moduloActual0506 === '05'
+        ? '05. Cobertura de eventos masivos'
+        : '06. Cursos, pláticas y simulacros';
+      const fecha = document.getElementById('opFecha').value;
+      const gestor = document.getElementById('opGestor').value.trim();
+      const canal = document.getElementById('opCanal').value;
+      const folio = document.getElementById('opFolio').value.trim() || 'Sin folio';
+      const areaPres = document.getElementById('opAreaPresidencia').value.trim();
+      const fechaAct = document.getElementById('opFechaActividad').value || 'Por definir';
+      const horaAct = document.getElementById('opHoraActividad').value || 'Por definir';
+      const lugar = document.getElementById('opLugar').value.trim();
+      const asistentes = document.getElementById('opAsistentes').value.trim() || 'No especificado';
+      const promovente = document.getElementById('opPromovente').value.trim();
+      const ordenante = document.getElementById('opOrdenante').value.trim();
+      const telefono = document.getElementById('opTelefono').value.trim() || 'No registrado';
+      const subtipo = document.getElementById('opSubtipo').value.trim() || 'No especificado';
+      const dictamen = document.getElementById('opDictamenSeguridad').value;
+      const evaluador = document.getElementById('opResponsableSeguridad').value.trim() || gestor;
+      const obs = document.getElementById('opObservaciones').value.trim() || 'Ninguna';
+
+      const medidas = [
+        { label: 'Rutas de evacuación y salidas despejadas', ok: document.getElementById('segRutasEvacuacion').checked },
+        { label: 'Punto de reunión definido', ok: document.getElementById('segPuntoReunion').checked },
+        { label: 'Extintores / botiquín / primeros auxilios', ok: document.getElementById('segExtintoresBotiquin').checked },
+        { label: 'Control de aforo y delimitación perimetral', ok: document.getElementById('segControlAforoAccesos').checked },
+        { label: 'Instalaciones eléctricas, gas o fuentes de calor', ok: document.getElementById('segInstalacionesRiesgo').checked }
+      ];
+      const cumplidas = medidas.filter(m => m.ok).map(m => '✓ ' + m.label);
+      const faltantes = medidas.filter(m => !m.ok).map(m => '✗ ' + m.label);
+
+      const archProm = archivosOpSeleccionados.promovente ? archivosOpSeleccionados.promovente.name : 'Sin archivo';
+      const archOrd = archivosOpSeleccionados.ordenante ? archivosOpSeleccionados.ordenante.name : 'Sin archivo';
+      const lineasFotos = evidenciasOpSeleccionadas.length
+        ? evidenciasOpSeleccionadas.map((f, i) => `- Foto evidencia ${i + 1}: ${f.name}`)
+        : ['- Sin fotos adjuntas'];
+
+      const badge = document.getElementById('estatusBadge0506');
+      if (faltantes.length === 0) {
+        badge.textContent = 'MEDIDAS COMPLETAS / VERIFICADAS';
+        badge.className = 'estatus-badge estatus-completo';
+      } else {
+        badge.textContent = `PENDIENTES (${faltantes.length})`;
+        badge.className = 'estatus-badge estatus-pendiente';
+      }
+
+      const resumen = [
+        `SERVICIO: ${nombreServicio}`,
+        `FECHA REGISTRO: ${fecha}`,
+        `REGISTRADO POR: ${gestor}`,
+        `CANALIZACIÓN: ${canal}${canal === 'Reenviado por Presidencia' && areaPres ? ` (${areaPres})` : ''}`,
+        `FOLIO: ${folio}`,
+        `DETALLE: ${subtipo}`,
+        `FECHA Y HORA: ${fechaAct} | ${horaAct}`,
+        `LUGAR: ${lugar}`,
+        `AFORO: ${asistentes}`,
+        `PROMOVENTE: ${promovente} (Tel: ${telefono})`,
+        `ORDENANTE: ${ordenante}`,
+        '',
+        'OFICIOS:',
+        `- Promoviente: ${archProm}`,
+        `- Ordenante: ${archOrd}`,
+        '',
+        'FOTOS DE EVIDENCIA:',
+        ...lineasFotos,
+        '',
+        `EVALUACIÓN (${dictamen}) — Evaluador: ${evaluador}`,
+        'MEDIDAS VERIFICADAS:',
+        ...(cumplidas.length ? cumplidas : ['Ninguna marcada']),
+        '',
+        'MEDIDAS PENDIENTES:',
+        ...(faltantes.length ? faltantes : ['Ninguna']),
+        '',
+        `OBSERVACIONES: ${obs}`
+      ].join('\n');
+
+      document.getElementById('textoResumen0506').value = resumen;
+      document.getElementById('salidaBox0506').style.display = 'block';
+      document.getElementById('salidaBox0506').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTexto0506() {
+      document.getElementById('textoResumen0506').select();
+      document.execCommand('copy');
+      const m = document.getElementById('msgCopiado0506');
+      m.style.display = 'block';
+      setTimeout(() => m.style.display = 'none', 2200);
+    }
+
+    function limpiarFormulario0506() {
+      document.getElementById('formOperativo0506').reset();
+      document.getElementById('opFecha').valueAsDate = new Date();
+      evaluarCanalPresidencia();
+      ['promovente','ordenante'].forEach(tipo => {
+        delete archivosOpSeleccionados[tipo];
+        const sufijo = capClave(tipo);
+        document.getElementById('infoOp' + sufijo).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubirOp' + sufijo).disabled = true;
+        document.getElementById('linkOp' + sufijo).innerHTML = '';
+      });
+      evidenciasOpSeleccionadas = [];
+      document.getElementById('infoOpEvidencias').textContent = 'Sin fotos seleccionadas.';
+      document.getElementById('listaOpEvidencias').innerHTML = '';
+      document.getElementById('btnSubirOpEvidencias').disabled = true;
+      document.getElementById('linkOpEvidencias').innerHTML = '';
+      document.getElementById('salidaBox0506').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
