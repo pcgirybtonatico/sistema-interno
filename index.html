@@ -30,7 +30,7 @@
     }
 
     .contenedor {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       background: var(--tarjeta);
       border-radius: 14px;
@@ -328,6 +328,7 @@
     input[type="text"],
     input[type="tel"],
     input[type="date"],
+    input[type="url"],
     select,
     textarea {
       width: 100%;
@@ -414,6 +415,106 @@
       font-weight: bold;
     }
 
+    .drive-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .drive-nota {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+
+    .adjunto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .adjunto-grid { grid-template-columns: 1fr; }
+    }
+
+    .adjunto-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .adjunto-card h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--texto);
+    }
+
+    .adjunto-card small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .adjunto-card input[type="file"] {
+      width: 100%;
+      font-size: 12px;
+    }
+
+    .archivo-info {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--texto);
+      word-break: break-all;
+    }
+
+    .btn-subir-drive {
+      margin-top: 8px;
+      background: var(--azul);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-subir-drive:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .drive-link-resultado {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--verde);
+      word-break: break-all;
+    }
+
+    .drive-link-resultado a {
+      color: var(--azul);
+    }
+
+    .evidencia-lista {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .evidencia-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+
     .acciones {
       display: flex;
       gap: 10px;
@@ -491,7 +592,7 @@
 
     .texto-generado {
       width: 100%;
-      min-height: 210px;
+      min-height: 220px;
       background: #fff;
       border: 1px solid var(--borde);
       border-radius: 8px;
@@ -513,7 +614,7 @@
     @media print {
       body { background: #fff; padding: 0; }
       .contenedor { box-shadow: none; }
-      .barra-nav, .cuerpo > .seccion, .selector-modalidad, .acciones, .btn-gps, .gps-barra, .salida-box .acciones-salida { display: none !important; }
+      .barra-nav, .cuerpo > .seccion, .selector-modalidad, .acciones, .btn-gps, .gps-barra, .btn-subir-drive, .salida-box .acciones-salida { display: none !important; }
       .salida-box { display: block !important; border: none; padding: 0; }
     }
   </style>
@@ -755,10 +856,68 @@
           <div id="alertaCartaPoder" class="alerta-requisito">
             Se seleccionó trámite por tercero/gestor: recuerda verificar y marcar la Carta poder si ya fue entregada.
           </div>
+        </div>
 
-          <div class="campo" style="margin-top:12px;">
-            <label class="etq" for="observaciones">Observaciones / Documentos faltantes o enlace de carpeta</label>
-            <textarea id="observaciones" placeholder="Ej. Falta copia legible del título, se deja pendiente carta poder, link de Drive, etc."></textarea>
+        <!-- 4. ADJUNTAR FOTO O PDF Y FOTOS DE EVIDENCIA -->
+        <div class="seccion">
+          <div class="seccion-titulo">4. Adjuntar foto o PDF y fotos de evidencia</div>
+          <div class="drive-box">
+            <p class="drive-nota">
+              Selecciona o toma foto/PDF de los documentos y adjunta fotos de evidencia del predio (laderas, inundación, gas, accesos o entorno). La conexión directa a Google Drive se configurará más adelante.
+            </p>
+
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Oficio dirigido a la Coordinación</h4>
+                <small>Foto o PDF del oficio</small>
+                <input type="file" id="fileOficio" accept="image/*,application/pdf" onchange="prepararArchivo('oficio', this)">
+                <div id="infoOficio" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirOficio" class="btn-subir-drive" onclick="avisoDrivePendiente('oficio')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkOficio" class="drive-link-resultado"></div>
+              </div>
+
+              <div class="adjunto-card">
+                <h4>Título de propiedad</h4>
+                <small>Foto o PDF del título</small>
+                <input type="file" id="fileTitulo" accept="image/*,application/pdf" onchange="prepararArchivo('titulo', this)">
+                <div id="infoTitulo" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirTitulo" class="btn-subir-drive" onclick="avisoDrivePendiente('titulo')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkTitulo" class="drive-link-resultado"></div>
+              </div>
+
+              <div class="adjunto-card">
+                <h4>INE del titular</h4>
+                <small>Foto o PDF de la identificación</small>
+                <input type="file" id="fileIne" accept="image/*,application/pdf" onchange="prepararArchivo('ine', this)">
+                <div id="infoIne" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirIne" class="btn-subir-drive" onclick="avisoDrivePendiente('ine')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkIne" class="drive-link-resultado"></div>
+              </div>
+
+              <div class="adjunto-card">
+                <h4>Carta poder (si aplica)</h4>
+                <small>Foto o PDF de la carta poder</small>
+                <input type="file" id="fileCarta" accept="image/*,application/pdf" onchange="prepararArchivo('carta', this)">
+                <div id="infoCarta" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirCarta" class="btn-subir-drive" onclick="avisoDrivePendiente('carta')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkCarta" class="drive-link-resultado"></div>
+              </div>
+            </div>
+
+            <div class="adjunto-card" style="margin-top:12px;">
+              <h4>Fotos de evidencia del terreno / entorno</h4>
+              <small>Puedes seleccionar una o varias fotos de evidencia (laderas, inundación, gas, colindancias o accesos)</small>
+              <input type="file" id="fileEvidencias" accept="image/*" multiple onchange="prepararEvidencias(this)">
+              <div id="infoEvidencias" class="archivo-info">Sin fotos de evidencia seleccionadas.</div>
+              <div id="listaEvidencias" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="avisoDrivePendiente('evidencias')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <div id="linkEvidencias" class="drive-link-resultado"></div>
+            </div>
+
+            <div class="campo" style="margin-top:14px; margin-bottom:0;">
+              <label class="etq" for="observaciones">Observaciones / Documentos faltantes o notas de evidencia</label>
+              <textarea id="observaciones" placeholder="Ej. Falta copia legible del título, se deja pendiente carta poder, fotos de ladera o escurrimiento, etc."></textarea>
+            </div>
           </div>
         </div>
 
@@ -802,6 +961,8 @@
 
   <script>
     let modalidadOpinion = 'Traslado de dominio';
+    const archivosSeleccionados = {};
+    let evidenciasSeleccionadas = [];
 
     document.getElementById('fechaRecepcion').valueAsDate = new Date();
 
@@ -881,6 +1042,71 @@
       );
     }
 
+    function capClave(clave) {
+      return clave.charAt(0).toUpperCase() + clave.slice(1);
+    }
+
+    function prepararArchivo(clave, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const infoEl = document.getElementById('info' + capClave(clave));
+      const btnEl = document.getElementById('btnSubir' + capClave(clave));
+      const linkEl = document.getElementById('link' + capClave(clave));
+
+      linkEl.innerHTML = '';
+
+      if (!archivo) {
+        delete archivosSeleccionados[clave];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      archivosSeleccionados[clave] = archivo;
+      const tamKb = (archivo.size / 1024).toFixed(1);
+      infoEl.textContent = `${archivo.name} (${tamKb} KB) — listo en el expediente.`;
+      btnEl.disabled = false;
+
+      if (clave === 'oficio') document.getElementById('reqOficio').checked = true;
+      if (clave === 'titulo') document.getElementById('reqTitulo').checked = true;
+      if (clave === 'ine') document.getElementById('reqIne').checked = true;
+      if (clave === 'carta') document.getElementById('reqCartaPoder').checked = true;
+      actualizarChecklist();
+    }
+
+    function prepararEvidencias(inputEl) {
+      const listaArchivos = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoEvidencias');
+      const listaEl = document.getElementById('listaEvidencias');
+      const btnEl = document.getElementById('btnSubirEvidencias');
+      const linkEl = document.getElementById('linkEvidencias');
+
+      linkEl.innerHTML = '';
+      listaEl.innerHTML = '';
+
+      if (!listaArchivos.length) {
+        evidenciasSeleccionadas = [];
+        infoEl.textContent = 'Sin fotos de evidencia seleccionadas.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      evidenciasSeleccionadas = listaArchivos;
+      infoEl.textContent = `${listaArchivos.length} foto(s) de evidencia seleccionada(s):`;
+      btnEl.disabled = false;
+
+      listaArchivos.forEach((foto, idx) => {
+        const item = document.createElement('div');
+        item.className = 'evidencia-item';
+        item.textContent = `Evidencia ${idx + 1}: ${foto.name} (${(foto.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(item);
+      });
+    }
+
+    function avisoDrivePendiente(clave) {
+      const linkEl = document.getElementById('link' + capClave(clave));
+      linkEl.innerHTML = '<span style="color:#92400e;">Conexión a Google Drive pendiente para más adelante; el archivo ya queda registrado en el resumen del expediente.</span>';
+    }
+
     function generarExpediente() {
       const fecha = document.getElementById('fechaRecepcion').value;
       const gestor = document.getElementById('gestorNombre').value.trim();
@@ -894,18 +1120,35 @@
       const obs = document.getElementById('observaciones').value.trim() || 'Ninguna';
 
       const reqs = [
-        { nombre: 'Oficio dirigido a la Coordinación', ok: document.getElementById('reqOficio').checked },
+        { nombre: 'Oficio dirigido a la Coordinación', ok: document.getElementById('reqOficio').checked || Boolean(archivosSeleccionados.oficio) },
         { nombre: 'Coordenadas del terreno (latitud y longitud)', ok: document.getElementById('reqCoordenadas').checked || (Boolean(lat) && Boolean(lon)) },
-        { nombre: 'Título de propiedad', ok: document.getElementById('reqTitulo').checked },
-        { nombre: 'INE del titular', ok: document.getElementById('reqIne').checked }
+        { nombre: 'Título de propiedad', ok: document.getElementById('reqTitulo').checked || Boolean(archivosSeleccionados.titulo) },
+        { nombre: 'INE del titular', ok: document.getElementById('reqIne').checked || Boolean(archivosSeleccionados.ine) }
       ];
 
       if (promovente !== 'Titular') {
-        reqs.push({ nombre: 'Carta poder', ok: document.getElementById('reqCartaPoder').checked });
+        reqs.push({ nombre: 'Carta poder', ok: document.getElementById('reqCartaPoder').checked || Boolean(archivosSeleccionados.carta) });
       }
 
       const completos = reqs.filter(r => r.ok).map(r => '✓ ' + r.nombre);
       const pendientes = reqs.filter(r => !r.ok).map(r => '✗ ' + r.nombre);
+
+      const lineasAdjuntos = ['oficio', 'titulo', 'ine', 'carta'].map(clave => {
+        const etiquetas = {
+          oficio: 'Oficio dirigido a la Coordinación',
+          titulo: 'Título de propiedad',
+          ine: 'INE del titular',
+          carta: 'Carta poder'
+        };
+        if (archivosSeleccionados[clave]) {
+          return `- ${etiquetas[clave]}: ${archivosSeleccionados[clave].name}`;
+        }
+        return `- ${etiquetas[clave]}: Sin archivo adjunto`;
+      });
+
+      const lineasEvidencias = evidenciasSeleccionadas.length
+        ? evidenciasSeleccionadas.map((f, i) => `- Foto evidencia ${i + 1}: ${f.name}`)
+        : ['- Sin fotos de evidencia adjuntas'];
 
       const badge = document.getElementById('estatusBadge');
       if (pendientes.length === 0) {
@@ -936,6 +1179,12 @@
         '',
         'REQUISITOS PENDIENTES:',
         ...(pendientes.length ? pendientes : ['Ninguno']),
+        '',
+        'ARCHIVOS DE REQUISITOS:',
+        ...lineasAdjuntos,
+        '',
+        'FOTOS DE EVIDENCIA:',
+        ...lineasEvidencias,
         '',
         `OBSERVACIONES: ${obs}`
       ].join('\n');
@@ -984,6 +1233,17 @@
       document.getElementById('campoRepresentante').style.display = 'none';
       document.getElementById('alertaCartaPoder').style.display = 'none';
       document.getElementById('gpsEstado').textContent = 'Puedes usar GPS en campo o pegar latitud y longitud de Maps.';
+      ['oficio', 'titulo', 'ine', 'carta'].forEach(clave => {
+        delete archivosSeleccionados[clave];
+        document.getElementById('info' + capClave(clave)).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubir' + capClave(clave)).disabled = true;
+        document.getElementById('link' + capClave(clave)).innerHTML = '';
+      });
+      evidenciasSeleccionadas = [];
+      document.getElementById('infoEvidencias').textContent = 'Sin fotos de evidencia seleccionadas.';
+      document.getElementById('listaEvidencias').innerHTML = '';
+      document.getElementById('btnSubirEvidencias').disabled = true;
+      document.getElementById('linkEvidencias').innerHTML = '';
       document.getElementById('salidaBox').style.display = 'none';
     }
   </script>
