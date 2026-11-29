@@ -30,7 +30,7 @@
     }
 
     .contenedor {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
       background: var(--tarjeta);
       border-radius: 14px;
@@ -328,6 +328,8 @@
     input[type="text"],
     input[type="tel"],
     input[type="date"],
+    input[type="time"],
+    input[type="number"],
     input[type="url"],
     select,
     textarea {
@@ -496,10 +498,6 @@
       word-break: break-all;
     }
 
-    .drive-link-resultado a {
-      color: var(--azul);
-    }
-
     .evidencia-lista {
       margin-top: 8px;
       display: flex;
@@ -614,7 +612,7 @@
     @media print {
       body { background: #fff; padding: 0; }
       .contenedor { box-shadow: none; }
-      .barra-nav, .cuerpo > .seccion, .selector-modalidad, .acciones, .btn-gps, .gps-barra, .btn-subir-drive, .salida-box .acciones-salida { display: none !important; }
+      .barra-nav, .cuerpo > .seccion, .cuerpo > form > .seccion, .selector-modalidad, .acciones, .btn-gps, .gps-barra, .btn-subir-drive, .salida-box .acciones-salida { display: none !important; }
       .salida-box { display: block !important; border: none; padding: 0; }
     }
   </style>
@@ -632,10 +630,10 @@
       <span id="migajaTexto" class="migaja">Menú general</span>
     </div>
 
-    <!-- VISTA 1: MENÚ GENERAL DE LOS 8 APARTADOS -->
+    <!-- VISTA 1: MENÚ GENERAL -->
     <div id="vistaMenu" class="cuerpo">
       <p class="menu-intro">
-        Selecciona el trámite o servicio que vas a atender. El apartado de <strong>Opinión técnica de riesgo / Traslado de dominio</strong> está habilitado para recolección; los demás apartados mostrarán el aviso de construcción.
+        Selecciona el trámite o servicio que vas a atender. Los trámites activos (<strong>01</strong>, <strong>05</strong> y <strong>06</strong>) cuentan con formulario de recolección; las secciones en construcción muestran el aviso de <strong>Apoyo Técnico y Difusión Digital</strong>.
       </p>
 
       <div class="grid-tramites">
@@ -683,53 +681,31 @@
           </div>
         </button>
 
-        <button type="button" class="tramite-card" onclick="abrirEnConstruccion('5. Cobertura de eventos masivos', 'Para que PC cubra fiestas, jaripeos, eventos religiosos, deportivos y masivos. Pídelo con anticipación.')">
+        <button type="button" class="tramite-card activo-operativo" onclick="abrirModuloOperativo('05')">
           <div class="tramite-top">
             <span class="tramite-num">05</span>
-            <span class="badge-construccion">EN CONSTRUCCIÓN</span>
+            <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
             <h2 class="tramite-titulo">Cobertura de eventos masivos</h2>
-            <p class="tramite-desc">Para que PC cubra fiestas, jaripeos, eventos religiosos, deportivos y masivos. Pídelo con anticipación.</p>
+            <p class="tramite-desc">Oficio promoviente y ordenante (reenvíos por Presidencia), fotos de evidencia y evaluación de medidas de seguridad.</p>
           </div>
         </button>
 
-        <button type="button" class="tramite-card" onclick="abrirEnConstruccion('6. Cursos, pláticas y simulacros', 'Para escuelas, empresas, comités y población. Temas como sismos, incendios, primeros auxilios y evacuación.')">
+        <button type="button" class="tramite-card activo-operativo" onclick="abrirModuloOperativo('06')">
           <div class="tramite-top">
             <span class="tramite-num">06</span>
-            <span class="badge-construccion">EN CONSTRUCCIÓN</span>
+            <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
             <h2 class="tramite-titulo">Cursos, pláticas y simulacros</h2>
-            <p class="tramite-desc">Para escuelas, empresas, comités y población. Temas como sismos, incendios, primeros auxilios y evacuación.</p>
-          </div>
-        </button>
-
-        <button type="button" class="tramite-card" onclick="abrirEnConstruccion('7. Traslados programados', 'Traslado a cita, hospital o estudio. Pídelo con al menos 6 a 8 días de anticipación; si es emergencia llama al 911.')">
-          <div class="tramite-top">
-            <span class="tramite-num">07</span>
-            <span class="badge-construccion">EN CONSTRUCCIÓN</span>
-          </div>
-          <div>
-            <h2 class="tramite-titulo">Traslados programados</h2>
-            <p class="tramite-desc">Traslado a cita, hospital o estudio. Pídelo con al menos 6 a 8 días de anticipación, si es emergencia llama al 911.</p>
-          </div>
-        </button>
-
-        <button type="button" class="tramite-card" onclick="abrirEnConstruccion('8. Atención a emergencias 24/7', 'Atención prehospitalaria, bomberos y rescate. Servicio disponible las 24 horas, línea directa 721 141 0954 o 911.')">
-          <div class="tramite-top">
-            <span class="tramite-num">08</span>
-            <span class="badge-construccion">EN CONSTRUCCIÓN</span>
-          </div>
-          <div>
-            <h2 class="tramite-titulo">Atención a emergencias 24/7</h2>
-            <p class="tramite-desc">Atención prehospitalaria, bomberos y rescate. Servicio disponible las 24 horas, línea directa 721 141 0954 o 911.</p>
+            <p class="tramite-desc">Oficio promoviente y ordenante (reenvíos por Presidencia), fotos de evidencia y evaluación de medidas de seguridad.</p>
           </div>
         </button>
       </div>
     </div>
 
-    <!-- VISTA 2: OPINIÓN TÉCNICA DE RIESGO / TRASLADO DE DOMINIO -->
+    <!-- VISTA 2: OPINIÓN TÉCNICA DE RIESGO / TRASLADO DE DOMINIO (01) -->
     <div id="vistaOpinion" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>¿Qué modalidad de Opinión Técnica vas a trabajar?</h2>
@@ -858,7 +834,6 @@
           </div>
         </div>
 
-        <!-- 4. ADJUNTAR FOTO O PDF Y FOTOS DE EVIDENCIA -->
         <div class="seccion">
           <div class="seccion-titulo">4. Adjuntar foto o PDF y fotos de evidencia</div>
           <div class="drive-box">
@@ -945,7 +920,229 @@
       </form>
     </div>
 
-    <!-- VISTA 3: SECCIONES EN CONSTRUCCIÓN -->
+    <!-- VISTA 3: MÓDULOS OPERATIVOS 05 Y 06 (EVENTOS MASIVOS / CURSOS, PLÁTICAS Y SIMULACROS) -->
+    <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2 id="tituloModulo0506">Módulo operativo</h2>
+        <p id="descModulo0506">
+          Registro de solicitudes (incluyendo reenvíos por medio de Presidencia), carga de oficio promoviente y ordenante, fotos de evidencia y evaluación de medidas de seguridad.
+        </p>
+      </div>
+
+      <form id="formOperativo0506" onsubmit="event.preventDefault(); generarReporte0506();">
+        <!-- 1. DATOS GENERALES Y REENVÍO PRESIDENCIA -->
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos de recepción y canalización</div>
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="opFecha">Fecha de recepción / registro</label>
+              <input type="date" id="opFecha" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="opGestor">Gestor / Elemento que registra</label>
+              <input type="text" id="opGestor" placeholder="Nombre de quien registra" required>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="opCanal">Vía de ingreso / canalización</label>
+              <select id="opCanal" onchange="evaluarCanalPresidencia()">
+                <option value="Reenviado por Presidencia">Reenviado por medio de Presidencia</option>
+                <option value="Solicitud directa a la Coordinación">Solicitud directa a la Coordinación</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="opFolio">Folio / Referencia de oficio</label>
+              <input type="text" id="opFolio" placeholder="Ej. PRES-TON-2026-045 o folio interno">
+            </div>
+          </div>
+
+          <div class="campo" id="bloquePresidencia">
+            <label class="etq" for="opAreaPresidencia">Área o turno de Presidencia que reenvía (si aplica)</label>
+            <input type="text" id="opAreaPresidencia" placeholder="Ej. Secretaría Particular / Presidencia Municipal">
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="opFechaActividad">Fecha programada de la actividad / evento</label>
+              <input type="date" id="opFechaActividad">
+            </div>
+            <div class="campo">
+              <label class="etq" for="opHoraActividad">Hora programada</label>
+              <input type="time" id="opHoraActividad">
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="opLugar">Lugar / Sede / Barrio / Localidad en Tonatico</label>
+              <input type="text" id="opLugar" placeholder="Ej. Plaza principal, auditorio, escuela, barrio..." required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="opAsistentes">Aforo / Asistentes estimados</label>
+              <input type="number" id="opAsistentes" min="1" placeholder="Ej. 150">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. OFICIO PROMOVIENTE Y ORDENANTE -->
+        <div class="seccion">
+          <div class="seccion-titulo">2. Oficio promoviente y ordenante</div>
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="opPromovente">Promovente (quién solicita / organiza)</label>
+              <input type="text" id="opPromovente" placeholder="Nombre del solicitante, comité, escuela o responsable" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="opOrdenante">Ordenante (autoridad o instancia que instruye / gira el oficio)</label>
+              <input type="text" id="opOrdenante" placeholder="Ej. Presidencia Municipal / Dirección / Coordinación" required>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="opTelefono">Teléfono de contacto del promovente</label>
+              <input type="tel" id="opTelefono" placeholder="Ej. 7221234567">
+            </div>
+            <div class="campo" id="campoSubtipo0506">
+              <label class="etq" id="etqSubtipo0506" for="opSubtipo">Tipo de actividad</label>
+              <input type="text" id="opSubtipo" placeholder="Ej. Evento masivo / Curso / Plática / Simulacro">
+            </div>
+          </div>
+
+          <div class="drive-box" style="margin-top:8px;">
+            <p class="drive-nota">
+              Sube o adjunta los archivos (foto o PDF) del <strong>oficio promoviente</strong> y del <strong>oficio ordenante</strong>. La conexión directa a Google Drive se configurará más adelante.
+            </p>
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Oficio promoviente</h4>
+                <small>Foto o PDF del oficio promoviente</small>
+                <input type="file" id="fileOpPromovente" accept="image/*,application/pdf" onchange="prepararArchivoOp('promovente', this)">
+                <div id="infoOpPromovente" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirOpPromovente" class="btn-subir-drive" onclick="avisoDriveOpPendiente('promovente')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkOpPromovente" class="drive-link-resultado"></div>
+              </div>
+
+              <div class="adjunto-card">
+                <h4>Oficio ordenante</h4>
+                <small>Foto o PDF del oficio ordenante</small>
+                <input type="file" id="fileOpOrdenante" accept="image/*,application/pdf" onchange="prepararArchivoOp('ordenante', this)">
+                <div id="infoOpOrdenante" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirOpOrdenante" class="btn-subir-drive" onclick="avisoDriveOpPendiente('ordenante')" disabled>Subir a Drive (pendiente)</button>
+                <div id="linkOpOrdenante" class="drive-link-resultado"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. EVIDENCIA PARA CARGA DE FOTOS -->
+        <div class="seccion">
+          <div class="seccion-titulo">3. Evidencia para carga de fotos</div>
+          <div class="drive-box">
+            <p class="drive-nota">
+              Carga las fotografías de evidencia del sitio, accesos, rutas de evacuación, puntos de reunión o desarrollo de la actividad. La subida directa a Google Drive se conectará más adelante.
+            </p>
+            <div class="adjunto-card">
+              <h4>Fotos de evidencia</h4>
+              <small>Puedes seleccionar una o varias fotografías (JPG / PNG / WebP)</small>
+              <input type="file" id="fileOpEvidencias" accept="image/*" multiple onchange="prepararEvidenciasOp(this)">
+              <div id="infoOpEvidencias" class="archivo-info">Sin fotos de evidencia seleccionadas.</div>
+              <div id="listaOpEvidencias" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="avisoDriveOpPendiente('evidencias')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <div id="linkOpEvidencias" class="drive-link-resultado"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. EVALUACIÓN DE MEDIDAS DE SEGURIDAD -->
+        <div class="seccion">
+          <div class="seccion-titulo">4. Evaluación de medidas de seguridad</div>
+          <div class="checklist">
+            <label class="req-item">
+              <input type="checkbox" id="segRutasEvacuacion">
+              <div>
+                <strong>Rutas de evacuación y salidas despejadas</strong>
+                <small>Accesos libres de obstáculos, señalización visible y flujo seguro de personas.</small>
+              </div>
+            </label>
+
+            <label class="req-item">
+              <input type="checkbox" id="segPuntoReunion">
+              <div>
+                <strong>Punto de reunión definido</strong>
+                <small>Área segura identificada para concentración en caso de incidente o simulacro.</small>
+              </div>
+            </label>
+
+            <label class="req-item">
+              <input type="checkbox" id="segExtintoresBotiquin">
+              <div>
+                <strong>Extintores / botiquín / primeros auxilios</strong>
+                <small>Equipo preventivo o de atención básica disponible y accesible.</small>
+              </div>
+            </label>
+
+            <label class="req-item">
+              <input type="checkbox" id="segControlAforoAccesos">
+              <div>
+                <strong>Control de aforo, accesos y delimitación perimetral</strong>
+                <small>Orden en entradas/salidas, perímetros seguros o zonas de riesgo controladas.</small>
+              </div>
+            </label>
+
+            <label class="req-item">
+              <input type="checkbox" id="segInstalacionesRiesgo">
+              <div>
+                <strong>Verificación de instalaciones eléctricas, gas o fuentes de calor</strong>
+                <small>Revisión preventiva de conexiones, plantas, carpas, cilindros o elementos de riesgo.</small>
+              </div>
+            </label>
+          </div>
+
+          <div class="fila-2" style="margin-top:12px;">
+            <div class="campo">
+              <label class="etq" for="opDictamenSeguridad">Resultado de evaluación de medidas de seguridad</label>
+              <select id="opDictamenSeguridad">
+                <option value="Condiciones favorables / medidas completas">Condiciones favorables / medidas completas</option>
+                <option value="Condicionado a correcciones previas">Condicionado a correcciones previas</option>
+                <option value="Con observaciones / riesgo detectado">Con observaciones / riesgo detectado</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="etq" for="opResponsableSeguridad">Evaluador / Elemento que revisa</label>
+              <input type="text" id="opResponsableSeguridad" placeholder="Nombre de quien evalúa">
+            </div>
+          </div>
+
+          <div class="campo" style="margin-bottom:0;">
+            <label class="etq" for="opObservaciones">Observaciones y recomendaciones de seguridad</label>
+            <textarea id="opObservaciones" placeholder="Anota hallazgos, recomendaciones, pendientes del oficio o detalles del servicio..."></textarea>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar reporte del servicio</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarFormulario0506()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox0506" class="salida-box">
+          <span id="estatusBadge0506" class="estatus-badge"></span>
+
+          <h3>Resumen de registro y evaluación</h3>
+          <textarea id="textoResumen0506" class="texto-generado" readonly></textarea>
+
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTexto0506('textoResumen0506')">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / Guardar PDF</button>
+          </div>
+          <div id="msgCopiado0506" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 4: SECCIONES EN CONSTRUCCIÓN (02, 03, 04) -->
     <div id="vistaConstruccion" class="cuerpo" style="display:none;">
       <div class="aviso-en-construccion">
         <img src="apoyo-tecnico-difusion.jpg" alt="Apoyo Técnico y Difusión Digital — Tonatico" class="sello-area" onerror="this.style.display='none'">
@@ -961,14 +1158,19 @@
 
   <script>
     let modalidadOpinion = 'Traslado de dominio';
+    let moduloActual0506 = '05';
     const archivosSeleccionados = {};
     let evidenciasSeleccionadas = [];
+    const archivosOpSeleccionados = {};
+    let evidenciasOpSeleccionadas = [];
 
     document.getElementById('fechaRecepcion').valueAsDate = new Date();
+    document.getElementById('opFecha').valueAsDate = new Date();
 
     function ocultarTodasLasVistas() {
       document.getElementById('vistaMenu').style.display = 'none';
       document.getElementById('vistaOpinion').style.display = 'none';
+      document.getElementById('vistaOperativo0506').style.display = 'none';
       document.getElementById('vistaConstruccion').style.display = 'none';
     }
 
@@ -984,6 +1186,35 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '01. Opinión técnica de riesgo / Traslado de dominio';
       document.getElementById('vistaOpinion').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirModuloOperativo(codigo) {
+      moduloActual0506 = codigo;
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+
+      const subtipoInput = document.getElementById('opSubtipo');
+      const etqSubtipo = document.getElementById('etqSubtipo0506');
+
+      if (codigo === '05') {
+        document.getElementById('migajaTexto').textContent = '05. Cobertura de eventos masivos';
+        document.getElementById('tituloModulo0506').textContent = '05. Cobertura de eventos masivos';
+        document.getElementById('descModulo0506').textContent =
+          'Registro de coberturas de eventos masivos (incluyendo reenvíos por medio de Presidencia), oficio promoviente y ordenante, fotos de evidencia y evaluación de medidas de seguridad.';
+        etqSubtipo.textContent = 'Tipo de evento masivo';
+        subtipoInput.placeholder = 'Ej. Fiesta patronal, jaripeo, evento religioso, deportivo o masivo';
+      } else {
+        document.getElementById('migajaTexto').textContent = '06. Cursos, pláticas y simulacros';
+        document.getElementById('tituloModulo0506').textContent = '06. Cursos, pláticas y simulacros';
+        document.getElementById('descModulo0506').textContent =
+          'Registro de cursos, pláticas y simulacros (incluyendo reenvíos por medio de Presidencia), oficio promoviente y ordenante, fotos de evidencia y evaluación de medidas de seguridad.';
+        etqSubtipo.textContent = 'Modalidad / Tema (sismos, incendios, primeros auxilios, evacuación)';
+        subtipoInput.placeholder = 'Ej. Simulacro de evacuación, plática de primeros auxilios, curso contra incendios';
+      }
+
+      evaluarCanalPresidencia();
+      document.getElementById('vistaOperativo0506').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1245,6 +1476,176 @@
       document.getElementById('btnSubirEvidencias').disabled = true;
       document.getElementById('linkEvidencias').innerHTML = '';
       document.getElementById('salidaBox').style.display = 'none';
+    }
+
+    /* Funciones para Módulos 05 y 06 */
+    function evaluarCanalPresidencia() {
+      const canal = document.getElementById('opCanal').value;
+      document.getElementById('bloquePresidencia').style.display = canal === 'Reenviado por Presidencia' ? 'block' : 'none';
+    }
+
+    function prepararArchivoOp(tipo, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const sufijo = capClave(tipo);
+      const infoEl = document.getElementById('infoOp' + sufijo);
+      const btnEl = document.getElementById('btnSubirOp' + sufijo);
+      const linkEl = document.getElementById('linkOp' + sufijo);
+      linkEl.innerHTML = '';
+
+      if (!archivo) {
+        delete archivosOpSeleccionados[tipo];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      archivosOpSeleccionados[tipo] = archivo;
+      infoEl.textContent = `${archivo.name} (${(archivo.size / 1024).toFixed(1)} KB) — listo en el registro.`;
+      btnEl.disabled = false;
+    }
+
+    function prepararEvidenciasOp(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoOpEvidencias');
+      const listaEl = document.getElementById('listaOpEvidencias');
+      const btnEl = document.getElementById('btnSubirOpEvidencias');
+      const linkEl = document.getElementById('linkOpEvidencias');
+
+      linkEl.innerHTML = '';
+      listaEl.innerHTML = '';
+
+      if (!lista.length) {
+        evidenciasOpSeleccionadas = [];
+        infoEl.textContent = 'Sin fotos de evidencia seleccionadas.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      evidenciasOpSeleccionadas = lista;
+      infoEl.textContent = `${lista.length} foto(s) de evidencia seleccionada(s):`;
+      btnEl.disabled = false;
+
+      lista.forEach((foto, idx) => {
+        const div = document.createElement('div');
+        div.className = 'evidencia-item';
+        div.textContent = `Evidencia ${idx + 1}: ${foto.name} (${(foto.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(div);
+      });
+    }
+
+    function avisoDriveOpPendiente(clave) {
+      const linkEl = document.getElementById('linkOp' + capClave(clave));
+      linkEl.innerHTML = '<span style="color:#92400e;">Conexión a Google Drive pendiente para más adelante; queda asentado en el resumen del servicio.</span>';
+    }
+
+    function generarReporte0506() {
+      const nombreServicio = moduloActual0506 === '05'
+        ? '05. Cobertura de eventos masivos'
+        : '06. Cursos, pláticas y simulacros';
+
+      const fecha = document.getElementById('opFecha').value;
+      const gestor = document.getElementById('opGestor').value.trim();
+      const canal = document.getElementById('opCanal').value;
+      const folio = document.getElementById('opFolio').value.trim() || 'Sin folio';
+      const areaPres = document.getElementById('opAreaPresidencia').value.trim();
+      const fechaAct = document.getElementById('opFechaActividad').value || 'Por definir';
+      const horaAct = document.getElementById('opHoraActividad').value || 'Por definir';
+      const lugar = document.getElementById('opLugar').value.trim();
+      const asistentes = document.getElementById('opAsistentes').value.trim() || 'No especificado';
+      const promovente = document.getElementById('opPromovente').value.trim();
+      const ordenante = document.getElementById('opOrdenante').value.trim();
+      const telefono = document.getElementById('opTelefono').value.trim() || 'No registrado';
+      const subtipo = document.getElementById('opSubtipo').value.trim() || 'No especificado';
+      const dictamen = document.getElementById('opDictamenSeguridad').value;
+      const evaluador = document.getElementById('opResponsableSeguridad').value.trim() || gestor;
+      const obs = document.getElementById('opObservaciones').value.trim() || 'Ninguna';
+
+      const medidas = [
+        { label: 'Rutas de evacuación y salidas despejadas', ok: document.getElementById('segRutasEvacuacion').checked },
+        { label: 'Punto de reunión definido', ok: document.getElementById('segPuntoReunion').checked },
+        { label: 'Extintores / botiquín / primeros auxilios', ok: document.getElementById('segExtintoresBotiquin').checked },
+        { label: 'Control de aforo, accesos y delimitación perimetral', ok: document.getElementById('segControlAforoAccesos').checked },
+        { label: 'Verificación de instalaciones eléctricas, gas o fuentes de calor', ok: document.getElementById('segInstalacionesRiesgo').checked }
+      ];
+
+      const cumplidas = medidas.filter(m => m.ok).map(m => '✓ ' + m.label);
+      const faltantes = medidas.filter(m => !m.ok).map(m => '✗ ' + m.label);
+
+      const archProm = archivosOpSeleccionados.promovente ? archivosOpSeleccionados.promovente.name : 'Sin archivo adjunto';
+      const archOrd = archivosOpSeleccionados.ordenante ? archivosOpSeleccionados.ordenante.name : 'Sin archivo adjunto';
+      const lineasFotos = evidenciasOpSeleccionadas.length
+        ? evidenciasOpSeleccionadas.map((f, i) => `- Foto evidencia ${i + 1}: ${f.name}`)
+        : ['- Sin fotos de evidencia adjuntas'];
+
+      const badge = document.getElementById('estatusBadge0506');
+      if (faltantes.length === 0) {
+        badge.textContent = 'MEDIDAS DE SEGURIDAD COMPLETAS / VERIFICADAS';
+        badge.className = 'estatus-badge estatus-completo';
+      } else {
+        badge.textContent = `MEDIDAS DE SEGURIDAD CON PUNTOS PENDIENTES (${faltantes.length})`;
+        badge.className = 'estatus-badge estatus-pendiente';
+      }
+
+      const resumen = [
+        `SERVICIO: ${nombreServicio}`,
+        `FECHA DE REGISTRO: ${fecha}`,
+        `REGISTRADO POR: ${gestor}`,
+        `CANALIZACIÓN: ${canal}${canal === 'Reenviado por Presidencia' && areaPres ? ` (${areaPres})` : ''}`,
+        `FOLIO / REFERENCIA: ${folio}`,
+        `DETALLE / MODALIDAD: ${subtipo}`,
+        `FECHA Y HORA PROGRAMADA: ${fechaAct} | ${horaAct}`,
+        `LUGAR / SEDE: ${lugar}`,
+        `AFORO / ASISTENTES ESTIMADOS: ${asistentes}`,
+        `PROMOVENTE: ${promovente} (Tel: ${telefono})`,
+        `ORDENANTE: ${ordenante}`,
+        '',
+        'OFICIOS CARGADOS:',
+        `- Oficio promoviente: ${archProm}`,
+        `- Oficio ordenante: ${archOrd}`,
+        '',
+        'FOTOS DE EVIDENCIA:',
+        ...lineasFotos,
+        '',
+        `EVALUACIÓN DE MEDIDAS DE SEGURIDAD (${dictamen}) — Evaluador: ${evaluador}`,
+        'MEDIDAS VERIFICADAS:',
+        ...(cumplidas.length ? cumplidas : ['Ninguna marcada aún']),
+        '',
+        'MEDIDAS PENDIENTES / POR REVISAR:',
+        ...(faltantes.length ? faltantes : ['Ninguna']),
+        '',
+        `OBSERVACIONES: ${obs}`
+      ].join('\n');
+
+      document.getElementById('textoResumen0506').value = resumen;
+      document.getElementById('salidaBox0506').style.display = 'block';
+      document.getElementById('salidaBox0506').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTexto0506(idElemento) {
+      const el = document.getElementById(idElemento);
+      el.select();
+      document.execCommand('copy');
+      const msg = document.getElementById('msgCopiado0506');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 2200);
+    }
+
+    function limpiarFormulario0506() {
+      document.getElementById('formOperativo0506').reset();
+      document.getElementById('opFecha').valueAsDate = new Date();
+      evaluarCanalPresidencia();
+      ['promovente', 'ordenante'].forEach(tipo => {
+        delete archivosOpSeleccionados[tipo];
+        document.getElementById('infoOp' + capClave(tipo)).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubirOp' + capClave(tipo)).disabled = true;
+        document.getElementById('linkOp' + capClave(tipo)).innerHTML = '';
+      });
+      evidenciasOpSeleccionadas = [];
+      document.getElementById('infoOpEvidencias').textContent = 'Sin fotos de evidencia seleccionadas.';
+      document.getElementById('listaOpEvidencias').innerHTML = '';
+      document.getElementById('btnSubirOpEvidencias').disabled = true;
+      document.getElementById('linkOpEvidencias').innerHTML = '';
+      document.getElementById('salidaBox0506').style.display = 'none';
     }
   </script>
 </body>
