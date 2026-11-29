@@ -45,13 +45,16 @@
     }
 
     .encabezado {
-      background: #fff;
-      padding: 22px 24px;
-      border-bottom: 1px solid var(--borde);
+      background: #0f172a;
+      padding: 18px 22px;
+      border-bottom: 1px solid #1e293b;
       display: flex;
       align-items: center;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
       position: relative;
+      color: #f8fafc;
     }
 
     .encabezado::before {
@@ -62,11 +65,47 @@
       background: linear-gradient(90deg, var(--naranja), var(--dorado));
     }
 
-    .logo-svg {
-      width: 58px;
-      height: 58px;
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .logo-tonatico-img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 50%;
       flex-shrink: 0;
-      filter: drop-shadow(0 2px 4px rgba(234, 88, 12, 0.2));
+      background: #000;
+    }
+
+    .banner-tonatico-box {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .banner-tonatico-img {
+      height: 48px;
+      max-width: 300px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .banner-tonatico-box {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .banner-tonatico-img {
+        height: 42px;
+        max-width: 100%;
+      }
     }
 
     .brand-text { flex: 1; min-width: 0; }
@@ -85,7 +124,7 @@
       margin: 0;
       font-size: 17px;
       line-height: 1.3;
-      color: var(--texto);
+      color: #ffffff;
       font-weight: 700;
       letter-spacing: -0.2px;
     }
@@ -93,7 +132,7 @@
     .encabezado p {
       margin: 3px 0 0;
       font-size: 12px;
-      color: var(--muted);
+      color: #cbd5e1;
       line-height: 1.4;
     }
 
@@ -638,44 +677,16 @@
 <body>
   <div class="contenedor">
     <header class="encabezado">
-      <svg class="logo-svg" viewBox="0 0 120 120" aria-label="Logo Tonatico">
-        <defs>
-          <linearGradient id="lg-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fcd34d"/>
-            <stop offset="45%" stop-color="#d97706"/>
-            <stop offset="100%" stop-color="#78350f"/>
-          </linearGradient>
-          <linearGradient id="lg-pyramid-l" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#fbbf24"/>
-            <stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-          <linearGradient id="lg-pyramid-r" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#d97706"/>
-            <stop offset="100%" stop-color="#92400e"/>
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="56" fill="none" stroke="url(#lg-gold)" stroke-width="5"/>
-        <circle cx="60" cy="60" r="48" fill="none" stroke="url(#lg-gold)" stroke-width="2"/>
-        <g stroke="url(#lg-gold)" stroke-width="2.5" fill="none">
-          <rect x="54" y="2" width="12" height="9"/>
-          <rect x="54" y="109" width="12" height="9"/>
-          <rect x="2" y="54" width="9" height="12"/>
-          <rect x="109" y="54" width="9" height="12"/>
-          <rect x="24" y="24" width="9" height="9"/>
-          <rect x="87" y="24" width="9" height="9"/>
-          <rect x="24" y="87" width="9" height="9"/>
-          <rect x="87" y="87" width="9" height="9"/>
-        </g>
-        <polygon points="60,30 34,82 60,82" fill="url(#lg-pyramid-l)"/>
-        <polygon points="60,30 60,82 86,82" fill="url(#lg-pyramid-r)"/>
-        <polygon points="34,82 60,82 86,82" fill="#92400e" opacity="0.9"/>
-        <text x="60" y="99" text-anchor="middle" font-size="10.5" font-weight="800"
-              fill="url(#lg-gold)" font-family="Arial, sans-serif" letter-spacing="0.6">TONATICO</text>
-      </svg>
-      <div class="brand-text">
-        <span class="etiqueta">Sistema Interno</span>
-        <h1>PCGIRyB Tonatico</h1>
-        <p>Panel interno de trámites y servicios · Protección Civil, GIR y Bomberos</p>
+      <div class="header-left">
+        <img src="logo-tonatico.jpg" alt="Logotipo Tonatico" class="logo-tonatico-img" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <span class="etiqueta">Sistema Interno</span>
+          <h1>PCGIRyB Tonatico</h1>
+          <p>Panel interno de trámites y servicios · Protección Civil, GIR y Bomberos</p>
+        </div>
+      </div>
+      <div class="banner-tonatico-box">
+        <img src="tonatico-gobierno-en-movimiento.png" alt="Tonatico Gobierno en Movimiento 2025-2027" class="banner-tonatico-img" onerror="this.style.display='none'">
       </div>
     </header>
 
