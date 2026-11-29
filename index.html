@@ -700,7 +700,7 @@
     <!-- VISTA 1: MENÚ GENERAL -->
     <div id="vistaMenu" class="cuerpo">
       <p class="menu-intro">
-        Selecciona el trámite o servicio que vas a atender. Los trámites activos (<strong>01</strong>, <strong>02</strong>, <strong>05</strong> y <strong>06</strong>) cuentan con formulario de recolección; las secciones en construcción muestran el aviso de <strong>Apoyo Técnico y Difusión Digital</strong>.
+        Selecciona el trámite o servicio que vas a atender. Los trámites activos (<strong>01</strong>, <strong>02</strong>, <strong>04</strong>, <strong>05</strong> y <strong>06</strong>) cuentan con formulario o carga de archivos; el apartado <strong>03</strong> muestra el aviso de <strong>Apoyo Técnico y Difusión Digital</strong>.
       </p>
 
       <div class="grid-tramites">
@@ -737,14 +737,14 @@
           </div>
         </button>
 
-        <button type="button" class="tramite-card" onclick="abrirEnConstruccion('4. Quema y venta de pirotecnia', 'Es el único presencial, lunes a viernes de 9:00 a 15:00 horas. Se verifican las medidas de seguridad al implementar los artefactos.')">
+        <button type="button" class="tramite-card activo-operativo" onclick="abrirPirotecnia04()">
           <div class="tramite-top">
             <span class="tramite-num">04</span>
-            <span class="badge-construccion">EN CONSTRUCCIÓN</span>
+            <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
             <h2 class="tramite-titulo">Quema y venta de pirotecnia</h2>
-            <p class="tramite-desc">Es el único presencial, lunes a viernes de 9:00 a 15:00 horas. Se verifican las medidas de seguridad al implementar los artefactos.</p>
+            <p class="tramite-desc">Carga de archivos y respaldo de archivo 📂 (presencial lunes a viernes de 9:00 a 15:00 horas; verificación de medidas de seguridad).</p>
           </div>
         </button>
 
@@ -997,7 +997,6 @@
       </div>
 
       <form id="formEvaluacion02" onsubmit="event.preventDefault(); generarEvaluacion02();">
-        <!-- 1. DATOS GENERALES DEL INMUEBLE A EVALUAR -->
         <div class="seccion">
           <div class="seccion-titulo">1. Datos generales del inmueble a evaluar</div>
           <div class="fila-2">
@@ -1069,7 +1068,6 @@
           </div>
         </div>
 
-        <!-- 2. SEÑALIZACIÓN Y MEDIDAS DE SEGURIDAD EN CASO DE EMERGENCIA -->
         <div class="seccion">
           <div class="seccion-titulo">2. Señalización y medidas de seguridad en caso de emergencia</div>
           <div class="tabla-scroll">
@@ -1106,7 +1104,6 @@
           </div>
         </div>
 
-        <!-- 3. ABASTECIMIENTO DE GAS Y COMBUSTIBLE -->
         <div class="seccion">
           <div class="seccion-titulo">3. Abastecimiento de gas y combustible</div>
           <div class="fila-3">
@@ -1196,7 +1193,6 @@
           </div>
         </div>
 
-        <!-- 4. EQUIPO DE EXTINCIÓN DE INCENDIOS (EXTINTORES) -->
         <div class="seccion">
           <div class="seccion-titulo">4. Equipo de extinción de incendios (Extintores)</div>
           <div class="fila-3">
@@ -1253,7 +1249,6 @@
           </div>
         </div>
 
-        <!-- 5. RECOMENDACIONES GENERALES, FIRMAS Y FUNDAMENTO LEGAL -->
         <div class="seccion">
           <div class="seccion-titulo">5. Recomendaciones generales y firmas</div>
           <div class="campo">
@@ -1311,7 +1306,119 @@
       </form>
     </div>
 
-    <!-- VISTA 3B: MÓDULOS OPERATIVOS 05 Y 06 (EVENTOS MASIVOS / CURSOS, PLÁTICAS Y SIMULACROS) -->
+    <!-- VISTA 3B: QUEMA Y VENTA DE PIROTECNIA (04) -->
+    <div id="vistaPirotecnia04" class="cuerpo" style="display:none;">
+      <div class="selector-modalidad">
+        <h2>04. Quema y venta de pirotecnia — Carga y Respaldo de Archivo 📂</h2>
+        <p>
+          Es el único trámite presencial (lunes a viernes de 9:00 a 15:00 horas). Aquí se cargan los archivos del trámite y se registra el respaldo de archivo 📂 (base para el futuro sistema compartido en la nube con el archivo).
+        </p>
+      </div>
+
+      <form id="formPirotecnia04" onsubmit="event.preventDefault(); generarRespaldo04();">
+        <div class="seccion">
+          <div class="seccion-titulo">1. Datos del trámite y respaldo de archivo 📂</div>
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="pirFecha">Fecha de recepción / registro</label>
+              <input type="date" id="pirFecha" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="pirFolio">Folio / Clave de expediente o respaldo 📂</label>
+              <input type="text" id="pirFolio" placeholder="Ej. PIR-2026-014">
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="pirSolicitante">Solicitante / Responsable</label>
+              <input type="text" id="pirSolicitante" placeholder="Nombre del solicitante o responsable" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="pirModalidad">Modalidad</label>
+              <select id="pirModalidad">
+                <option value="Quema de pirotecnia">Quema de pirotecnia</option>
+                <option value="Venta de pirotecnia">Venta de pirotecnia</option>
+                <option value="Quema y venta de pirotecnia">Quema y venta de pirotecnia</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label class="etq" for="pirUbicacion">Lugar / Ubicación / Barrio o localidad</label>
+              <input type="text" id="pirUbicacion" placeholder="Lugar de quema o punto de venta en Tonatico" required>
+            </div>
+            <div class="campo">
+              <label class="etq" for="pirHorario">Fecha / Horario programado</label>
+              <input type="text" id="pirHorario" placeholder="Ej. Lun a Vie 09:00 - 15:00 / Fecha del evento">
+            </div>
+          </div>
+        </div>
+
+        <div class="seccion">
+          <div class="seccion-titulo">2. Carga de archivos y respaldo de archivo 📂</div>
+          <div class="drive-box">
+            <p class="drive-nota">
+              Selecciona o carga los archivos del trámite (solicitud/oficio, identificación/responsiva y respaldo de archivo 📂). La conexión al sistema compartido en la nube entre este portal y el archivo se configurará después.
+            </p>
+
+            <div class="adjunto-grid">
+              <div class="adjunto-card">
+                <h4>Solicitud / Oficio del trámite</h4>
+                <small>Foto o PDF de solicitud / oficio</small>
+                <input type="file" id="filePirSolicitud" accept="image/*,application/pdf" onchange="prepararArchivoPir('solicitud', this)">
+                <div id="infoPirSolicitud" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirPirSolicitud" class="btn-subir-drive" onclick="avisoNubePendiente04('solicitud')" disabled>Respaldar en nube (pendiente)</button>
+                <div id="linkPirSolicitud" class="drive-link-resultado"></div>
+              </div>
+
+              <div class="adjunto-card">
+                <h4>Identificación / Carta responsiva</h4>
+                <small>Foto o PDF de identificación o responsiva</small>
+                <input type="file" id="filePirResponsiva" accept="image/*,application/pdf" onchange="prepararArchivoPir('responsiva', this)">
+                <div id="infoPirResponsiva" class="archivo-info">Sin archivo seleccionado.</div>
+                <button type="button" id="btnSubirPirResponsiva" class="btn-subir-drive" onclick="avisoNubePendiente04('responsiva')" disabled>Respaldar en nube (pendiente)</button>
+                <div id="linkPirResponsiva" class="drive-link-resultado"></div>
+              </div>
+            </div>
+
+            <div class="adjunto-card" style="margin-top:12px;">
+              <h4>Archivos de respaldo de archivo 📂 y evidencia</h4>
+              <small>Puedes seleccionar uno o varios archivos (PDF, imágenes, documentos de respaldo 📂)</small>
+              <input type="file" id="filePirRespaldo" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" multiple onchange="prepararRespaldoPir(this)">
+              <div id="infoPirRespaldo" class="archivo-info">Sin archivos de respaldo 📂 seleccionados.</div>
+              <div id="listaPirRespaldo" class="evidencia-lista"></div>
+              <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="avisoNubePendiente04('respaldo')" disabled>Enviar respaldo 📂 a nube (pendiente)</button>
+              <div id="linkPirRespaldo" class="drive-link-resultado"></div>
+            </div>
+
+            <div class="campo" style="margin-top:14px; margin-bottom:0;">
+              <label class="etq" for="pirObservaciones">Observaciones y medidas de seguridad verificadas</label>
+              <textarea id="pirObservaciones" placeholder="Anota medidas de seguridad al implementar artefactos, observaciones del expediente o notas de respaldo 📂..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button type="submit" class="btn-primario">Generar registro y respaldo de archivo 📂</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarPirotecnia04()">Limpiar</button>
+        </div>
+
+        <div id="salidaBox04" class="salida-box">
+          <span id="estatusBadge04" class="estatus-badge estatus-completo">REGISTRO Y RESPALDO DE ARCHIVO 📂 LISTO</span>
+          <h3>Resumen para Respaldo de Archivo 📂</h3>
+          <textarea id="textoResumen04" class="texto-generado" readonly></textarea>
+          <div class="acciones acciones-salida">
+            <button type="button" class="btn-secundario" onclick="copiarTextoPir04()">Copiar resumen</button>
+            <button type="button" class="btn-gps" onclick="window.print()">Imprimir / Guardar PDF</button>
+          </div>
+          <div id="msgCopiado04" class="msg-copiado">Copiado al portapapeles.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA 3C: MÓDULOS OPERATIVOS 05 Y 06 (EVENTOS MASIVOS / CURSOS, PLÁTICAS Y SIMULACROS) -->
     <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2 id="tituloModulo0506">Módulo operativo</h2>
@@ -1529,7 +1636,7 @@
       </form>
     </div>
 
-    <!-- VISTA 4: SECCIONES EN CONSTRUCCIÓN (03, 04) -->
+    <!-- VISTA 4: SECCIONES EN CONSTRUCCIÓN (03) -->
     <div id="vistaConstruccion" class="cuerpo" style="display:none;">
       <div class="aviso-en-construccion">
         <img src="apoyo-tecnico-difusion.jpg" alt="Apoyo Técnico y Difusión Digital — Tonatico" class="sello-area" onerror="this.style.display='none'">
@@ -1592,17 +1699,21 @@
     let moduloActual0506 = '05';
     const archivosSeleccionados = {};
     let evidenciasSeleccionadas = [];
+    const archivosPirSeleccionados = {};
+    let respaldosPirSeleccionados = [];
     const archivosOpSeleccionados = {};
     let evidenciasOpSeleccionadas = [];
 
     document.getElementById('fechaRecepcion').valueAsDate = new Date();
     document.getElementById('evFecha').valueAsDate = new Date();
+    document.getElementById('pirFecha').valueAsDate = new Date();
     document.getElementById('opFecha').valueAsDate = new Date();
 
     function ocultarTodasLasVistas() {
       document.getElementById('vistaMenu').style.display = 'none';
       document.getElementById('vistaOpinion').style.display = 'none';
       document.getElementById('vistaEvaluacion02').style.display = 'none';
+      document.getElementById('vistaPirotecnia04').style.display = 'none';
       document.getElementById('vistaOperativo0506').style.display = 'none';
       document.getElementById('vistaConstruccion').style.display = 'none';
     }
@@ -1627,6 +1738,14 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '02. Inspección y verificación de establecimientos';
       document.getElementById('vistaEvaluacion02').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function abrirPirotecnia04() {
+      ocultarTodasLasVistas();
+      document.getElementById('barraNav').classList.add('activa');
+      document.getElementById('migajaTexto').textContent = '04. Quema y venta de pirotecnia — Respaldo de archivo 📂';
+      document.getElementById('vistaPirotecnia04').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2032,6 +2151,125 @@
       document.getElementById('evCoordinador').value = 'TUM. EDGAR EDUARDO ZAVALA CELIS';
       renderTablaMedidas02();
       document.getElementById('salidaBox02').style.display = 'none';
+    }
+
+    /* Funciones para Pirotecnia y Respaldo de Archivo (04) */
+    function prepararArchivoPir(tipo, inputEl) {
+      const archivo = inputEl.files && inputEl.files[0];
+      const sufijo = capClave(tipo);
+      const infoEl = document.getElementById('infoPir' + sufijo);
+      const btnEl = document.getElementById('btnSubirPir' + sufijo);
+      const linkEl = document.getElementById('linkPir' + sufijo);
+      linkEl.innerHTML = '';
+
+      if (!archivo) {
+        delete archivosPirSeleccionados[tipo];
+        infoEl.textContent = 'Sin archivo seleccionado.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      archivosPirSeleccionados[tipo] = archivo;
+      infoEl.textContent = `${archivo.name} (${(archivo.size / 1024).toFixed(1)} KB) — listo para respaldo 📂.`;
+      btnEl.disabled = false;
+    }
+
+    function prepararRespaldoPir(inputEl) {
+      const lista = Array.from(inputEl.files || []);
+      const infoEl = document.getElementById('infoPirRespaldo');
+      const listaEl = document.getElementById('listaPirRespaldo');
+      const btnEl = document.getElementById('btnSubirPirRespaldo');
+      const linkEl = document.getElementById('linkPirRespaldo');
+
+      linkEl.innerHTML = '';
+      listaEl.innerHTML = '';
+
+      if (!lista.length) {
+        respaldosPirSeleccionados = [];
+        infoEl.textContent = 'Sin archivos de respaldo 📂 seleccionados.';
+        btnEl.disabled = true;
+        return;
+      }
+
+      respaldosPirSeleccionados = lista;
+      infoEl.textContent = `${lista.length} archivo(s) de respaldo 📂 seleccionado(s):`;
+      btnEl.disabled = false;
+
+      lista.forEach((arch, idx) => {
+        const div = document.createElement('div');
+        div.className = 'evidencia-item';
+        div.textContent = `Respaldo 📂 ${idx + 1}: ${arch.name} (${(arch.size / 1024).toFixed(1)} KB)`;
+        listaEl.appendChild(div);
+      });
+    }
+
+    function avisoNubePendiente04(clave) {
+      const linkEl = document.getElementById('linkPir' + capClave(clave));
+      linkEl.innerHTML = '<span style="color:#92400e;">Sistema compartido en la nube con el archivo pendiente para más adelante; queda registrado en el resumen de respaldo 📂.</span>';
+    }
+
+    function generarRespaldo04() {
+      const fecha = document.getElementById('pirFecha').value;
+      const folio = document.getElementById('pirFolio').value.trim() || 'Sin folio';
+      const solicitante = document.getElementById('pirSolicitante').value.trim();
+      const modalidad = document.getElementById('pirModalidad').value;
+      const ubicacion = document.getElementById('pirUbicacion').value.trim();
+      const horario = document.getElementById('pirHorario').value.trim() || 'Lun a Vie 09:00 - 15:00';
+      const obs = document.getElementById('pirObservaciones').value.trim() || 'Ninguna';
+
+      const archSol = archivosPirSeleccionados.solicitud ? archivosPirSeleccionados.solicitud.name : 'Sin archivo adjunto';
+      const archResp = archivosPirSeleccionados.responsiva ? archivosPirSeleccionados.responsiva.name : 'Sin archivo adjunto';
+      const lineasResp = respaldosPirSeleccionados.length
+        ? respaldosPirSeleccionados.map((f, i) => `- Respaldo 📂 ${i + 1}: ${f.name}`)
+        : ['- Sin archivos de respaldo 📂 adjuntos'];
+
+      const resumen = [
+        'TRÁMITE: 04. Quema y venta de pirotecnia — Respaldo de Archivo 📂',
+        `FECHA: ${fecha} | FOLIO: ${folio}`,
+        `SOLICITANTE / RESPONSABLE: ${solicitante}`,
+        `MODALIDAD: ${modalidad}`,
+        `UBICACIÓN: ${ubicacion} | HORARIO / FECHA PROGRAMADA: ${horario}`,
+        '',
+        'ARCHIVOS CARGADOS:',
+        `- Solicitud / Oficio: ${archSol}`,
+        `- Identificación / Carta responsiva: ${archResp}`,
+        '',
+        'ARCHIVOS DE RESPALDO 📂:',
+        ...lineasResp,
+        '',
+        `OBSERVACIONES Y MEDIDAS DE SEGURIDAD: ${obs}`
+      ].join('
+');
+
+      document.getElementById('textoResumen04').value = resumen;
+      document.getElementById('salidaBox04').style.display = 'block';
+      document.getElementById('salidaBox04').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTextoPir04() {
+      const el = document.getElementById('textoResumen04');
+      el.select();
+      document.execCommand('copy');
+      const msg = document.getElementById('msgCopiado04');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 2200);
+    }
+
+    function limpiarPirotecnia04() {
+      document.getElementById('formPirotecnia04').reset();
+      document.getElementById('pirFecha').valueAsDate = new Date();
+      ['solicitud', 'responsiva'].forEach(tipo => {
+        delete archivosPirSeleccionados[tipo];
+        document.getElementById('infoPir' + capClave(tipo)).textContent = 'Sin archivo seleccionado.';
+        document.getElementById('btnSubirPir' + capClave(tipo)).disabled = true;
+        document.getElementById('linkPir' + capClave(tipo)).innerHTML = '';
+      });
+      respaldosPirSeleccionados = [];
+      document.getElementById('infoPirRespaldo').textContent = 'Sin archivos de respaldo 📂 seleccionados.';
+      document.getElementById('listaPirRespaldo').innerHTML = '';
+      document.getElementById('btnSubirPirRespaldo').disabled = true;
+      document.getElementById('linkPirRespaldo').innerHTML = '';
+      document.getElementById('salidaBox04').style.display = 'none';
     }
 
     /* Funciones para Módulos 05 y 06 */
