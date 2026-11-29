@@ -44,7 +44,6 @@
       border: 1px solid var(--borde);
     }
 
-    /* HEADER minimalista con logo */
     .encabezado {
       background: #fff;
       padding: 22px 24px;
@@ -98,7 +97,6 @@
       line-height: 1.4;
     }
 
-    /* NAV */
     .barra-nav {
       display: none;
       align-items: center;
@@ -255,7 +253,6 @@
     .btn-modalidad:hover { background: #dbeafe; }
     .btn-modalidad.seleccionada { background: var(--azul); color: #fff; }
 
-    /* Secciones */
     .seccion {
       margin-bottom: 24px;
       padding-bottom: 20px;
@@ -640,7 +637,6 @@
 </head>
 <body>
   <div class="contenedor">
-    <!-- HEADER con LOGO -->
     <header class="encabezado">
       <svg class="logo-svg" viewBox="0 0 120 120" aria-label="Logo Tonatico">
         <defs>
@@ -658,10 +654,8 @@
             <stop offset="100%" stop-color="#92400e"/>
           </linearGradient>
         </defs>
-        <!-- anillo exterior -->
         <circle cx="60" cy="60" r="56" fill="none" stroke="url(#lg-gold)" stroke-width="5"/>
         <circle cx="60" cy="60" r="48" fill="none" stroke="url(#lg-gold)" stroke-width="2"/>
-        <!-- muescas decorativas -->
         <g stroke="url(#lg-gold)" stroke-width="2.5" fill="none">
           <rect x="54" y="2" width="12" height="9"/>
           <rect x="54" y="109" width="12" height="9"/>
@@ -672,11 +666,9 @@
           <rect x="24" y="87" width="9" height="9"/>
           <rect x="87" y="87" width="9" height="9"/>
         </g>
-        <!-- pirámide -->
         <polygon points="60,30 34,82 60,82" fill="url(#lg-pyramid-l)"/>
         <polygon points="60,30 60,82 86,82" fill="url(#lg-pyramid-r)"/>
         <polygon points="34,82 60,82 86,82" fill="#92400e" opacity="0.9"/>
-        <!-- texto -->
         <text x="60" y="99" text-anchor="middle" font-size="10.5" font-weight="800"
               fill="url(#lg-gold)" font-family="Arial, sans-serif" letter-spacing="0.6">TONATICO</text>
       </svg>
@@ -696,7 +688,7 @@
     <div id="vistaMenu" class="cuerpo">
       <p class="menu-intro">
         Selecciona el trámite o servicio. Los seis módulos cuentan con formulario y carga de archivos.
-        La vinculación con <strong>Google Drive</strong> queda pendiente para una siguiente etapa.
+        La vinculación con <strong>Google Drive</strong> está activa.
       </p>
 
       <div class="grid-tramites">
@@ -768,7 +760,7 @@
       </div>
     </div>
 
-    <!-- VISTA 01: OPINIÓN TÉCNICA -->
+    <!-- VISTA 01 -->
     <div id="vistaOpinion" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>¿Qué modalidad de Opinión Técnica vas a trabajar?</h2>
@@ -877,14 +869,15 @@
         <div class="seccion">
           <div class="seccion-titulo">4. Carga de archivos y evidencias</div>
           <div class="drive-box">
-            <p class="drive-nota">Adjunta foto o PDF de los documentos y fotos de evidencia del predio. La vinculación con Google Drive queda pendiente.</p>
+            <p class="drive-nota">Adjunta foto o PDF de los documentos y fotos de evidencia del predio.</p>
             <div class="adjunto-grid">
               <div class="adjunto-card">
                 <h4>Oficio dirigido a la Coordinación</h4>
                 <small>Foto o PDF del oficio</small>
                 <input type="file" id="fileOficio" accept="image/*,application/pdf" onchange="prepararArchivo('oficio', this)">
                 <div id="infoOficio" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirOficio" class="btn-subir-drive" onclick="avisoDrivePendiente('oficio')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirOficio" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOficio', 'btnSubirOficio', 'linkOficio')" disabled>Subir a Drive</button>
                 <div id="linkOficio" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -892,7 +885,8 @@
                 <small>Foto o PDF del título</small>
                 <input type="file" id="fileTitulo" accept="image/*,application/pdf" onchange="prepararArchivo('titulo', this)">
                 <div id="infoTitulo" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirTitulo" class="btn-subir-drive" onclick="avisoDrivePendiente('titulo')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirTitulo" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileTitulo', 'btnSubirTitulo', 'linkTitulo')" disabled>Subir a Drive</button>
                 <div id="linkTitulo" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -900,7 +894,8 @@
                 <small>Foto o PDF de la identificación</small>
                 <input type="file" id="fileIne" accept="image/*,application/pdf" onchange="prepararArchivo('ine', this)">
                 <div id="infoIne" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirIne" class="btn-subir-drive" onclick="avisoDrivePendiente('ine')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirIne" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileIne', 'btnSubirIne', 'linkIne')" disabled>Subir a Drive</button>
                 <div id="linkIne" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -908,7 +903,8 @@
                 <small>Foto o PDF de la carta poder</small>
                 <input type="file" id="fileCarta" accept="image/*,application/pdf" onchange="prepararArchivo('carta', this)">
                 <div id="infoCarta" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirCarta" class="btn-subir-drive" onclick="avisoDrivePendiente('carta')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirCarta" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileCarta', 'btnSubirCarta', 'linkCarta')" disabled>Subir a Drive</button>
                 <div id="linkCarta" class="drive-link-resultado"></div>
               </div>
             </div>
@@ -919,7 +915,8 @@
               <input type="file" id="fileEvidencias" accept="image/*" multiple onchange="prepararEvidencias(this)">
               <div id="infoEvidencias" class="archivo-info">Sin fotos de evidencia seleccionadas.</div>
               <div id="listaEvidencias" class="evidencia-lista"></div>
-              <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="avisoDrivePendiente('evidencias')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <!-- BOTÓN ACTUALIZADO (Solo sube la primera para no saturar) -->
+              <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileEvidencias', 'btnSubirEvidencias', 'linkEvidencias')" disabled>Subir primera evidencia a Drive</button>
               <div id="linkEvidencias" class="drive-link-resultado"></div>
             </div>
 
@@ -951,7 +948,7 @@
       </form>
     </div>
 
-    <!-- VISTA 02: EVALUACIÓN TÉCNICA -->
+    <!-- VISTA 02 -->
     <div id="vistaEvaluacion02" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>02. Inspección y verificación de establecimientos</h2>
@@ -1088,14 +1085,15 @@
         <div class="seccion">
           <div class="seccion-titulo">5. Evidencias fotográficas (opcional)</div>
           <div class="drive-box">
-            <p class="drive-nota">Carga fotos del establecimiento (fachada, señalización, extintores, gas). Vinculación con Drive pendiente.</p>
+            <p class="drive-nota">Carga fotos del establecimiento (fachada, señalización, extintores, gas).</p>
             <div class="adjunto-card">
               <h4>Fotos de evidencia 02</h4>
               <small>Una o varias fotografías JPG / PNG / WebP</small>
               <input type="file" id="fileEv02" accept="image/*" multiple onchange="prepararEvidencias02(this)">
               <div id="infoEv02" class="archivo-info">Sin fotos seleccionadas.</div>
               <div id="listaEv02" class="evidencia-lista"></div>
-              <button type="button" id="btnSubirEv02" class="btn-subir-drive" onclick="avisoDriveEv02()" disabled>Subir evidencias a Drive (pendiente)</button>
+              <!-- BOTÓN ACTUALIZADO -->
+              <button type="button" id="btnSubirEv02" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileEv02', 'btnSubirEv02', 'linkEv02')" disabled>Subir primera evidencia a Drive</button>
               <div id="linkEv02" class="drive-link-resultado"></div>
             </div>
           </div>
@@ -1148,7 +1146,7 @@
       </form>
     </div>
 
-    <!-- VISTA 03: PROGRAMA INTERNO -->
+    <!-- VISTA 03 -->
     <div id="vistaPrograma03" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>03. Validación de Programa Interno de Protección Civil</h2>
@@ -1178,7 +1176,7 @@
           </div>
           <div class="fila-2">
             <div class="campo"><label class="etq" for="progGiro">Giro / actividad</label>
-              <input type="text" id="progGiro" placeholder="Ej. Restaurante, escuela primaria, fábrica..."></div>
+              <input type="text" id="progGiro" placeholder="Ej. Restaurante, escuela primaria..."></div>
             <div class="campo"><label class="etq" for="progAforo">Aforo / plantilla</label>
               <input type="text" id="progAforo" placeholder="Ej. 80 personas / 15 empleados"></div>
           </div>
@@ -1187,16 +1185,15 @@
         <div class="seccion">
           <div class="seccion-titulo">2. Carga de documentos del Programa Interno</div>
           <div class="drive-box">
-            <p class="drive-nota">
-              Adjunta los documentos del Programa Interno de Protección Civil. La vinculación con Google Drive queda pendiente para más adelante.
-            </p>
+            <p class="drive-nota">Adjunta los documentos del Programa Interno de Protección Civil.</p>
             <div class="adjunto-grid">
               <div class="adjunto-card">
                 <h4>Programa Interno (documento completo)</h4>
                 <small>PDF del programa firmado y vigente</small>
                 <input type="file" id="fileProgDoc" accept="application/pdf,image/*" onchange="prepararArchivoProg('doc', this)">
                 <div id="infoProgDoc" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirProgDoc" class="btn-subir-drive" onclick="avisoNubeProg('doc')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirProgDoc" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgDoc', 'btnSubirProgDoc', 'linkProgDoc')" disabled>Subir a Drive</button>
                 <div id="linkProgDoc" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -1204,7 +1201,8 @@
                 <small>PDF o imagen del acta firmada</small>
                 <input type="file" id="fileProgActa" accept="application/pdf,image/*" onchange="prepararArchivoProg('acta', this)">
                 <div id="infoProgActa" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirProgActa" class="btn-subir-drive" onclick="avisoNubeProg('acta')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirProgActa" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgActa', 'btnSubirProgActa', 'linkProgActa')" disabled>Subir a Drive</button>
                 <div id="linkProgActa" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -1212,7 +1210,8 @@
                 <small>Plano de rutas de evacuación y puntos de reunión</small>
                 <input type="file" id="fileProgPlano" accept="application/pdf,image/*" onchange="prepararArchivoProg('plano', this)">
                 <div id="infoProgPlano" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirProgPlano" class="btn-subir-drive" onclick="avisoNubeProg('plano')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirProgPlano" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgPlano', 'btnSubirProgPlano', 'linkProgPlano')" disabled>Subir a Drive</button>
                 <div id="linkProgPlano" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -1220,7 +1219,8 @@
                 <small>Listado con nombres y funciones</small>
                 <input type="file" id="fileProgDirectorio" accept="application/pdf,.doc,.docx,.xls,.xlsx" onchange="prepararArchivoProg('directorio', this)">
                 <div id="infoProgDirectorio" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirProgDirectorio" class="btn-subir-drive" onclick="avisoNubeProg('directorio')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirProgDirectorio" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgDirectorio', 'btnSubirProgDirectorio', 'linkProgDirectorio')" disabled>Subir a Drive</button>
                 <div id="linkProgDirectorio" class="drive-link-resultado"></div>
               </div>
             </div>
@@ -1231,7 +1231,8 @@
               <input type="file" id="fileProgSimulacros" accept="image/*,application/pdf" multiple onchange="prepararSimulacrosProg(this)">
               <div id="infoProgSimulacros" class="archivo-info">Sin archivos seleccionados.</div>
               <div id="listaProgSimulacros" class="evidencia-lista"></div>
-              <button type="button" id="btnSubirProgSimulacros" class="btn-subir-drive" onclick="avisoNubeProg('simulacros')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <!-- BOTÓN ACTUALIZADO -->
+              <button type="button" id="btnSubirProgSimulacros" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgSimulacros', 'btnSubirProgSimulacros', 'linkProgSimulacros')" disabled>Subir primera evidencia a Drive</button>
               <div id="linkProgSimulacros" class="drive-link-resultado"></div>
             </div>
 
@@ -1260,7 +1261,7 @@
       </form>
     </div>
 
-    <!-- VISTA 04: PIROTECNIA -->
+    <!-- VISTA 04 -->
     <div id="vistaPirotecnia04" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>04. Quema y venta de pirotecnia — Respaldo 📂</h2>
@@ -1297,14 +1298,15 @@
         <div class="seccion">
           <div class="seccion-titulo">2. Carga de archivos y respaldo 📂</div>
           <div class="drive-box">
-            <p class="drive-nota">Carga los archivos del trámite. La conexión al sistema compartido en la nube con el archivo se configurará después.</p>
+            <p class="drive-nota">Carga los archivos del trámite.</p>
             <div class="adjunto-grid">
               <div class="adjunto-card">
                 <h4>Solicitud / Oficio del trámite</h4>
                 <small>Foto o PDF de solicitud / oficio</small>
                 <input type="file" id="filePirSolicitud" accept="image/*,application/pdf" onchange="prepararArchivoPir('solicitud', this)">
                 <div id="infoPirSolicitud" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirPirSolicitud" class="btn-subir-drive" onclick="avisoNubePendiente04('solicitud')" disabled>Respaldar en nube (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirPirSolicitud" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('filePirSolicitud', 'btnSubirPirSolicitud', 'linkPirSolicitud')" disabled>Subir a Drive</button>
                 <div id="linkPirSolicitud" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -1312,7 +1314,8 @@
                 <small>Foto o PDF de identificación o responsiva</small>
                 <input type="file" id="filePirResponsiva" accept="image/*,application/pdf" onchange="prepararArchivoPir('responsiva', this)">
                 <div id="infoPirResponsiva" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirPirResponsiva" class="btn-subir-drive" onclick="avisoNubePendiente04('responsiva')" disabled>Respaldar en nube (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirPirResponsiva" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('filePirResponsiva', 'btnSubirPirResponsiva', 'linkPirResponsiva')" disabled>Subir a Drive</button>
                 <div id="linkPirResponsiva" class="drive-link-resultado"></div>
               </div>
             </div>
@@ -1323,7 +1326,8 @@
               <input type="file" id="filePirRespaldo" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" multiple onchange="prepararRespaldoPir(this)">
               <div id="infoPirRespaldo" class="archivo-info">Sin archivos de respaldo 📂 seleccionados.</div>
               <div id="listaPirRespaldo" class="evidencia-lista"></div>
-              <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="avisoNubePendiente04('respaldo')" disabled>Enviar respaldo 📂 a nube (pendiente)</button>
+              <!-- BOTÓN ACTUALIZADO -->
+              <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('filePirRespaldo', 'btnSubirPirRespaldo', 'linkPirRespaldo')" disabled>Subir primer respaldo a Drive</button>
               <div id="linkPirRespaldo" class="drive-link-resultado"></div>
             </div>
 
@@ -1352,7 +1356,7 @@
       </form>
     </div>
 
-    <!-- VISTA 05/06: MÓDULOS OPERATIVOS -->
+    <!-- VISTA 05/06 -->
     <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2 id="tituloModulo0506">Módulo operativo</h2>
@@ -1412,14 +1416,15 @@
           </div>
 
           <div class="drive-box" style="margin-top:8px;">
-            <p class="drive-nota">Adjunta foto o PDF de los oficios. La vinculación con Google Drive se configurará más adelante.</p>
+            <p class="drive-nota">Adjunta foto o PDF de los oficios.</p>
             <div class="adjunto-grid">
               <div class="adjunto-card">
                 <h4>Oficio promoviente</h4>
                 <small>Foto o PDF</small>
                 <input type="file" id="fileOpPromovente" accept="image/*,application/pdf" onchange="prepararArchivoOp('promovente', this)">
                 <div id="infoOpPromovente" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirOpPromovente" class="btn-subir-drive" onclick="avisoDriveOpPendiente('promovente')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirOpPromovente" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOpPromovente', 'btnSubirOpPromovente', 'linkOpPromovente')" disabled>Subir a Drive</button>
                 <div id="linkOpPromovente" class="drive-link-resultado"></div>
               </div>
               <div class="adjunto-card">
@@ -1427,7 +1432,8 @@
                 <small>Foto o PDF</small>
                 <input type="file" id="fileOpOrdenante" accept="image/*,application/pdf" onchange="prepararArchivoOp('ordenante', this)">
                 <div id="infoOpOrdenante" class="archivo-info">Sin archivo seleccionado.</div>
-                <button type="button" id="btnSubirOpOrdenante" class="btn-subir-drive" onclick="avisoDriveOpPendiente('ordenante')" disabled>Subir a Drive (pendiente)</button>
+                <!-- BOTÓN ACTUALIZADO -->
+                <button type="button" id="btnSubirOpOrdenante" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOpOrdenante', 'btnSubirOpOrdenante', 'linkOpOrdenante')" disabled>Subir a Drive</button>
                 <div id="linkOpOrdenante" class="drive-link-resultado"></div>
               </div>
             </div>
@@ -1444,7 +1450,8 @@
               <input type="file" id="fileOpEvidencias" accept="image/*" multiple onchange="prepararEvidenciasOp(this)">
               <div id="infoOpEvidencias" class="archivo-info">Sin fotos seleccionadas.</div>
               <div id="listaOpEvidencias" class="evidencia-lista"></div>
-              <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="avisoDriveOpPendiente('evidencias')" disabled>Subir evidencias a Drive (pendiente)</button>
+              <!-- BOTÓN ACTUALIZADO -->
+              <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOpEvidencias', 'btnSubirOpEvidencias', 'linkOpEvidencias')" disabled>Subir primera evidencia a Drive</button>
               <div id="linkOpEvidencias" class="drive-link-resultado"></div>
             </div>
           </div>
@@ -1507,6 +1514,76 @@
   </div>
 
   <script>
+    // =========================================================================
+    // ⚠️ AQUÍ DEBES PEGAR LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT
+    // =========================================================================
+    const URL_APP_SCRIPT = "https://script.google.com/macros/s/AKfycbwXQtFNuLLRbYsD03WQMMVkT9bq-3m6GPnqR4XgaaHCeB4Nc2neR9euaYMD8dHU9edLKw/exec";
+
+    // Función para subir archivos a Drive mediante Google Apps Script
+    async function subirArchivoGoogleDrive(idInput, idBoton, idResultado) {
+      const input = document.getElementById(idInput);
+      const btn = document.getElementById(idBoton);
+      const linkResultado = document.getElementById(idResultado);
+      
+      if (!input.files || input.files.length === 0) {
+        alert("Por favor, selecciona un archivo primero.");
+        return;
+      }
+
+      const file = input.files[0];
+      
+      // Validar tamaño (Google Apps Script tiene límite de ~50MB por payload)
+      if (file.size > 25 * 1024 * 1024) {
+        alert("El archivo es demasiado grande. Usa un archivo menor a 25MB (comprime el PDF o la imagen).");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Subiendo...";
+      linkResultado.innerHTML = "";
+
+      const lector = new FileReader();
+      
+      lector.onload = async function(e) {
+        const base64Data = e.target.result.split(',')[1];
+        
+        const payload = {
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          fileContent: base64Data
+        };
+
+        try {
+          const respuesta = await fetch(URL_APP_SCRIPT, {
+            method: 'POST',
+            body: JSON.stringify(payload),
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' } 
+          });
+          
+          const resultado = await respuesta.json();
+          
+          if (resultado.success) {
+            btn.textContent = "✅ Subido";
+            btn.style.background = "#16a34a"; // Verde éxito
+            linkResultado.innerHTML = `<a href="${resultado.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">Ver archivo en Drive</a>`;
+          } else {
+            throw new Error(resultado.error || "Error desconocido");
+          }
+        } catch (error) {
+          btn.textContent = "❌ Error al subir";
+          btn.style.background = "#dc2626"; // Rojo error
+          btn.disabled = false;
+          alert("Error: " + error.message + "\n\nRevisa que la URL sea correcta y hayas dado permisos de 'Cualquiera' en Apps Script.");
+        }
+      };
+
+      lector.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // LÓGICA DEL PORTAL (Misma que ya tenías)
+    // =========================================================================
+
     const MEDIDAS_02 = [
       { id: 'rutaEvac', label: 'Rutas de evacuación (señalamiento)', aplicaDefault: 'Si' },
       { id: 'salidaEmerg', label: 'Salidas de emergencia (señalamiento)', aplicaDefault: 'Si' },
@@ -1677,7 +1754,6 @@
 
     function capClave(clave) { return clave.charAt(0).toUpperCase() + clave.slice(1); }
 
-    /* --- Helpers genéricos para archivos --- */
     function prepararArchivo(clave, inputEl) {
       const archivo = inputEl.files && inputEl.files[0];
       const infoEl = document.getElementById('info' + capClave(clave));
@@ -1724,12 +1800,6 @@
       });
     }
 
-    function avisoDrivePendiente(clave) {
-      const linkEl = document.getElementById('link' + capClave(clave));
-      linkEl.innerHTML = '<span style="color:#92400e;">Conexión a Google Drive pendiente. El archivo queda registrado en el resumen.</span>';
-    }
-
-    /* --- 01: Resumen --- */
     function generarExpediente() {
       const fecha = document.getElementById('fechaRecepcion').value;
       const gestor = document.getElementById('gestorNombre').value.trim();
@@ -1849,17 +1919,20 @@
         delete archivosSeleccionados[clave];
         document.getElementById('info' + capClave(clave)).textContent = 'Sin archivo seleccionado.';
         document.getElementById('btnSubir' + capClave(clave)).disabled = true;
+        document.getElementById('btnSubir' + capClave(clave)).textContent = 'Subir a Drive';
+        document.getElementById('btnSubir' + capClave(clave)).style.background = '';
         document.getElementById('link' + capClave(clave)).innerHTML = '';
       });
       evidenciasSeleccionadas = [];
       document.getElementById('infoEvidencias').textContent = 'Sin fotos de evidencia seleccionadas.';
       document.getElementById('listaEvidencias').innerHTML = '';
       document.getElementById('btnSubirEvidencias').disabled = true;
+      document.getElementById('btnSubirEvidencias').textContent = 'Subir primera evidencia a Drive';
+      document.getElementById('btnSubirEvidencias').style.background = '';
       document.getElementById('linkEvidencias').innerHTML = '';
       document.getElementById('salidaBox').style.display = 'none';
     }
 
-    /* --- 02: Evaluación --- */
     function prepararEvidencias02(inputEl) {
       const lista = Array.from(inputEl.files || []);
       const infoEl = document.getElementById('infoEv02');
@@ -1882,10 +1955,6 @@
         d.textContent = `Foto ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
         listaEl.appendChild(d);
       });
-    }
-    function avisoDriveEv02() {
-      document.getElementById('linkEv02').innerHTML =
-        '<span style="color:#92400e;">Conexión a Google Drive pendiente. El archivo queda registrado en el resumen.</span>';
     }
 
     function generarEvaluacion02() {
@@ -2003,11 +2072,12 @@
       document.getElementById('infoEv02').textContent = 'Sin fotos seleccionadas.';
       document.getElementById('listaEv02').innerHTML = '';
       document.getElementById('btnSubirEv02').disabled = true;
+      document.getElementById('btnSubirEv02').textContent = 'Subir primera evidencia a Drive';
+      document.getElementById('btnSubirEv02').style.background = '';
       document.getElementById('linkEv02').innerHTML = '';
       document.getElementById('salidaBox02').style.display = 'none';
     }
 
-    /* --- 03: Programa Interno --- */
     function prepararArchivoProg(tipo, inputEl) {
       const archivo = inputEl.files && inputEl.files[0];
       const sufijo = capClave(tipo);
@@ -2048,11 +2118,6 @@
         d.textContent = `Evidencia ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
         listaEl.appendChild(d);
       });
-    }
-
-    function avisoNubeProg(clave) {
-      document.getElementById('linkProg' + capClave(clave)).innerHTML =
-        '<span style="color:#92400e;">Vinculación con Google Drive pendiente. El archivo queda registrado en el resumen.</span>';
     }
 
     function generarPrograma03() {
@@ -2130,17 +2195,20 @@
         const sufijo = capClave(tipo);
         document.getElementById('infoProg' + sufijo).textContent = 'Sin archivo seleccionado.';
         document.getElementById('btnSubirProg' + sufijo).disabled = true;
+        document.getElementById('btnSubirProg' + sufijo).textContent = 'Subir a Drive';
+        document.getElementById('btnSubirProg' + sufijo).style.background = '';
         document.getElementById('linkProg' + sufijo).innerHTML = '';
       });
       simulacrosProgSeleccionados = [];
       document.getElementById('infoProgSimulacros').textContent = 'Sin archivos seleccionados.';
       document.getElementById('listaProgSimulacros').innerHTML = '';
       document.getElementById('btnSubirProgSimulacros').disabled = true;
+      document.getElementById('btnSubirProgSimulacros').textContent = 'Subir primera evidencia a Drive';
+      document.getElementById('btnSubirProgSimulacros').style.background = '';
       document.getElementById('linkProgSimulacros').innerHTML = '';
       document.getElementById('salidaBox03').style.display = 'none';
     }
 
-    /* --- 04: Pirotecnia --- */
     function prepararArchivoPir(tipo, inputEl) {
       const archivo = inputEl.files && inputEl.files[0];
       const sufijo = capClave(tipo);
@@ -2181,11 +2249,6 @@
         d.textContent = `Respaldo 📂 ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
         listaEl.appendChild(d);
       });
-    }
-
-    function avisoNubePendiente04(clave) {
-      document.getElementById('linkPir' + capClave(clave)).innerHTML =
-        '<span style="color:#92400e;">Sistema compartido en la nube pendiente. Queda registrado en el resumen.</span>';
     }
 
     function generarRespaldo04() {
@@ -2241,17 +2304,20 @@
         const sufijo = capClave(tipo);
         document.getElementById('infoPir' + sufijo).textContent = 'Sin archivo seleccionado.';
         document.getElementById('btnSubirPir' + sufijo).disabled = true;
+        document.getElementById('btnSubirPir' + sufijo).textContent = 'Subir a Drive';
+        document.getElementById('btnSubirPir' + sufijo).style.background = '';
         document.getElementById('linkPir' + sufijo).innerHTML = '';
       });
       respaldosPirSeleccionados = [];
       document.getElementById('infoPirRespaldo').textContent = 'Sin archivos de respaldo 📂 seleccionados.';
       document.getElementById('listaPirRespaldo').innerHTML = '';
       document.getElementById('btnSubirPirRespaldo').disabled = true;
+      document.getElementById('btnSubirPirRespaldo').textContent = 'Subir primer respaldo a Drive';
+      document.getElementById('btnSubirPirRespaldo').style.background = '';
       document.getElementById('linkPirRespaldo').innerHTML = '';
       document.getElementById('salidaBox04').style.display = 'none';
     }
 
-    /* --- 05/06: Módulos operativos --- */
     function evaluarCanalPresidencia() {
       const canal = document.getElementById('opCanal').value;
       document.getElementById('bloquePresidencia').style.display =
@@ -2298,11 +2364,6 @@
         d.textContent = `Evidencia ${i + 1}: ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
         listaEl.appendChild(d);
       });
-    }
-
-    function avisoDriveOpPendiente(clave) {
-      document.getElementById('linkOp' + capClave(clave)).innerHTML =
-        '<span style="color:#92400e;">Conexión a Google Drive pendiente. Queda asentado en el resumen.</span>';
     }
 
     function generarReporte0506() {
@@ -2403,12 +2464,16 @@
         const sufijo = capClave(tipo);
         document.getElementById('infoOp' + sufijo).textContent = 'Sin archivo seleccionado.';
         document.getElementById('btnSubirOp' + sufijo).disabled = true;
+        document.getElementById('btnSubirOp' + sufijo).textContent = 'Subir a Drive';
+        document.getElementById('btnSubirOp' + sufijo).style.background = '';
         document.getElementById('linkOp' + sufijo).innerHTML = '';
       });
       evidenciasOpSeleccionadas = [];
       document.getElementById('infoOpEvidencias').textContent = 'Sin fotos seleccionadas.';
       document.getElementById('listaOpEvidencias').innerHTML = '';
       document.getElementById('btnSubirOpEvidencias').disabled = true;
+      document.getElementById('btnSubirOpEvidencias').textContent = 'Subir primera evidencia a Drive';
+      document.getElementById('btnSubirOpEvidencias').style.background = '';
       document.getElementById('linkOpEvidencias').innerHTML = '';
       document.getElementById('salidaBox0506').style.display = 'none';
     }
