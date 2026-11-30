@@ -938,7 +938,7 @@
               <div id="infoEvidencias" class="archivo-info">Sin fotos de evidencia seleccionadas.</div>
               <div id="listaEvidencias" class="evidencia-lista"></div>
               <!-- BOTÓN ACTUALIZADO (Solo sube la primera para no saturar) -->
-              <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileEvidencias', 'btnSubirEvidencias', 'linkEvidencias')" disabled>Subir primera evidencia a Drive</button>
+              <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileEvidencias', 'btnSubirEvidencias', 'linkEvidencias')" disabled>Subir evidencias a Drive</button>
               <div id="linkEvidencias" class="drive-link-resultado"></div>
             </div>
 
@@ -1115,7 +1115,7 @@
               <div id="infoEv02" class="archivo-info">Sin fotos seleccionadas.</div>
               <div id="listaEv02" class="evidencia-lista"></div>
               <!-- BOTÓN ACTUALIZADO -->
-              <button type="button" id="btnSubirEv02" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileEv02', 'btnSubirEv02', 'linkEv02')" disabled>Subir primera evidencia a Drive</button>
+              <button type="button" id="btnSubirEv02" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileEv02', 'btnSubirEv02', 'linkEv02')" disabled>Subir evidencias a Drive</button>
               <div id="linkEv02" class="drive-link-resultado"></div>
             </div>
           </div>
@@ -1254,7 +1254,7 @@
               <div id="infoProgSimulacros" class="archivo-info">Sin archivos seleccionados.</div>
               <div id="listaProgSimulacros" class="evidencia-lista"></div>
               <!-- BOTÓN ACTUALIZADO -->
-              <button type="button" id="btnSubirProgSimulacros" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgSimulacros', 'btnSubirProgSimulacros', 'linkProgSimulacros')" disabled>Subir primera evidencia a Drive</button>
+              <button type="button" id="btnSubirProgSimulacros" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileProgSimulacros', 'btnSubirProgSimulacros', 'linkProgSimulacros')" disabled>Subir evidencias a Drive</button>
               <div id="linkProgSimulacros" class="drive-link-resultado"></div>
             </div>
 
@@ -1349,7 +1349,7 @@
               <div id="infoPirRespaldo" class="archivo-info">Sin archivos de respaldo 📂 seleccionados.</div>
               <div id="listaPirRespaldo" class="evidencia-lista"></div>
               <!-- BOTÓN ACTUALIZADO -->
-              <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('filePirRespaldo', 'btnSubirPirRespaldo', 'linkPirRespaldo')" disabled>Subir primer respaldo a Drive</button>
+              <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('filePirRespaldo', 'btnSubirPirRespaldo', 'linkPirRespaldo')" disabled>Subir respaldos a Drive</button>
               <div id="linkPirRespaldo" class="drive-link-resultado"></div>
             </div>
 
@@ -1473,7 +1473,7 @@
               <div id="infoOpEvidencias" class="archivo-info">Sin fotos seleccionadas.</div>
               <div id="listaOpEvidencias" class="evidencia-lista"></div>
               <!-- BOTÓN ACTUALIZADO -->
-              <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOpEvidencias', 'btnSubirOpEvidencias', 'linkOpEvidencias')" disabled>Subir primera evidencia a Drive</button>
+              <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileOpEvidencias', 'btnSubirOpEvidencias', 'linkOpEvidencias')" disabled>Subir evidencias a Drive</button>
               <div id="linkOpEvidencias" class="drive-link-resultado"></div>
             </div>
           </div>
@@ -1882,7 +1882,7 @@
                 <input type="file" id="fileArbEvidencias" accept="image/*" multiple onchange="prepararEvidenciasArb(this)">
                 <div id="infoArbEvidencias" class="archivo-info">Sin fotos seleccionadas.</div>
                 <div id="listaArbEvidencias" class="evidencia-lista"></div>
-                <button type="button" id="btnSubirArbEvidencias" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileArbEvidencias', 'btnSubirArbEvidencias', 'linkArbEvidencias')" disabled>Subir primera evidencia a Drive</button>
+                <button type="button" id="btnSubirArbEvidencias" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileArbEvidencias', 'btnSubirArbEvidencias', 'linkArbEvidencias')" disabled>Subir evidencias a Drive</button>
                 <div id="linkArbEvidencias" class="drive-link-resultado"></div>
               </div>
             </div>
@@ -1914,104 +1914,206 @@
     // =========================================================================
     const URL_APP_SCRIPT = "https://script.google.com/macros/s/AKfycbwXQtFNuLLRbYsD03WQMMVkT9bq-3m6GPnqR4XgaaHCeB4Nc2neR9euaYMD8dHU9edLKw/exec";
 
-    // Función para subir archivos a Drive mediante Google Apps Script
+    function obtenerContextoSubidaDrive() {
+      const vistaActiva =
+        document.getElementById("vistaOpinion")?.style.display !== "none" ? "01" :
+        document.getElementById("vistaEvaluacion02")?.style.display !== "none" ? "02" :
+        document.getElementById("vistaPrograma03")?.style.display !== "none" ? "03" :
+        document.getElementById("vistaPirotecnia04")?.style.display !== "none" ? "04" :
+        document.getElementById("vistaArbolado07")?.style.display !== "none" ? "07" :
+        moduloActual0506 === "06" ? "06" : "05";
+
+      const mapasModulo = {
+        "01": "01_Opiniones_Tecnicas",
+        "02": "02_Inspecciones",
+        "03": "03_Programas_Internos",
+        "04": "04_Pirotecnia",
+        "05": "05_Eventos_Masivos",
+        "06": "06_Capacitaciones",
+        "07": "07_Arbolado_Urbano"
+      };
+
+      const folioOClave =
+        document.getElementById("arbFolio")?.value.trim() ||
+        document.getElementById("pirFolio")?.value.trim() ||
+        document.getElementById("opFolio")?.value.trim() ||
+        document.getElementById("progFolio")?.value.trim() ||
+        document.getElementById("evVisitaNo")?.value.trim() ||
+        document.getElementById("arbSolicitanteNombre")?.value.trim() ||
+        document.getElementById("nombreTitular")?.value.trim() ||
+        document.getElementById("evDenominacion")?.value.trim() ||
+        document.getElementById("progRazon")?.value.trim() ||
+        document.getElementById("pirSolicitante")?.value.trim() ||
+        document.getElementById("opPromovente")?.value.trim() ||
+        "Sin_Folio";
+
+      return {
+        vistaActiva,
+        moduloFolder: mapasModulo[vistaActiva] || "00_General",
+        expedienteFolder: `${folioOClave}`
+      };
+    }
+
+    function validarFormularioCompletoParaCarga(ctx) {
+      const faltantes = [];
+      if (!ctx.expedienteFolder || ctx.expedienteFolder === "Sin_Folio") {
+        faltantes.push("Folio o identificador del expediente");
+      }
+
+      if (ctx.vistaActiva === "01") {
+        if (!document.getElementById("fechaRecepcion").value) faltantes.push("Fecha de recolección");
+        if (!document.getElementById("gestorNombre").value.trim()) faltantes.push("Gestor / Elemento que recolecta");
+        if (!document.getElementById("nombreTitular").value.trim()) faltantes.push("Nombre completo del titular");
+        if (!document.getElementById("ubicacionPredio").value.trim()) faltantes.push("Ubicación / Barrio / Localidad");
+      } else if (ctx.vistaActiva === "02") {
+        if (!document.getElementById("evVisitaNo").value.trim()) faltantes.push("Visita No.");
+        if (!document.getElementById("evFecha").value) faltantes.push("Fecha");
+        if (!document.getElementById("evResponsable").value.trim()) faltantes.push("Responsable presente");
+        if (!document.getElementById("evSolicitante").value.trim()) faltantes.push("Solicitante");
+        if (!document.getElementById("evDenominacion").value.trim()) faltantes.push("Denominación comercial");
+        if (!document.getElementById("evDireccion").value.trim()) faltantes.push("Dirección completa");
+      } else if (ctx.vistaActiva === "03") {
+        if (!document.getElementById("progFecha").value) faltantes.push("Fecha de recepción");
+        if (!document.getElementById("progRazon").value.trim()) faltantes.push("Razón social / Denominación");
+        if (!document.getElementById("progRepresentante").value.trim()) faltantes.push("Representante legal");
+        if (!document.getElementById("progDireccion").value.trim()) faltantes.push("Dirección del inmueble");
+      } else if (ctx.vistaActiva === "04") {
+        if (!document.getElementById("pirFecha").value) faltantes.push("Fecha de recepción");
+        if (!document.getElementById("pirSolicitante").value.trim()) faltantes.push("Solicitante / Responsable");
+        if (!document.getElementById("pirUbicacion").value.trim()) faltantes.push("Lugar / Ubicación");
+      } else if (ctx.vistaActiva === "05" || ctx.vistaActiva === "06") {
+        if (!document.getElementById("opFecha").value) faltantes.push("Fecha de recepción");
+        if (!document.getElementById("opGestor").value.trim()) faltantes.push("Gestor / Elemento que registra");
+        if (!document.getElementById("opLugar").value.trim()) faltantes.push("Lugar / Sede");
+        if (!document.getElementById("opPromovente").value.trim()) faltantes.push("Promovente");
+        if (!document.getElementById("opOrdenante").value.trim()) faltantes.push("Ordenante");
+      } else if (ctx.vistaActiva === "07") {
+        if (!document.getElementById("arbFecha").value) faltantes.push("Fecha");
+        if (!document.getElementById("arbSolicitanteNombre").value.trim()) faltantes.push("Nombre del solicitante");
+      }
+
+      if (faltantes.length > 0) {
+        alert("Completa primero los campos obligatorios antes de subir a Drive:\n\n• " + faltantes.join("\n• "));
+        return false;
+      }
+      return true;
+    }
+
+    function leerArchivoComoBase64(file) {
+      return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+        lector.onload = e => resolve(String(e.target.result || "").split(',')[1] || "");
+        lector.onerror = () => reject(new Error("No se pudo leer el archivo " + file.name));
+        lector.readAsDataURL(file);
+      });
+    }
+
+    async function enviarUnArchivoADrive(file, ctx) {
+      if (file.size > 25 * 1024 * 1024) {
+        throw new Error(`"${file.name}" supera los 25 MB permitidos.`);
+      }
+      const base64Data = await leerArchivoComoBase64(file);
+      const esImagen = (file.type || "").startsWith("image/");
+      const subcategoria = esImagen ? "Fotografías y evidencias" : "Documentos PDF";
+
+      const payload = {
+        fileName: file.name,
+        mimeType: file.type || 'application/octet-stream',
+        fileContent: base64Data,
+        moduloFolder: ctx.moduloFolder,
+        expedienteFolder: ctx.expedienteFolder,
+        subcategoria: subcategoria
+      };
+
+      const respuesta = await fetch(URL_APP_SCRIPT, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+      });
+
+      const resultado = await respuesta.json();
+      if (!resultado.success) {
+        throw new Error(resultado.error || "Error al guardar en Drive");
+      }
+      return resultado;
+    }
+
+    // Función para subir un archivo a Drive mediante Google Apps Script
     async function subirArchivoGoogleDrive(idInput, idBoton, idResultado) {
       const input = document.getElementById(idInput);
       const btn = document.getElementById(idBoton);
       const linkResultado = document.getElementById(idResultado);
-      
+
       if (!input.files || input.files.length === 0) {
         alert("Por favor, selecciona un archivo primero.");
         return;
       }
 
-      const file = input.files[0];
-      
-      // Validar tamaño (Google Apps Script tiene límite de ~50MB por payload)
-      if (file.size > 25 * 1024 * 1024) {
-        alert("El archivo es demasiado grande. Usa un archivo menor a 25MB (comprime el PDF o la imagen).");
+      const ctx = obtenerContextoSubidaDrive();
+      if (!validarFormularioCompletoParaCarga(ctx)) {
         return;
       }
 
+      const file = input.files[0];
       btn.disabled = true;
       btn.textContent = "Subiendo...";
       linkResultado.innerHTML = "";
 
-      const lector = new FileReader();
-      
-      lector.onload = async function(e) {
-        const base64Data = e.target.result.split(',')[1];
-        
-        const vistaActiva =
-          document.getElementById("vistaOpinion")?.style.display !== "none" ? "01" :
-          document.getElementById("vistaEvaluacion02")?.style.display !== "none" ? "02" :
-          document.getElementById("vistaPrograma03")?.style.display !== "none" ? "03" :
-          document.getElementById("vistaPirotecnia04")?.style.display !== "none" ? "04" :
-          document.getElementById("vistaArbolado07")?.style.display !== "none" ? "07" :
-          moduloActual0506 === "06" ? "06" : "05";
+      try {
+        const resultado = await enviarUnArchivoADrive(file, ctx);
+        btn.textContent = "✅ Subido";
+        btn.style.background = "#16a34a";
+        const carpetaInfo = resultado.carpeta ? ` (Carpeta: ${resultado.carpeta})` : "";
+        linkResultado.innerHTML = `<a href="${resultado.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">Ver archivo en Drive</a>${carpetaInfo}`;
+      } catch (error) {
+        btn.textContent = "❌ Error al subir";
+        btn.style.background = "#dc2626";
+        btn.disabled = false;
+        alert("Error: " + error.message + "\n\nRevisa que la URL sea correcta y hayas dado permisos de 'Cualquiera' en Apps Script.");
+      }
+    }
 
-        const mapasModulo = {
-          "01": "01_Opiniones_Tecnicas",
-          "02": "02_Inspecciones",
-          "03": "03_Programas_Internos",
-          "04": "04_Pirotecnia",
-          "05": "05_Eventos_Masivos",
-          "06": "06_Capacitaciones",
-          "07": "07_Arbolado_Urbano"
-        };
+    // Función para subir todos los archivos seleccionados de un input múltiple a la misma carpeta del expediente
+    async function subirMultiplesArchivosDrive(idInput, idBoton, idResultado) {
+      const input = document.getElementById(idInput);
+      const btn = document.getElementById(idBoton);
+      const linkResultado = document.getElementById(idResultado);
 
-        const folioOClave =
-          document.getElementById("arbFolio")?.value.trim() ||
-          document.getElementById("pirFolio")?.value.trim() ||
-          document.getElementById("opFolio")?.value.trim() ||
-          document.getElementById("progFolio")?.value.trim() ||
-          document.getElementById("evVisitaNo")?.value.trim() ||
-          document.getElementById("arbSolicitanteNombre")?.value.trim() ||
-          document.getElementById("nombreTitular")?.value.trim() ||
-          document.getElementById("evDenominacion")?.value.trim() ||
-          document.getElementById("progRazon")?.value.trim() ||
-          document.getElementById("pirSolicitante")?.value.trim() ||
-          document.getElementById("opPromovente")?.value.trim() ||
-          "Sin_Folio";
+      if (!input.files || input.files.length === 0) {
+        alert("Por favor, selecciona uno o más archivos primero.");
+        return;
+      }
 
-        const esImagen = (file.type || "").startsWith("image/");
-        const subcategoria = esImagen ? "Fotografías y evidencias" : "Documentos PDF";
+      const ctx = obtenerContextoSubidaDrive();
+      if (!validarFormularioCompletoParaCarga(ctx)) {
+        return;
+      }
 
-        const payload = {
-          fileName: file.name,
-          mimeType: file.type || 'application/octet-stream',
-          fileContent: base64Data,
-          moduloFolder: mapasModulo[vistaActiva] || "00_General",
-          expedienteFolder: `${folioOClave}`,
-          subcategoria: subcategoria
-        };
+      const files = Array.from(input.files);
+      btn.disabled = true;
+      linkResultado.innerHTML = "";
 
-        try {
-          const respuesta = await fetch(URL_APP_SCRIPT, {
-            method: 'POST',
-            body: JSON.stringify(payload),
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' } 
-          });
-          
-          const resultado = await respuesta.json();
-          
-          if (resultado.success) {
-            btn.textContent = "✅ Subido";
-            btn.style.background = "#16a34a"; // Verde éxito
-            const carpetaInfo = resultado.carpeta ? ` (Carpeta: ${resultado.carpeta})` : "";
-            linkResultado.innerHTML = `<a href="${resultado.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">Ver archivo en Drive</a>${carpetaInfo}`;
-          } else {
-            throw new Error(resultado.error || "Error desconocido");
-          }
-        } catch (error) {
-          btn.textContent = "❌ Error al subir";
-          btn.style.background = "#dc2626"; // Rojo error
-          btn.disabled = false;
-          alert("Error: " + error.message + "\n\nRevisa que la URL sea correcta y hayas dado permisos de 'Cualquiera' en Apps Script.");
+      const enlaces = [];
+      let carpetaMostrada = "";
+
+      try {
+        for (let i = 0; i < files.length; i++) {
+          btn.textContent = `Subiendo ${i + 1}/${files.length}...`;
+          const res = await enviarUnArchivoADrive(files[i], ctx);
+          if (res.carpeta) carpetaMostrada = res.carpeta;
+          enlaces.push(`<a href="${res.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">${files[i].name}</a>`);
         }
-      };
 
-      lector.readAsDataURL(file);
+        btn.textContent = `✅ Subidos (${files.length})`;
+        btn.style.background = "#16a34a";
+        const carpetaInfo = carpetaMostrada ? `<div style="margin-top:4px;color:#334155;">Carpeta: ${carpetaMostrada}</div>` : "";
+        linkResultado.innerHTML = enlaces.join(" · ") + carpetaInfo;
+      } catch (error) {
+        btn.textContent = "❌ Error al subir";
+        btn.style.background = "#dc2626";
+        btn.disabled = false;
+        alert("Error: " + error.message);
+      }
     }
 
     // =========================================================================
