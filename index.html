@@ -1558,22 +1558,44 @@
       lector.onload = async function(e) {
         const base64Data = e.target.result.split(',')[1];
         
-        const folioActual =
+        const vistaActiva =
+          document.getElementById("vistaOpinion")?.style.display !== "none" ? "01" :
+          document.getElementById("vistaEvaluacion02")?.style.display !== "none" ? "02" :
+          document.getElementById("vistaPrograma03")?.style.display !== "none" ? "03" :
+          document.getElementById("vistaPirotecnia04")?.style.display !== "none" ? "04" :
+          moduloActual0506 === "06" ? "06" : "05";
+
+        const mapasModulo = {
+          "01": "01_Opiniones_Tecnicas",
+          "02": "02_Inspecciones",
+          "03": "03_Programas_Internos",
+          "04": "04_Pirotecnia",
+          "05": "05_Eventos_Masivos",
+          "06": "06_Capacitaciones"
+        };
+
+        const folioOClave =
           document.getElementById("pirFolio")?.value.trim() ||
           document.getElementById("opFolio")?.value.trim() ||
           document.getElementById("progFolio")?.value.trim() ||
           document.getElementById("evVisitaNo")?.value.trim() ||
           document.getElementById("nombreTitular")?.value.trim() ||
+          document.getElementById("evDenominacion")?.value.trim() ||
+          document.getElementById("progRazon")?.value.trim() ||
+          document.getElementById("pirSolicitante")?.value.trim() ||
+          document.getElementById("opPromovente")?.value.trim() ||
           "Sin_Folio";
 
-        const tramiteActual =
-          document.getElementById("migajaTexto")?.textContent.trim() || "Tramite";
+        const esImagen = (file.type || "").startsWith("image/");
+        const subcategoria = esImagen ? "Fotografías y evidencias" : "Documentos PDF";
 
         const payload = {
           fileName: file.name,
           mimeType: file.type || 'application/octet-stream',
           fileContent: base64Data,
-          folderName: `${tramiteActual} - ${folioActual}`
+          moduloFolder: mapasModulo[vistaActiva] || "00_General",
+          expedienteFolder: `${folioOClave}`,
+          subcategoria: subcategoria
         };
 
         try {
