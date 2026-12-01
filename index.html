@@ -1173,16 +1173,16 @@
           </div>
         </a>
 
-        <button type="button" class="inst-card" onclick="abrirSeccionEnConstruccion('Control Consejos Municipales de Protección Civil, Gestión Integral del Riesgo y Bomberos', 'Registro de sesiones, acuerdos y seguimiento del Consejo Municipal de PC, GIR y Bomberos.')">
+        <a href="https://pcgirybtonatico.github.io/cmpc/" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
           <div class="tramite-top">
             <span class="tramite-num">CONSEJO</span>
-            <span class="badge-obra">EN OBRA</span>
+            <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
             <h2 class="tramite-titulo">Control Consejos Municipales de Protección Civil, Gestión Integral del Riesgo y Bomberos</h2>
-            <p class="tramite-desc">Gestión de sesiones y acuerdos del Consejo Municipal.</p>
+            <p class="tramite-desc">Acceso directo al sistema de sesiones y acuerdos del Consejo Municipal.</p>
           </div>
-        </button>
+        </a>
 
         <a href="https://tonatico.gob.mx:2096/webmaillogout.cgi" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
           <div class="tramite-top">
@@ -2395,26 +2395,27 @@
       </div>
     </div>
 
-    <!-- MODAL DE PRÓXIMAS ACTUALIZACIONES -->
+    <!-- MODAL DE PRÓXIMAS ACTUALIZACIONES / BITÁCORA v2.0 -->
     <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
       <div class="modal-caja">
         <div class="modal-encabezado">
-          <h2 id="tituloModalAct">🔔 Próximas actualizaciones — PCGIRyB Tonatico (v2.0)</h2>
+          <h2 id="tituloModalAct">🔔 Bitácora de Avances — PCGIRyB Tonatico (v2.0)</h2>
           <button type="button" class="btn-cerrar-modal" onclick="cerrarModalActualizaciones()" aria-label="Cerrar ventana">✕</button>
         </div>
         <div class="modal-cuerpo">
-          <p><strong>Presentación de avance — Principios Rectores y Próximas Actualizaciones:</strong></p>
-          <ol style="margin: 8px 0 12px; padding-left: 20px;">
-            <li style="margin-bottom: 6px;"><strong>Cada trámite debe generar un expediente identificable:</strong> Vinculación con folio/clave para organizar su propia carpeta dentro del módulo correspondiente en Google Drive.</li>
-            <li style="margin-bottom: 6px;"><strong>Cada documento oficial debe tener trazabilidad:</strong> Registro de quién sube, fecha/hora, módulo, folio y enlace de respaldo en la nube.</li>
-            <li style="margin-bottom: 6px;"><strong>Cada usuario debe tener permisos según sus responsabilidades:</strong> Acceso restringido al equipo administrativo (TUM. Edgar Eduardo Zavala Celis, Angel Rogel, Enrique López, Omar Acosta, Reina García y Carlos López).</li>
-            <li style="margin-bottom: 6px;"><strong>Cada módulo debe poder evolucionar sin romper los demás:</strong> Arquitectura modular independiente (trámites 01 a 07, UIPPE, Consejo Municipal y Correo institucional).</li>
-          </ol>
+          <p><strong>Avances implementados en el Sistema Interno:</strong></p>
+          <ul style="margin: 8px 0 12px; padding-left: 20px;">
+            <li style="margin-bottom: 6px;"><strong>Expediente identificable en Drive:</strong> Carga directa de carpetas por módulo y folio/expediente (01 a 07) separando documentos y evidencias.</li>
+            <li style="margin-bottom: 6px;"><strong>Trazabilidad en bitácora:</strong> Registro automático en la hoja <em>Bitacora_Expedientes</em> con usuario, rol, fecha/hora (<em>America/Mexico_City</em>), folio y enlace de Drive.</li>
+            <li style="margin-bottom: 6px;"><strong>Acceso por roles administrativos:</strong> Control de sesión para los 6 integrantes del equipo administrativo.</li>
+            <li style="margin-bottom: 6px;"><strong>Correo institucional, UIPPE y Consejos Municipales activos:</strong> Enlaces habilitados al webmail (<em>tonatico.gob.mx:2096</em>), al portal de informes UIPPE (<em>UIPPE-PCTONATICO</em>) y al sistema de Consejos Municipales (<em>cmpc</em>).</li>
+            <li style="margin-bottom: 6px;"><strong>Aplicación Android (APK):</strong> Acceso directo para descarga e instalación del APK desde Google Drive.</li>
+          </ul>
           <p style="margin: 0 0 8px; font-size: 12.5px; color: var(--texto);">
-            <strong>Enfoque operativo:</strong> Captura y respaldo directo a la nube sin borradores automáticos (la redacción de borradores/oficios corresponde a cada área) y validación estricta de datos completos antes de subir.
+            <strong>Estado general:</strong> Todos los módulos y apartados institucionales previstos ya están integrados; queda pendiente únicamente ajustar las contraseñas individuales de cada integrante del equipo administrativo.
           </p>
           <p style="margin-bottom:0; color: var(--muted); font-size: 12px;">
-            Acceso rápido al foliador activo: <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" style="color: var(--azul); font-weight: 700;">Sistema de Foliado CMPC-GIRyBT</a>.
+            Foliador oficial activo: <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" style="color: var(--azul); font-weight: 700;">Sistema de Foliado CMPC-GIRyBT</a>.
           </p>
         </div>
         <div class="modal-pie">
@@ -2434,12 +2435,12 @@
     function cerrarModalActualizaciones() {
       const modal = document.getElementById('modalActualizaciones');
       if (modal) modal.classList.remove('abierta');
-      try { sessionStorage.setItem('pcgiryb_v20_modal_visto', '1'); } catch (e) {}
+      try { sessionStorage.setItem('pcgiryb_v20_consejos_activo', '1'); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', function () {
       try {
-        if (!sessionStorage.getItem('pcgiryb_v20_modal_visto')) {
+        if (!sessionStorage.getItem('pcgiryb_v20_consejos_activo')) {
           abrirModalActualizaciones();
         }
       } catch (e) {
