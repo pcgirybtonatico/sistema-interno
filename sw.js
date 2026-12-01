@@ -3,7 +3,7 @@ const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./logo-tonatico.jpg",
+  "./logo-tonatico.png",
   "./tonatico-gobierno-en-movimiento.png"
 ];
 
