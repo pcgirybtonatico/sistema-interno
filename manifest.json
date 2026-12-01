@@ -1,0 +1,25 @@
+{
+  "name": "Sistema Interno PCGIRyB Tonatico",
+  "short_name": "PCGIRyB",
+  "description": "Panel interno de trámites y servicios — Coordinación Municipal de Protección Civil, GIR y Bomberos de Tonatico",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#ea580c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./logo-tonatico.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-tonatico.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
