@@ -952,6 +952,89 @@
       color: #e2e8f0;
     }
 
+  
+    /* v2.0 Control de acceso por rol, expediente identificable y trazabilidad */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-overlay.oculta {
+      display: none;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #ea580c;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .login-head {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 3px solid #ea580c;
+    }
+    .login-head h2 {
+      margin: 4px 0 2px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .login-head p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .login-body {
+      padding: 20px;
+    }
+    .sesion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-cerrar-sesion {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-cerrar-sesion:hover {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
+    .aviso-rol-lectura {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-left: 4px solid #ea580c;
+      color: #9a3412;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+
   </style>
 </head>
 <body>
@@ -969,11 +1052,15 @@
         <img src="tonatico-gobierno-en-movimiento.png" alt="Tonatico Gobierno en Movimiento 2025-2027" class="banner-tonatico-img" onerror="this.style.display='none'">
       </div>
       <div class="header-actions">
+        <span id="badgeUsuarioActivo" class="sesion-pill" style="display:none;">👤 Invitado</span>
         <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" class="btn-foliador-header">
           🗂️ Sistema de Foliado
         </a>
         <button type="button" class="btn-novedades-header" onclick="abrirModalActualizaciones()">
-          🔔 Próximas actualizaciones
+          🔔 Bitácora v2.0
+        </button>
+        <button type="button" id="btnCerrarSesion" class="btn-cerrar-sesion" style="display:none;" onclick="cerrarSesionAdmin()">
+          Salir
         </button>
       </div>
     </header>
@@ -982,6 +1069,7 @@
       <button type="button" class="btn-menu" onclick="irAlMenu()">← Menú general</button>
       <span id="migajaTexto" class="migaja">Menú general</span>
     </div>
+    <div id="avisoRolLectura" class="aviso-rol-lectura"></div>
 
     <!-- VISTA 1: MENÚ -->
     <div id="vistaMenu" class="cuerpo">
@@ -1127,10 +1215,14 @@
         </div>
       </div>
 
-      <form id="formTraslado" onsubmit="event.preventDefault(); generarExpediente();">
+      <form id="formTraslado" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive('01');">
         <div class="seccion">
           <div class="seccion-titulo">1. Datos de recepción y promovente</div>
-          <div class="fila-2">
+          <div class="fila-3">
+            <div class="campo">
+              <label class="etq" for="op01Folio">Folio / Expediente</label>
+              <input type="text" id="op01Folio" placeholder="Ej. CMPC-GIRyBT-001" required>
+            </div>
             <div class="campo">
               <label class="etq" for="fechaRecepcion">Fecha de recolección</label>
               <input type="date" id="fechaRecepcion" required>
@@ -1284,7 +1376,7 @@
         </div>
 
         <div class="acciones">
-          <button type="submit" class="btn-primario">Generar resumen y borrador de oficio</button>
+          <button type="submit" id="btnGuardarTodo01" class="btn-primario">Guardar expediente y subir archivos a Drive</button>
           <button type="button" class="btn-limpiar" onclick="limpiarFormulario()">Limpiar</button>
         </div>
 
@@ -1311,7 +1403,7 @@
         <p>Registra los datos antes de la evaluación. <strong>El responsable del inmueble debe estar presente.</strong></p>
       </div>
 
-      <form id="formEvaluacion02" onsubmit="event.preventDefault(); generarEvaluacion02();">
+      <form id="formEvaluacion02" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive('02');">
         <div class="seccion">
           <div class="seccion-titulo">1. Datos generales del inmueble</div>
           <div class="fila-2">
@@ -1485,7 +1577,7 @@
         </div>
 
         <div class="acciones">
-          <button type="submit" class="btn-primario">Generar acta / resumen de evaluación</button>
+          <button type="submit" id="btnGuardarTodo02" class="btn-primario">Guardar expediente y subir archivos a Drive</button>
           <button type="button" class="btn-limpiar" onclick="limpiarEvaluacion02()">Limpiar</button>
         </div>
 
@@ -1509,7 +1601,7 @@
         <p>Para negocios, escuelas y empresas que ya cuentan con su programa. PC lo revisa y lo valida; sin validación, otros trámites no lo aceptan.</p>
       </div>
 
-      <form id="formPrograma03" onsubmit="event.preventDefault(); generarPrograma03();">
+      <form id="formPrograma03" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive('03');">
         <div class="seccion">
           <div class="seccion-titulo">1. Datos del inmueble / empresa</div>
           <div class="fila-2">
@@ -1600,7 +1692,7 @@
         </div>
 
         <div class="acciones">
-          <button type="submit" class="btn-primario">Generar resumen de validación</button>
+          <button type="submit" id="btnGuardarTodo03" class="btn-primario">Guardar expediente y subir archivos a Drive</button>
           <button type="button" class="btn-limpiar" onclick="limpiarPrograma03()">Limpiar</button>
         </div>
 
@@ -1624,7 +1716,7 @@
         <p>Único trámite presencial (L-V de 9:00 a 15:00 h). Carga de archivos y respaldo 📂 para el sistema compartido en la nube con el archivo.</p>
       </div>
 
-      <form id="formPirotecnia04" onsubmit="event.preventDefault(); generarRespaldo04();">
+      <form id="formPirotecnia04" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive('04');">
         <div class="seccion">
           <div class="seccion-titulo">1. Datos del trámite y respaldo 📂</div>
           <div class="fila-2">
@@ -1695,7 +1787,7 @@
         </div>
 
         <div class="acciones">
-          <button type="submit" class="btn-primario">Generar registro y respaldo 📂</button>
+          <button type="submit" id="btnGuardarTodo04" class="btn-primario">Guardar expediente y subir archivos a Drive</button>
           <button type="button" class="btn-limpiar" onclick="limpiarPirotecnia04()">Limpiar</button>
         </div>
 
@@ -1719,7 +1811,7 @@
         <p id="descModulo0506">Registro de solicitudes (incluyendo reenvíos por Presidencia), oficios, fotos y evaluación de medidas de seguridad.</p>
       </div>
 
-      <form id="formOperativo0506" onsubmit="event.preventDefault(); generarReporte0506();">
+      <form id="formOperativo0506" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive(moduloActual0506);">
         <div class="seccion">
           <div class="seccion-titulo">1. Recepción y canalización</div>
           <div class="fila-2">
@@ -1851,7 +1943,7 @@
         </div>
 
         <div class="acciones">
-          <button type="submit" class="btn-primario">Generar reporte del servicio</button>
+          <button type="submit" id="btnGuardarTodo0506" class="btn-primario">Guardar expediente y subir archivos a Drive</button>
           <button type="button" class="btn-limpiar" onclick="limpiarFormulario0506()">Limpiar</button>
         </div>
 
@@ -1883,7 +1975,7 @@
         </div>
       </div>
 
-      <form id="formArbolado07" onsubmit="event.preventDefault(); generarDictamenArbolado07();">
+      <form id="formArbolado07" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive('07');">
         <!-- 1. ENCABEZADO Y SOLICITANTE -->
         <div class="seccion">
           <div class="seccion-titulo">1. Datos de registro y solicitante</div>
@@ -2224,7 +2316,7 @@
         </div>
 
         <div class="acciones">
-          <button type="submit" class="btn-primario">Generar resumen de opinión técnica de arbolado</button>
+          <button type="submit" id="btnGuardarTodo07" class="btn-primario">Guardar expediente y subir archivos a Drive</button>
           <button type="button" class="btn-limpiar" onclick="limpiarArbolado07()">Limpiar</button>
         </div>
 
@@ -2255,11 +2347,46 @@
       </div>
     </div>
 
+
+    <!-- ACCESO EQUIPO ADMINISTRATIVO CMPC-GIRyBT (v2.0) -->
+    <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloLoginV2">
+      <div class="login-card">
+        <div class="login-head">
+          <span class="etiqueta">CMPC-GIRyBT Tonatico · v2.0</span>
+          <h2 id="tituloLoginV2">Acceso del Equipo Administrativo</h2>
+          <p>Selecciona tu cuenta asignada e ingresa tu clave de acceso</p>
+        </div>
+        <form id="formLoginAdmin" class="login-body" onsubmit="event.preventDefault(); iniciarSesionAdmin();">
+          <div class="campo">
+            <label class="etq" for="loginUsuarioSelect">Integrante del equipo administrativo</label>
+            <select id="loginUsuarioSelect" required>
+              <option value="">— Selecciona tu nombre y cargo —</option>
+              <option value="edgar.zavala">TUM. Edgar Eduardo Zavala Celis — Coordinador</option>
+              <option value="angel.rogel">Angel Rogel — Gestor de Riesgos</option>
+              <option value="enrique.lopez">Enrique López — Auxiliar Administrativo</option>
+              <option value="omar.acosta">Omar Acosta — Auxiliar en Sistemas y Digitalización</option>
+              <option value="reina.garcia">Reina García — Auxiliar de Partes de Novedades y Correspondencia</option>
+              <option value="carlos.lopez">Carlos López — Comisionado al Archivo Central</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label class="etq" for="loginClaveInput">Contraseña</label>
+            <input type="password" id="loginClaveInput" placeholder="Ingresa tu contraseña" required>
+          </div>
+          <div id="loginErrorMsg" class="alerta-requisito" style="margin-bottom: 12px;"></div>
+          <button type="submit" class="btn-primario" style="width:100%;">Ingresar al Sistema Interno</button>
+          <p style="margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45;">
+            Clave inicial de prueba para presentación con el equipo: <strong>PCGIRyB2026</strong>.
+          </p>
+        </form>
+      </div>
+    </div>
+
     <!-- MODAL DE PRÓXIMAS ACTUALIZACIONES -->
     <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
       <div class="modal-caja">
         <div class="modal-encabezado">
-          <h2 id="tituloModalAct">🔔 Próximas actualizaciones — PCGIRyB Tonatico (v1.7)</h2>
+          <h2 id="tituloModalAct">🔔 Próximas actualizaciones — PCGIRyB Tonatico (v2.0)</h2>
           <button type="button" class="btn-cerrar-modal" onclick="cerrarModalActualizaciones()" aria-label="Cerrar ventana">✕</button>
         </div>
         <div class="modal-cuerpo">
@@ -2294,12 +2421,12 @@
     function cerrarModalActualizaciones() {
       const modal = document.getElementById('modalActualizaciones');
       if (modal) modal.classList.remove('abierta');
-      try { sessionStorage.setItem('pcgiryb_v17_modal_visto', '1'); } catch (e) {}
+      try { sessionStorage.setItem('pcgiryb_v20_modal_visto', '1'); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', function () {
       try {
-        if (!sessionStorage.getItem('pcgiryb_v17_modal_visto')) {
+        if (!sessionStorage.getItem('pcgiryb_v20_modal_visto')) {
           abrirModalActualizaciones();
         }
       } catch (e) {
@@ -2312,6 +2439,143 @@
     // ⚠️ AQUÍ DEBES PEGAR LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT
     // =========================================================================
     const URL_APP_SCRIPT = "https://script.google.com/macros/s/AKfycbwXQtFNuLLRbYsD03WQMMVkT9bq-3m6GPnqR4XgaaHCeB4Nc2neR9euaYMD8dHU9edLKw/exec";
+
+    const USUARIOS_ADMIN_V2 = {
+      "edgar.zavala": { nombre: "TUM. Edgar Eduardo Zavala Celis", cargo: "Coordinador", rol: "coordinador", clave: "PCGIRyB2026" },
+      "angel.rogel": { nombre: "Angel Rogel", cargo: "Gestor de Riesgos", rol: "gestor_riesgos", clave: "PCGIRyB2026" },
+      "enrique.lopez": { nombre: "Enrique López", cargo: "Auxiliar Administrativo", rol: "aux_admin", clave: "PCGIRyB2026" },
+      "omar.acosta": { nombre: "Omar Acosta", cargo: "Auxiliar en Sistemas y Digitalización", rol: "sistemas", clave: "PCGIRyB2026" },
+      "reina.garcia": { nombre: "Reina García", cargo: "Auxiliar de Partes de Novedades y Correspondencia", rol: "partes_correspondencia", clave: "PCGIRyB2026" },
+      "carlos.lopez": { nombre: "Carlos López", cargo: "Comisionado al Archivo Central", rol: "archivo_central", clave: "PCGIRyB2026" }
+    };
+
+    let sesionActivaV2 = null;
+
+    function sanitizarNombreCarpeta(texto) {
+      return String(texto || "")
+        .trim()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[\\/:*?"<>|]+/g, "_")
+        .replace(/\s+/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 60);
+    }
+
+    function obtenerTimestampMexico() {
+      try {
+        return new Intl.DateTimeFormat("es-MX", {
+          timeZone: "America/Mexico_City",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }).format(new Date());
+      } catch (e) {
+        return new Date().toISOString();
+      }
+    }
+
+    function puedeSubirEnVista(vistaActiva) {
+      if (!sesionActivaV2) return false;
+      const rol = sesionActivaV2.rol;
+      if (rol === "coordinador" || rol === "sistemas" || rol === "aux_admin") return true;
+      if (rol === "gestor_riesgos") return ["01", "02", "07"].includes(vistaActiva);
+      if (rol === "partes_correspondencia") return ["01", "04", "05", "06"].includes(vistaActiva);
+      if (rol === "archivo_central") return false;
+      return false;
+    }
+
+    function aplicarPermisosRolEnUI() {
+      const avisoEl = document.getElementById("avisoRolLectura");
+      const badgeEl = document.getElementById("badgeUsuarioActivo");
+      const btnSalir = document.getElementById("btnCerrarSesion");
+      if (!sesionActivaV2) {
+        if (badgeEl) badgeEl.style.display = "none";
+        if (btnSalir) btnSalir.style.display = "none";
+        if (avisoEl) avisoEl.style.display = "none";
+        return;
+      }
+
+      if (badgeEl) {
+        badgeEl.textContent = `👤 ${sesionActivaV2.nombre} (${sesionActivaV2.cargo})`;
+        badgeEl.style.display = "inline-flex";
+      }
+      if (btnSalir) btnSalir.style.display = "inline-block";
+
+      const gestor01 = document.getElementById("gestorNombre");
+      if (gestor01 && !gestor01.value) gestor01.value = sesionActivaV2.nombre;
+      const gestor05 = document.getElementById("opGestor");
+      if (gestor05 && !gestor05.value) gestor05.value = sesionActivaV2.nombre;
+      const srv02 = document.getElementById("evServidor");
+      if (srv02 && !srv02.value && sesionActivaV2.rol === "gestor_riesgos") srv02.value = sesionActivaV2.nombre;
+      const dict07 = document.getElementById("arbDictaminador");
+      if (dict07 && !dict07.value && sesionActivaV2.rol === "gestor_riesgos") dict07.value = sesionActivaV2.nombre;
+
+      const vistaActiva =
+        document.getElementById("vistaOpinion")?.style.display !== "none" ? "01" :
+        document.getElementById("vistaEvaluacion02")?.style.display !== "none" ? "02" :
+        document.getElementById("vistaPrograma03")?.style.display !== "none" ? "03" :
+        document.getElementById("vistaPirotecnia04")?.style.display !== "none" ? "04" :
+        document.getElementById("vistaArbolado07")?.style.display !== "none" ? "07" :
+        document.getElementById("vistaOperativo0506")?.style.display !== "none" ? (moduloActual0506 === "06" ? "06" : "05") :
+        "MENU";
+
+      if (avisoEl) {
+        if (vistaActiva === "MENU") {
+          avisoEl.style.display = "none";
+        } else if (!puedeSubirEnVista(vistaActiva)) {
+          avisoEl.textContent = `Modo consulta para ${sesionActivaV2.nombre} (${sesionActivaV2.cargo}): tu rol no tiene permiso de carga directa en este módulo.`;
+          avisoEl.style.display = "block";
+        } else {
+          avisoEl.style.display = "none";
+        }
+      }
+    }
+
+    function iniciarSesionAdmin() {
+      const userId = document.getElementById("loginUsuarioSelect").value;
+      const clave = document.getElementById("loginClaveInput").value;
+      const errEl = document.getElementById("loginErrorMsg");
+      const cuenta = USUARIOS_ADMIN_V2[userId];
+      if (!cuenta || cuenta.clave !== clave) {
+        if (errEl) {
+          errEl.textContent = "Usuario o contraseña incorrectos. Verifica tu cuenta asignada.";
+          errEl.style.display = "block";
+        }
+        return;
+      }
+      sesionActivaV2 = { id: userId, ...cuenta };
+      try { sessionStorage.setItem("pcgiryb_v20_sesion", JSON.stringify(sesionActivaV2)); } catch (e) {}
+      if (errEl) errEl.style.display = "none";
+      document.getElementById("loginOverlay").classList.add("oculta");
+      aplicarPermisosRolEnUI();
+    }
+
+    function cerrarSesionAdmin() {
+      sesionActivaV2 = null;
+      try { sessionStorage.removeItem("pcgiryb_v20_sesion"); } catch (e) {}
+      document.getElementById("loginClaveInput").value = "";
+      document.getElementById("loginOverlay").classList.remove("oculta");
+      aplicarPermisosRolEnUI();
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      try {
+        const guardada = sessionStorage.getItem("pcgiryb_v20_sesion");
+        if (guardada) {
+          const parsed = JSON.parse(guardada);
+          if (parsed && USUARIOS_ADMIN_V2[parsed.id]) {
+            sesionActivaV2 = parsed;
+            document.getElementById("loginOverlay").classList.add("oculta");
+            aplicarPermisosRolEnUI();
+          }
+        }
+      } catch (e) {}
+    });
 
     function obtenerContextoSubidaDrive() {
       const vistaActiva =
@@ -2332,31 +2596,179 @@
         "07": "07_Arbolado_Urbano"
       };
 
-      const folioOClave =
-        document.getElementById("arbFolio")?.value.trim() ||
-        document.getElementById("pirFolio")?.value.trim() ||
-        document.getElementById("opFolio")?.value.trim() ||
-        document.getElementById("progFolio")?.value.trim() ||
-        document.getElementById("evVisitaNo")?.value.trim() ||
-        document.getElementById("arbSolicitanteNombre")?.value.trim() ||
-        document.getElementById("nombreTitular")?.value.trim() ||
-        document.getElementById("evDenominacion")?.value.trim() ||
-        document.getElementById("progRazon")?.value.trim() ||
-        document.getElementById("pirSolicitante")?.value.trim() ||
-        document.getElementById("opPromovente")?.value.trim() ||
-        "Sin_Folio";
+      const folioRaw =
+        (vistaActiva === "01" ? document.getElementById("op01Folio")?.value.trim() :
+         vistaActiva === "07" ? document.getElementById("arbFolio")?.value.trim() :
+         vistaActiva === "04" ? document.getElementById("pirFolio")?.value.trim() :
+         vistaActiva === "03" ? document.getElementById("progFolio")?.value.trim() :
+         vistaActiva === "02" ? document.getElementById("evVisitaNo")?.value.trim() :
+         (vistaActiva === "05" || vistaActiva === "06") ? document.getElementById("opFolio")?.value.trim() :
+         "") || "";
+
+      const nombreReferenciaRaw =
+        vistaActiva === "07" ? document.getElementById("arbSolicitanteNombre")?.value.trim() :
+        vistaActiva === "01" ? document.getElementById("nombreTitular")?.value.trim() :
+        vistaActiva === "02" ? document.getElementById("evDenominacion")?.value.trim() :
+        vistaActiva === "03" ? document.getElementById("progRazon")?.value.trim() :
+        vistaActiva === "04" ? document.getElementById("pirSolicitante")?.value.trim() :
+        document.getElementById("opPromovente")?.value.trim();
+
+      const folioLimpio = sanitizarNombreCarpeta(folioRaw);
+      const refLimpio = sanitizarNombreCarpeta(nombreReferenciaRaw);
+      const expedienteFolder = folioLimpio
+        ? (refLimpio ? `${folioLimpio}_${refLimpio}` : folioLimpio)
+        : "";
 
       return {
         vistaActiva,
+        folioRaw,
         moduloFolder: mapasModulo[vistaActiva] || "00_General",
-        expedienteFolder: `${folioOClave}`
+        expedienteFolder,
+        usuario: sesionActivaV2 ? sesionActivaV2.nombre : "No identificado",
+        rol: sesionActivaV2 ? sesionActivaV2.rol : "sin_rol",
+        timestampMexico: obtenerTimestampMexico()
       };
     }
 
+    async function guardarExpedienteCompletoDrive(moduloCodigo) {
+      const ctx = obtenerContextoSubidaDrive();
+      if (!validarFormularioCompletoParaCarga(ctx)) {
+        return;
+      }
+
+      const mapaInputsPorModulo = {
+        "01": [
+          { inputId: "fileOficio", btnId: "btnSubirOficio", linkId: "linkOficio", label: "Oficio", obligatorio: true },
+          { inputId: "fileTitulo", btnId: "btnSubirTitulo", linkId: "linkTitulo", label: "Título de propiedad", obligatorio: true },
+          { inputId: "fileIne", btnId: "btnSubirIne", linkId: "linkIne", label: "INE del titular", obligatorio: true },
+          { inputId: "fileCarta", btnId: "btnSubirCarta", linkId: "linkCarta", label: "Carta poder", obligatorio: false },
+          { inputId: "fileEvidencias", btnId: "btnSubirEvidencias", linkId: "linkEvidencias", label: "Evidencias fotográficas", obligatorio: false }
+        ],
+        "02": [
+          { inputId: "fileEv02", btnId: "btnSubirEv02", linkId: "linkEv02", label: "Evidencias fotográficas", obligatorio: false }
+        ],
+        "03": [
+          { inputId: "fileProgDoc", btnId: "btnSubirProgDoc", linkId: "linkProgDoc", label: "Programa Interno", obligatorio: true },
+          { inputId: "fileProgActa", btnId: "btnSubirProgActa", linkId: "linkProgActa", label: "Acta de brigadas", obligatorio: false },
+          { inputId: "fileProgPlano", btnId: "btnSubirProgPlano", linkId: "linkProgPlano", label: "Planos / croquis", obligatorio: false },
+          { inputId: "fileProgDirectorio", btnId: "btnSubirProgDirectorio", linkId: "linkProgDirectorio", label: "Directorio de brigadistas", obligatorio: false },
+          { inputId: "fileProgSimulacros", btnId: "btnSubirProgSimulacros", linkId: "linkProgSimulacros", label: "Evidencias de simulacros", obligatorio: false }
+        ],
+        "04": [
+          { inputId: "filePirSolicitud", btnId: "btnSubirPirSolicitud", linkId: "linkPirSolicitud", label: "Solicitud / Oficio", obligatorio: true },
+          { inputId: "filePirResponsiva", btnId: "btnSubirPirResponsiva", linkId: "linkPirResponsiva", label: "Identificación / Responsiva", obligatorio: false },
+          { inputId: "filePirRespaldo", btnId: "btnSubirPirRespaldo", linkId: "linkPirRespaldo", label: "Respaldo y evidencias", obligatorio: false }
+        ],
+        "05": [
+          { inputId: "fileOpPromovente", btnId: "btnSubirOpPromovente", linkId: "linkOpPromovente", label: "Oficio promoviente", obligatorio: false },
+          { inputId: "fileOpOrdenante", btnId: "btnSubirOpOrdenante", linkId: "linkOpOrdenante", label: "Oficio ordenante", obligatorio: false },
+          { inputId: "fileOpEvidencias", btnId: "btnSubirOpEvidencias", linkId: "linkOpEvidencias", label: "Fotos de evidencia", obligatorio: false }
+        ],
+        "06": [
+          { inputId: "fileOpPromovente", btnId: "btnSubirOpPromovente", linkId: "linkOpPromovente", label: "Oficio promoviente", obligatorio: false },
+          { inputId: "fileOpOrdenante", btnId: "btnSubirOpOrdenante", linkId: "linkOpOrdenante", label: "Oficio ordenante", obligatorio: false },
+          { inputId: "fileOpEvidencias", btnId: "btnSubirOpEvidencias", linkId: "linkOpEvidencias", label: "Fotos de evidencia", obligatorio: false }
+        ],
+        "07": [
+          { inputId: "fileArbFormato", btnId: "btnSubirArbFormato", linkId: "linkArbFormato", label: "Formato de dictamen", obligatorio: true },
+          { inputId: "fileArbEvidencias", btnId: "btnSubirArbEvidencias", linkId: "linkArbEvidencias", label: "Fotografías de evidencia", obligatorio: true }
+        ]
+      };
+
+      const slots = mapaInputsPorModulo[moduloCodigo] || [];
+      const archivosParaSubir = [];
+
+      for (const slot of slots) {
+        const inp = document.getElementById(slot.inputId);
+        const lista = inp && inp.files ? Array.from(inp.files) : [];
+        if (slot.obligatorio && lista.length === 0) {
+          alert(`Falta adjuntar: ${slot.label}.\n\nSelecciona el archivo antes de guardar el expediente en Google Drive.`);
+          return;
+        }
+        for (const f of lista) {
+          archivosParaSubir.push({ file: f, slot });
+        }
+      }
+
+      if (archivosParaSubir.length === 0) {
+        alert("Selecciona al menos un archivo o fotografía para crear la carpeta del expediente en Google Drive.");
+        return;
+      }
+
+      const btnPrincipalId =
+        moduloCodigo === "01" ? "btnGuardarTodo01" :
+        moduloCodigo === "02" ? "btnGuardarTodo02" :
+        moduloCodigo === "03" ? "btnGuardarTodo03" :
+        moduloCodigo === "04" ? "btnGuardarTodo04" :
+        moduloCodigo === "07" ? "btnGuardarTodo07" :
+        "btnGuardarTodo0506";
+
+      const btnPrincipal = document.getElementById(btnPrincipalId);
+      const textoOriginal = btnPrincipal ? btnPrincipal.textContent : "Guardar expediente";
+      if (btnPrincipal) {
+        btnPrincipal.disabled = true;
+        btnPrincipal.textContent = `Creando carpeta y subiendo 0/${archivosParaSubir.length}...`;
+      }
+
+      let carpetaCreada = "";
+      let carpetaUrl = "";
+      let subidosOk = 0;
+
+      try {
+        for (let i = 0; i < archivosParaSubir.length; i++) {
+          const item = archivosParaSubir[i];
+          if (btnPrincipal) {
+            btnPrincipal.textContent = `Subiendo ${i + 1}/${archivosParaSubir.length}: ${item.file.name}...`;
+          }
+          const res = await enviarUnArchivoADrive(item.file, ctx);
+          subidosOk++;
+          if (res.carpeta) carpetaCreada = res.carpeta;
+          if (res.carpetaUrl) carpetaUrl = res.carpetaUrl;
+
+          const btnSlot = document.getElementById(item.slot.btnId);
+          const linkSlot = document.getElementById(item.slot.linkId);
+          if (btnSlot) {
+            btnSlot.textContent = "✅ Subido";
+            btnSlot.style.background = "#16a34a";
+            btnSlot.disabled = true;
+          }
+          if (linkSlot) {
+            linkSlot.innerHTML += `<div><a href="${res.url}" target="_blank" style="color:#16a34a; text-decoration:underline;">✅ ${item.file.name}</a></div>`;
+          }
+        }
+
+        if (btnPrincipal) {
+          btnPrincipal.textContent = `✅ Expediente guardado (${subidosOk} archivo(s) en Drive)`;
+          btnPrincipal.style.background = "#16a34a";
+          btnPrincipal.disabled = false;
+        }
+
+        const msgExito =
+          `✅ Expediente creado y respaldado en Google Drive.\n\n` +
+          `• Carpeta: ${carpetaCreada || (ctx.moduloFolder + " / " + ctx.expedienteFolder)}\n` +
+          `• Archivos subidos: ${subidosOk}\n` +
+          `• Registrado en Bitacora_Expedientes por: ${ctx.usuario}`;
+        alert(msgExito);
+        if (carpetaUrl) {
+          window.open(carpetaUrl, "_blank", "noopener,noreferrer");
+        }
+      } catch (err) {
+        if (btnPrincipal) {
+          btnPrincipal.textContent = textoOriginal;
+          btnPrincipal.disabled = false;
+        }
+        alert("Error al crear carpeta o subir archivo a Drive:\n" + err.message);
+      }
+    }
+
     function validarFormularioCompletoParaCarga(ctx) {
+      if (!puedeSubirEnVista(ctx.vistaActiva)) {
+        alert("Tu rol actual no tiene permiso para subir archivos a Drive en este módulo.");
+        return false;
+      }
       const faltantes = [];
-      if (!ctx.expedienteFolder || ctx.expedienteFolder === "Sin_Folio") {
-        faltantes.push("Folio o identificador del expediente");
+      if (!ctx.folioRaw || !ctx.expedienteFolder) {
+        faltantes.push("Folio o número de visita/expediente obligatorio");
       }
 
       if (ctx.vistaActiva === "01") {
@@ -2421,7 +2833,11 @@
         fileContent: base64Data,
         moduloFolder: ctx.moduloFolder,
         expedienteFolder: ctx.expedienteFolder,
-        subcategoria: subcategoria
+        subcategoria: subcategoria,
+        folio: ctx.folioRaw,
+        usuario: ctx.usuario,
+        rol: ctx.rol,
+        timestampMexico: ctx.timestampMexico
       };
 
       const respuesta = await fetch(URL_APP_SCRIPT, {
@@ -2588,6 +3004,7 @@
       ocultarTodasLasVistas();
       document.getElementById('barraNav').classList.remove('activa');
       document.getElementById('vistaMenu').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2596,6 +3013,7 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '01. Opinión técnica / Traslado de dominio';
       document.getElementById('vistaOpinion').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2604,6 +3022,7 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '02. Inspección y verificación de establecimientos';
       document.getElementById('vistaEvaluacion02').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2612,6 +3031,7 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '03. Validación de Programa Interno de PC';
       document.getElementById('vistaPrograma03').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2620,6 +3040,7 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '04. Quema y venta de pirotecnia';
       document.getElementById('vistaPirotecnia04').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2646,6 +3067,7 @@
       }
       evaluarCanalPresidencia();
       document.getElementById('vistaOperativo0506').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3424,6 +3846,7 @@
       document.getElementById('barraNav').classList.add('activa');
       document.getElementById('migajaTexto').textContent = '07. Opiniones técnicas de arbolado urbano';
       document.getElementById('vistaArbolado07').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3610,6 +4033,7 @@
       document.getElementById('descSeccionConstruccion').textContent =
         descripcion || 'Este módulo está en preparación para el equipo administrativo de PCGIRyB Tonatico.';
       document.getElementById('vistaSeccionEnConstruccion').style.display = 'block';
+      aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
