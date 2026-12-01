@@ -2254,17 +2254,20 @@
     <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
       <div class="modal-caja">
         <div class="modal-encabezado">
-          <h2 id="tituloModalAct">🔔 Próximas actualizaciones — PCGIRyB Tonatico (v1.5)</h2>
+          <h2 id="tituloModalAct">🔔 Próximas actualizaciones — PCGIRyB Tonatico (v1.7)</h2>
           <button type="button" class="btn-cerrar-modal" onclick="cerrarModalActualizaciones()" aria-label="Cerrar ventana">✕</button>
         </div>
         <div class="modal-cuerpo">
-          <p><strong>Aviso para el equipo administrativo:</strong> Este sistema se encuentra en evolución continua. Estas son las mejoras programadas:</p>
-          <ul>
-            <li><strong>Acceso restringido por usuario y contraseña:</strong> Limitado al equipo administrativo (Edgar Eduardo Zavala Celis, Angel Rogel, Enrique López, Omar Acosta, Reina García y Carlos López).</li>
-            <li><strong>Carpetas en Google Drive por trámite y expediente:</strong> Organización directa en carpetas por clave de trámite (01, 02, 07, etc.) y subcarpetas por expediente/folio.</li>
-            <li><strong>Captura directa sin borradores automáticos:</strong> Enfoque en recolección completa y respaldo en la nube; la redacción de oficios o borradores corresponde a cada área.</li>
-            <li><strong>Validación estricta de campos completos:</strong> Bloqueo de carga a Drive si faltan datos obligatorios del formulario.</li>
-          </ul>
+          <p><strong>Presentación de avance — Principios Rectores y Próximas Actualizaciones:</strong></p>
+          <ol style="margin: 8px 0 12px; padding-left: 20px;">
+            <li style="margin-bottom: 6px;"><strong>Cada trámite debe generar un expediente identificable:</strong> Vinculación con folio/clave para organizar su propia carpeta dentro del módulo correspondiente en Google Drive.</li>
+            <li style="margin-bottom: 6px;"><strong>Cada documento oficial debe tener trazabilidad:</strong> Registro de quién sube, fecha/hora, módulo, folio y enlace de respaldo en la nube.</li>
+            <li style="margin-bottom: 6px;"><strong>Cada usuario debe tener permisos según sus responsabilidades:</strong> Acceso restringido al equipo administrativo (TUM. Edgar Eduardo Zavala Celis, Angel Rogel, Enrique López, Omar Acosta, Reina García y Carlos López).</li>
+            <li style="margin-bottom: 6px;"><strong>Cada módulo debe poder evolucionar sin romper los demás:</strong> Arquitectura modular independiente (trámites 01 a 07, UIPPE, Consejo Municipal y Correo institucional).</li>
+          </ol>
+          <p style="margin: 0 0 8px; font-size: 12.5px; color: var(--texto);">
+            <strong>Enfoque operativo:</strong> Captura y respaldo directo a la nube sin borradores automáticos (la redacción de borradores/oficios corresponde a cada área) y validación estricta de datos completos antes de subir.
+          </p>
           <p style="margin-bottom:0; color: var(--muted); font-size: 12px;">
             Acceso rápido al foliador activo: <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" style="color: var(--azul); font-weight: 700;">Sistema de Foliado CMPC-GIRyBT</a>.
           </p>
@@ -2286,12 +2289,12 @@
     function cerrarModalActualizaciones() {
       const modal = document.getElementById('modalActualizaciones');
       if (modal) modal.classList.remove('abierta');
-      try { sessionStorage.setItem('pcgiryb_v15_modal_visto', '1'); } catch (e) {}
+      try { sessionStorage.setItem('pcgiryb_v17_modal_visto', '1'); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', function () {
       try {
-        if (!sessionStorage.getItem('pcgiryb_v15_modal_visto')) {
+        if (!sessionStorage.getItem('pcgiryb_v17_modal_visto')) {
           abrirModalActualizaciones();
         }
       } catch (e) {
