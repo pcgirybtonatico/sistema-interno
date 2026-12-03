@@ -1056,9 +1056,9 @@
         <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" class="btn-foliador-header">
           🗂️ Sistema de Foliado
         </a>
-        <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" class="btn-foliador-header" style="background: linear-gradient(135deg, #1d4ed8, #1e3a8a);">
+        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-header" style="background: linear-gradient(135deg, #1d4ed8, #1e3a8a);">
           📡 CECOM
-        </a>
+        </button>
         <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view" target="_blank" rel="noopener noreferrer" class="btn-foliador-header" style="background: linear-gradient(135deg, #16a34a, #15803d);">
           📲 Descargar APK
         </a>
@@ -1198,16 +1198,16 @@
           </div>
         </a>
 
-        <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
+        <button type="button" onclick="abrirAvisoCambioCecom()" class="inst-card">
           <div class="tramite-top">
             <span class="tramite-num">CECOM</span>
             <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
             <h2 class="tramite-titulo">Sistema Interno de CECOM</h2>
-            <p class="tramite-desc">Acceso directo al espacio operativo del Centro de Comando y Coordinación de Operaciones (Partes de Novedades y Turno).</p>
+            <p class="tramite-desc">Cambio al espacio operativo del Centro de Comando y Coordinación de Operaciones (Partes de Novedades y Turno).</p>
           </div>
-        </a>
+        </button>
       </div>
 
       <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border-color:#16a34a;">
@@ -1223,11 +1223,11 @@
       <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); border-color:#38bdf8;">
         <div>
           <h3>Acceso directo al Sistema Interno de CECOM</h3>
-          <p>Ingresa al panel operativo para cambio de turno, servicios programados, radio operador y captura de Partes de Novedades.</p>
+          <p>Cambio de entorno: del Portal de Trámites y Servicios Administrativos al Portal CECOM (área administrativa operativa).</p>
         </div>
-        <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" class="btn-foliador-card" style="background:#2563eb;">
-          📡 Abrir Sistema CECOM
-        </a>
+        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-card" style="background:#2563eb; cursor:pointer; font-family:inherit;">
+          📡 Ir al Portal CECOM
+        </button>
       </div>
 
       <div class="tarjeta-foliador-acceso">
@@ -2419,6 +2419,39 @@
       </div>
     </div>
 
+
+    <!-- MODAL DE CONFIRMACIÓN DE CAMBIO AL PORTAL CECOM -->
+    <div id="modalCambioCecom" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalCecom">
+      <div class="modal-caja" style="border-color: #2563eb;">
+        <div class="modal-encabezado" style="background: linear-gradient(135deg, #1e3a8a, #0f172a); border-bottom: 2px solid #38bdf8;">
+          <h2 id="tituloModalCecom">📡 Cambio al Portal CECOM — Área Administrativa Operativa</h2>
+          <button type="button" class="btn-cerrar-modal" onclick="cerrarAvisoCambioCecom()" aria-label="Cerrar ventana">✕</button>
+        </div>
+        <div class="modal-cuerpo">
+          <p style="font-size: 13.5px; margin-top: 0;">
+            <strong>Estás saliendo del Portal de Trámites y Servicios Administrativos</strong> para ingresar al <strong>Portal CECOM</strong> destinado al <strong>área administrativa operativa</strong>.
+          </p>
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 12.5px; color: #1e3a8a;">
+            <strong>¿Qué se gestiona en el Portal CECOM?</strong>
+            <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--texto);">
+              <li>Cambio de turno (entrega de unidades, instalaciones y consignas pendientes).</li>
+              <li>Bitácora de servicios programados.</li>
+              <li>Centro de Comando (radio operador y captura de Partes de Novedades de Prehospitalaria, Rescate y Bomberos).</li>
+            </ul>
+          </div>
+          <p style="margin-bottom: 0; font-size: 12px; color: var(--muted);">
+            El Portal CECOM se abrirá en una nueva pestaña para que no pierdas lo que tengas abierto aquí.
+          </p>
+        </div>
+        <div class="modal-pie">
+          <button type="button" class="btn-limpiar" style="padding: 9px 14px; font-size: 12.5px;" onclick="cerrarAvisoCambioCecom()">Permanecer aquí</button>
+          <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" onclick="cerrarAvisoCambioCecom()" class="btn-primario" style="flex:0; min-width:auto; text-decoration:none; background:#2563eb; padding: 9px 16px; font-size: 12.5px; display:inline-flex; align-items:center; gap:6px;">
+            Continuar al Portal CECOM →
+          </a>
+        </div>
+      </div>
+    </div>
+
     <!-- MODAL DE PRÓXIMAS ACTUALIZACIONES / BITÁCORA v2.0 -->
     <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
       <div class="modal-caja">
@@ -2451,6 +2484,17 @@
   </div>
 
   <script>
+
+    function abrirAvisoCambioCecom() {
+      const modal = document.getElementById('modalCambioCecom');
+      if (modal) modal.classList.add('abierta');
+    }
+
+    function cerrarAvisoCambioCecom() {
+      const modal = document.getElementById('modalCambioCecom');
+      if (modal) modal.classList.remove('abierta');
+    }
+
     function abrirModalActualizaciones() {
       const modal = document.getElementById('modalActualizaciones');
       if (modal) modal.classList.add('abierta');
