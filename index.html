@@ -1035,6 +1035,92 @@
       display: none;
     }
 
+  
+    /* Portada / Hub principal de acceso a portales de la Coordinación */
+    .hub-portada {
+      padding: 26px 24px 30px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+    .hub-encabezado {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 22px;
+    }
+    .hub-encabezado h2 {
+      margin: 6px 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--oscuro);
+    }
+    .hub-encabezado p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 740px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+    .hub-tarjeta {
+      background: #ffffff;
+      border: 2px solid var(--borde);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--sombra);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .hub-tarjeta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--sombra-hover);
+    }
+    .hub-tarjeta--admin { border-top: 5px solid var(--naranja); }
+    .hub-tarjeta--cecom { border-top: 5px solid var(--azul); }
+    .hub-tarjeta--asistencias { border-top: 5px solid var(--verde); }
+    .hub-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 7px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .hub-tarjeta h3 {
+      margin: 10px 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--oscuro);
+      line-height: 1.3;
+    }
+    .hub-tarjeta p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .btn-hub {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: filter .15s ease, transform .1s ease;
+    }
+    .btn-hub:hover { filter: brightness(1.06); }
+
   </style>
 </head>
 <body>
@@ -1077,8 +1163,53 @@
     </div>
     <div id="avisoRolLectura" class="aviso-rol-lectura"></div>
 
+    <!-- PORTADA / HUB PRINCIPAL DE PORTALES -->
+    <section id="vistaHubPortales" class="hub-portada">
+      <div class="hub-encabezado">
+        <span class="etiqueta">CMPC-GIRyBT Tonatico · Acceso Unificado</span>
+        <h2>Selecciona el portal al que deseas ingresar</h2>
+        <p>Cada acceso te indicará a qué portal vas a entrar antes de abrirlo para evitar confusiones entre áreas administrativas y operativas.</p>
+      </div>
+
+      <div class="hub-grid">
+        <div class="hub-tarjeta hub-tarjeta--admin">
+          <div>
+            <span class="hub-badge" style="background:#fff7ed; color:#c2410c;">Área Administrativa</span>
+            <h3>Trámites y Servicios Administrativos</h3>
+            <p>Ingreso con usuario y contraseña para trámites 01 a 07, respaldo en Drive, bitácora, UIPPE, Consejos Municipales y correo institucional.</p>
+          </div>
+          <button type="button" class="btn-hub" style="background:var(--naranja);" onclick="solicitarAccesoPortal('tramites')">
+            Entrar a Trámites y Servicios →
+          </button>
+        </div>
+
+        <div class="hub-tarjeta hub-tarjeta--cecom">
+          <div>
+            <span class="hub-badge" style="background:#eff6ff; color:#1d4ed8;">Área Operativa</span>
+            <h3>Portal CECOM</h3>
+            <p>Centro de Comando y Coordinación de Operaciones: cambio de turno, consignas, servicios programados, radio operador y Partes de Novedades.</p>
+          </div>
+          <button type="button" class="btn-hub" style="background:var(--azul);" onclick="solicitarAccesoPortal('cecom')">
+            Entrar al Portal CECOM →
+          </button>
+        </div>
+
+        <div class="hub-tarjeta hub-tarjeta--asistencias">
+          <div>
+            <span class="hub-badge" style="background:#dcfce7; color:#166534;">Control de Turno</span>
+            <h3>Portal de Asistencias</h3>
+            <p>Registro y consulta de asistencia de turno para el personal operativo y administrativo de la Coordinación.</p>
+          </div>
+          <button type="button" class="btn-hub" style="background:var(--verde);" onclick="solicitarAccesoPortal('asistencias')">
+            Entrar al Portal de Asistencias →
+          </button>
+        </div>
+      </div>
+    </section>
+
+
     <!-- VISTA 1: MENÚ -->
-    <div id="vistaMenu" class="cuerpo">
+    <div id="vistaMenu" class="cuerpo" style="display:none;">
       <p class="menu-intro">
         Selecciona el trámite o servicio. Los seis módulos cuentan con formulario y carga de archivos.
         La vinculación con <strong>Google Drive</strong> está activa.
@@ -2386,12 +2517,15 @@
 
 
     <!-- ACCESO EQUIPO ADMINISTRATIVO CMPC-GIRyBT (v2.0) -->
-    <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloLoginV2">
+    <div id="loginOverlay" class="login-overlay oculta" role="dialog" aria-modal="true" aria-labelledby="tituloLoginV2">
       <div class="login-card">
-        <div class="login-head">
-          <span class="etiqueta">CMPC-GIRyBT Tonatico · v2.0</span>
-          <h2 id="tituloLoginV2">Acceso del Equipo Administrativo</h2>
-          <p>Selecciona tu cuenta asignada e ingresa tu clave de acceso</p>
+        <div class="login-head" style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+          <div>
+            <span class="etiqueta">CMPC-GIRyBT Tonatico · v2.0</span>
+            <h2 id="tituloLoginV2">Portal de Trámites y Servicios Administrativos</h2>
+            <p>Selecciona tu cuenta asignada e ingresa tu clave de acceso</p>
+          </div>
+          <button type="button" onclick="volverAlHubPortales()" class="btn-cerrar-modal" aria-label="Volver a portales">←</button>
         </div>
         <form id="formLoginAdmin" class="login-body" onsubmit="event.preventDefault(); iniciarSesionAdmin();">
           <div class="campo">
@@ -2454,6 +2588,28 @@
     </div>
 
     <!-- MODAL DE PRÓXIMAS ACTUALIZACIONES / BITÁCORA v2.0 -->
+    
+    <!-- MODAL DINÁMICO DE AVISO DE DESTINO DE PORTAL -->
+    <div id="modalDestinoPortal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloDestinoPortal">
+      <div class="modal-caja" style="border-color:#1e3a8a;">
+        <div class="modal-encabezado" style="background:linear-gradient(135deg, #0f172a, #1e3a8a);">
+          <h2 id="tituloDestinoPortal">Aviso de destino de portal</h2>
+          <button type="button" class="btn-cerrar-modal" onclick="cerrarModalDestinoPortal()" aria-label="Cerrar ventana">✕</button>
+        </div>
+        <div class="modal-cuerpo">
+          <p id="mensajeDestinoPortal" style="font-size:13.5px; margin-top:0;"></p>
+          <div id="detalleDestinoPortal" style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:12px 14px; margin:12px 0; font-size:12.5px; color:var(--texto);"></div>
+          <p id="notaDestinoPortal" style="margin-bottom:0; font-size:12px; color:var(--muted);"></p>
+        </div>
+        <div class="modal-pie">
+          <button type="button" class="btn-limpiar" style="padding:9px 14px; font-size:12.5px;" onclick="cerrarModalDestinoPortal()">Cancelar</button>
+          <button type="button" id="btnConfirmarDestinoPortal" class="btn-primario" style="flex:0; min-width:auto; padding:9px 16px; font-size:12.5px;">
+            Continuar →
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
       <div class="modal-caja">
         <div class="modal-encabezado">
@@ -2486,6 +2642,82 @@
 
   <script>
 
+    
+    let destinoPortalPendiente = null;
+
+    function solicitarAccesoPortal(portalKey) {
+      const modal = document.getElementById("modalDestinoPortal");
+      const tituloEl = document.getElementById("tituloDestinoPortal");
+      const msgEl = document.getElementById("mensajeDestinoPortal");
+      const detEl = document.getElementById("detalleDestinoPortal");
+      const notaEl = document.getElementById("notaDestinoPortal");
+      const btnConf = document.getElementById("btnConfirmarDestinoPortal");
+
+      destinoPortalPendiente = portalKey;
+
+      if (portalKey === "tramites") {
+        tituloEl.textContent = "📋 Vas al Portal de Trámites y Servicios Administrativos";
+        msgEl.innerHTML = "Vas a entrar al <strong>Portal de Trámites y Servicios Administrativos</strong> de la Coordinación (espacio interno administrativo).";
+        detEl.innerHTML = "<strong>¿Qué encontrarás aquí?</strong><br>• Módulos de trámites 01 a 07 con carpetas en Drive y bitácora.<br>• Accesos a UIPPE, Consejos Municipales, Sistema de Foliado y correo institucional.<br>• Requiere iniciar sesión con tu cuenta asignada.";
+        notaEl.textContent = "Se abrirá la pantalla de inicio de sesión del Portal de Trámites y Servicios Administrativos.";
+        btnConf.style.background = "var(--naranja)";
+        btnConf.textContent = "Ir a Trámites y Servicios →";
+      } else if (portalKey === "cecom") {
+        tituloEl.textContent = "📡 Vas al Portal CECOM (Área Operativa)";
+        msgEl.innerHTML = "Vas a dejar este espacio y entrar al <strong>Portal CECOM</strong> destinado al <strong>área administrativa operativa</strong>.";
+        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal CECOM?</strong><br>• Cambio de turno, entrega de unidades y consignas pendientes.<br>• Bitácora de servicios programados.<br>• Centro de Comando, radio operador y captura de Partes de Novedades.";
+        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/sistema-interno-cecom/ en una nueva pestaña.";
+        btnConf.style.background = "var(--azul)";
+        btnConf.textContent = "Ir al Portal CECOM →";
+      } else if (portalKey === "asistencias") {
+        tituloEl.textContent = "🕒 Vas al Portal de Asistencias";
+        msgEl.innerHTML = "Vas a entrar al <strong>Portal de Asistencias</strong> para el registro de entrada, salida y control de turno.";
+        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal de Asistencias?</strong><br>• Registro de asistencia del personal operativo y administrativo.<br>• Control de turno y consulta de registros.";
+        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/asistencias-V2.0/ en una nueva pestaña.";
+        btnConf.style.background = "var(--verde)";
+        btnConf.textContent = "Ir al Portal de Asistencias →";
+      }
+
+      if (modal) modal.classList.add("abierta");
+    }
+
+    function cerrarModalDestinoPortal() {
+      const modal = document.getElementById("modalDestinoPortal");
+      if (modal) modal.classList.remove("abierta");
+      destinoPortalPendiente = null;
+    }
+
+    function volverAlHubPortales() {
+      document.getElementById("loginOverlay")?.classList.add("oculta");
+      const hub = document.getElementById("vistaHubPortales");
+      if (hub) hub.style.display = "block";
+      document.getElementById("vistaMenu").style.display = "none";
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const btnConf = document.getElementById("btnConfirmarDestinoPortal");
+      if (btnConf) {
+        btnConf.addEventListener("click", function () {
+          const elegido = destinoPortalPendiente;
+          cerrarModalDestinoPortal();
+          if (elegido === "tramites") {
+            document.getElementById("vistaHubPortales").style.display = "none";
+            if (sesionActivaV2) {
+              document.getElementById("vistaMenu").style.display = "block";
+              aplicarPermisosRolEnUI();
+            } else {
+              document.getElementById("loginOverlay").classList.remove("oculta");
+            }
+          } else if (elegido === "cecom") {
+            window.open("https://pcgirybtonatico.github.io/sistema-interno-cecom/", "_blank", "noopener,noreferrer");
+          } else if (elegido === "asistencias") {
+            window.open("https://pcgirybtonatico.github.io/asistencias-V2.0/", "_blank", "noopener,noreferrer");
+          }
+        });
+      }
+    });
+
+
     function abrirAvisoCambioCecom() {
       const modal = document.getElementById('modalCambioCecom');
       if (modal) modal.classList.add('abierta');
@@ -2509,9 +2741,7 @@
 
     window.addEventListener('DOMContentLoaded', function () {
       try {
-        if (!sessionStorage.getItem('pcgiryb_v20_cecom_activo')) {
-          abrirModalActualizaciones();
-        }
+        // Bitácora accesible desde el botón superior para no tapar la portada de portales
       } catch (e) {
         abrirModalActualizaciones();
       }
@@ -2637,6 +2867,9 @@
       try { sessionStorage.setItem("pcgiryb_v20_sesion", JSON.stringify(sesionActivaV2)); } catch (e) {}
       if (errEl) errEl.style.display = "none";
       document.getElementById("loginOverlay").classList.add("oculta");
+      const hubEl = document.getElementById("vistaHubPortales");
+      if (hubEl) hubEl.style.display = "none";
+      document.getElementById("vistaMenu").style.display = "block";
       aplicarPermisosRolEnUI();
     }
 
@@ -2644,7 +2877,9 @@
       sesionActivaV2 = null;
       try { sessionStorage.removeItem("pcgiryb_v20_sesion"); } catch (e) {}
       document.getElementById("loginClaveInput").value = "";
-      document.getElementById("loginOverlay").classList.remove("oculta");
+      document.getElementById("vistaMenu").style.display = "none";
+      const hubEl = document.getElementById("vistaHubPortales");
+      if (hubEl) hubEl.style.display = "block";
       aplicarPermisosRolEnUI();
     }
 
