@@ -2398,7 +2398,8 @@
             <label class="etq" for="loginUsuarioSelect">Integrante del equipo administrativo</label>
             <select id="loginUsuarioSelect" required>
               <option value="">— Selecciona tu nombre y cargo —</option>
-              <option value="edgar.zavala">TUM. Edgar Eduardo Zavala Celis — Coordinador</option>
+              <option value="edgar.zavala">Edgar Eduardo Zavala Celis — Coordinador Municipal</option>
+              <option value="moises.medellin">Moisés Valentín Gómez Medellín — Verificador de Arbolado Urbano</option>
               <option value="angel.rogel">Angel Rogel — Gestor de Riesgos</option>
               <option value="enrique.lopez">Enrique López — Auxiliar Administrativo</option>
               <option value="omar.acosta">Omar Acosta — Auxiliar en Sistemas y Digitalización</option>
@@ -2523,7 +2524,8 @@
     const URL_APP_SCRIPT = "https://script.google.com/macros/s/AKfycbwXQtFNuLLRbYsD03WQMMVkT9bq-3m6GPnqR4XgaaHCeB4Nc2neR9euaYMD8dHU9edLKw/exec";
 
     const USUARIOS_ADMIN_V2 = {
-      "edgar.zavala": { nombre: "TUM. Edgar Eduardo Zavala Celis", cargo: "Coordinador", rol: "coordinador", clave: "PCGIRyB2026" },
+      "edgar.zavala": { nombre: "Edgar Eduardo Zavala Celis", cargo: "Coordinador Municipal", rol: "coordinador", clave: "PCGIRyB2026" },
+      "moises.medellin": { nombre: "Moisés Valentín Gómez Medellín", cargo: "Verificador de Arbolado Urbano", rol: "verificador_arbolado", clave: "PCGIRyB2026" },
       "angel.rogel": { nombre: "Angel Rogel", cargo: "Gestor de Riesgos", rol: "gestor_riesgos", clave: "PCGIRyB2026" },
       "enrique.lopez": { nombre: "Enrique López", cargo: "Auxiliar Administrativo", rol: "aux_admin", clave: "PCGIRyB2026" },
       "omar.acosta": { nombre: "Omar Acosta", cargo: "Auxiliar en Sistemas y Digitalización", rol: "sistemas", clave: "PCGIRyB2026" },
@@ -2565,6 +2567,7 @@
       if (!sesionActivaV2) return false;
       const rol = sesionActivaV2.rol;
       if (rol === "coordinador" || rol === "sistemas" || rol === "aux_admin") return true;
+      if (rol === "verificador_arbolado") return vistaActiva === "07";
       if (rol === "gestor_riesgos") return ["01", "02", "07"].includes(vistaActiva);
       if (rol === "partes_correspondencia") return ["01", "04", "05", "06"].includes(vistaActiva);
       if (rol === "archivo_central") return false;
@@ -2595,7 +2598,7 @@
       const srv02 = document.getElementById("evServidor");
       if (srv02 && !srv02.value && sesionActivaV2.rol === "gestor_riesgos") srv02.value = sesionActivaV2.nombre;
       const dict07 = document.getElementById("arbDictaminador");
-      if (dict07 && !dict07.value && sesionActivaV2.rol === "gestor_riesgos") dict07.value = sesionActivaV2.nombre;
+      if (dict07 && !dict07.value && (sesionActivaV2.rol === "gestor_riesgos" || sesionActivaV2.rol === "verificador_arbolado")) dict07.value = sesionActivaV2.nombre;
 
       const vistaActiva =
         document.getElementById("vistaOpinion")?.style.display !== "none" ? "01" :
