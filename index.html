@@ -1139,12 +1139,6 @@
       </div>
       <div class="header-actions">
         <span id="badgeUsuarioActivo" class="sesion-pill" style="display:none;">👤 Invitado</span>
-        <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" class="btn-foliador-header">
-          🗂️ Sistema de Foliado
-        </a>
-        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-header" style="background: linear-gradient(135deg, #1d4ed8, #1e3a8a);">
-          📡 CECOM
-        </button>
         <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view" target="_blank" rel="noopener noreferrer" class="btn-foliador-header" style="background: linear-gradient(135deg, #16a34a, #15803d);">
           📲 Descargar APK
         </a>
@@ -2583,6 +2577,35 @@
           <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" onclick="cerrarAvisoCambioCecom()" class="btn-primario" style="flex:0; min-width:auto; text-decoration:none; background:#2563eb; padding: 9px 16px; font-size: 12.5px; display:inline-flex; align-items:center; gap:6px;">
             Continuar al Portal CECOM →
           </a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- VENTANA EMERGENTE: CIRCULAR No. 011 — SEGUNDO PERIODO VACACIONAL 2026 -->
+    <div id="modalCircular011" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloCircular011">
+      <div class="modal-caja" style="border-color:#ea580c;">
+        <div class="modal-encabezado" style="background:linear-gradient(135deg, #c2410c, #0f172a);">
+          <h2 id="tituloCircular011">📌 CIRCULAR No. 011 · Segundo Periodo Vacacional 2026</h2>
+          <button type="button" class="btn-cerrar-modal" onclick="cerrarCircular011()" aria-label="Cerrar ventana">✕</button>
+        </div>
+        <div class="modal-cuerpo">
+          <p style="margin-top:0; font-size:13px;">
+            Se informa a todas y todos los servidores públicos del Ayuntamiento de Tonatico que, con motivo de la programación del <strong>Segundo Periodo Vacacional 2026</strong>, podrán acudir a la <strong>Dirección de Recursos Humanos</strong> para solicitar y entregar su formato de vacaciones dentro del siguiente plazo:
+          </p>
+          <div style="background:#fff7ed; border:1px solid #fdba74; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:13px; color:#7c2d12; text-align:center;">
+            <strong>Plazo para solicitar y entregar formato:</strong><br>
+            <span style="font-size:14px; font-weight:800; color:#c2410c;">DEL 30 DE NOVIEMBRE AL 11 DE DICIEMBRE DE 2026</span>
+          </div>
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px 14px; margin:10px 0; font-size:12.5px; color:var(--texto);">
+            <strong>Periodo vacacional:</strong> Del <strong>21 de diciembre de 2026</strong> al <strong>5 de enero de 2027</strong>.
+          </div>
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:10px; padding:10px 14px; font-size:12.5px; color:#7f1d1d;">
+            <strong>Importante:</strong> En caso de no acudir a solicitar su formato de vacaciones dentro del plazo establecido, se dará por hecho que no tomará su periodo vacacional, por lo que será comisionado(a) a otra área que deberá continuar brindando el servicio.
+          </div>
+        </div>
+        <div class="modal-pie">
+          <button type="button" class="btn-primario" style="flex:0; min-width:auto; padding:9px 18px; font-size:12.5px;" onclick="cerrarCircular011()">Entendido</button>
         </div>
       </div>
     </div>
@@ -4356,6 +4379,28 @@
       aplicarPermisosRolEnUI();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+
+    function abrirCircular011() {
+      const m = document.getElementById('modalCircular011');
+      if (m) m.classList.add('abierta');
+    }
+
+    function cerrarCircular011() {
+      const m = document.getElementById('modalCircular011');
+      if (m) m.classList.remove('abierta');
+      try { sessionStorage.setItem('pcgiryb_circular_011_vista', '1'); } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      try {
+        if (!sessionStorage.getItem('pcgiryb_circular_011_vista')) {
+          abrirCircular011();
+        }
+      } catch (e) {
+        abrirCircular011();
+      }
+    });
 
   </script>
 
