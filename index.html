@@ -2542,7 +2542,7 @@
           <div id="loginErrorMsg" class="alerta-requisito" style="margin-bottom: 12px;"></div>
           <button type="submit" class="btn-primario" style="width:100%;">Ingresar al Sistema Interno</button>
           <p style="margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45;">
-            Clave inicial de prueba para presentación con el equipo: <strong>PCGIRyB2026</strong>.
+            Usa la clave asignada a tu cuenta administrativa.
           </p>
         </form>
       </div>
@@ -2636,23 +2636,23 @@
     <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
       <div class="modal-caja">
         <div class="modal-encabezado">
-          <h2 id="tituloModalAct">🔔 Bitácora de Avances — PCGIRyB Tonatico (v2.0)</h2>
+          <h2 id="tituloModalAct">🔔 Bitácora de Avances — PCGIRyB Tonatico (v2.1)</h2>
           <button type="button" class="btn-cerrar-modal" onclick="cerrarModalActualizaciones()" aria-label="Cerrar ventana">✕</button>
         </div>
         <div class="modal-cuerpo">
-          <p><strong>Avances implementados en el Sistema Interno:</strong></p>
+          <p><strong>Resumen de mejoras implementadas en el Sistema Interno:</strong></p>
           <ul style="margin: 8px 0 12px; padding-left: 20px;">
-            <li style="margin-bottom: 6px;"><strong>Expediente identificable en Drive:</strong> Carga directa de carpetas por módulo y folio/expediente (01 a 07) separando documentos y evidencias.</li>
-            <li style="margin-bottom: 6px;"><strong>Trazabilidad en bitácora:</strong> Registro automático en la hoja <em>Bitacora_Expedientes</em> con usuario, rol, fecha/hora (<em>America/Mexico_City</em>), folio y enlace de Drive.</li>
-            <li style="margin-bottom: 6px;"><strong>Acceso por roles administrativos:</strong> Control de sesión para los 6 integrantes del equipo administrativo.</li>
-            <li style="margin-bottom: 6px;"><strong>Correo institucional, UIPPE, Consejos Municipales y CECOM activos:</strong> Enlaces habilitados al webmail (<em>tonatico.gob.mx:2096</em>), al portal de informes UIPPE (<em>UIPPE-PCTONATICO</em>), al sistema de Consejos Municipales (<em>cmpc</em>) y al Sistema Interno de CECOM (<em>sistema-interno-cecom</em>).</li>
-            <li style="margin-bottom: 6px;"><strong>Aplicación Android (APK):</strong> Acceso directo para descarga e instalación del APK desde Google Drive.</li>
+            <li style="margin-bottom: 6px;"><strong>Organización por expediente:</strong> Carga de archivos en carpetas ordenadas por módulo y folio/expediente (01 a 07), separando documentos y evidencias.</li>
+            <li style="margin-bottom: 6px;"><strong>Registro de actividad:</strong> Bitácora automática con usuario, módulo, fecha y hora local, folio y enlace de respaldo.</li>
+            <li style="margin-bottom: 6px;"><strong>Portada unificada con avisos:</strong> Acceso a Trámites y Servicios Administrativos, Portal CECOM y Portal de Asistencias, informando siempre el portal de destino.</li>
+            <li style="margin-bottom: 6px;"><strong>Servicios y recursos disponibles:</strong> Enlaces activos a UIPPE, Consejos Municipales, correo institucional, Sistema de Foliado y descarga de la APK.</li>
+            <li style="margin-bottom: 6px;"><strong>Avisos operativos:</strong> Encabezado simplificado y aviso de la Circular No. 011 sobre el Segundo Periodo Vacacional 2026.</li>
           </ul>
           <p style="margin: 0 0 8px; font-size: 12.5px; color: var(--texto);">
-            <strong>Estado general:</strong> Todos los módulos y apartados institucionales previstos ya están integrados; queda pendiente únicamente ajustar las contraseñas individuales de cada integrante del equipo administrativo.
+            <strong>En progreso:</strong> Configuración de credenciales individuales para el personal autorizado.
           </p>
           <p style="margin-bottom:0; color: var(--muted); font-size: 12px;">
-            Foliador oficial activo: <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" style="color: var(--azul); font-weight: 700;">Sistema de Foliado CMPC-GIRyBT</a>.
+            Acceso al Sistema de Foliado: <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" style="color: var(--azul); font-weight: 700;">Sistema de Foliado CMPC-GIRyBT</a>.
           </p>
         </div>
         <div class="modal-pie">
@@ -4389,17 +4389,12 @@
     function cerrarCircular011() {
       const m = document.getElementById('modalCircular011');
       if (m) m.classList.remove('abierta');
-      try { sessionStorage.setItem('pcgiryb_circular_011_vista', '1'); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', function () {
-      try {
-        if (!sessionStorage.getItem('pcgiryb_circular_011_vista')) {
-          abrirCircular011();
-        }
-      } catch (e) {
+      setTimeout(function () {
         abrirCircular011();
-      }
+      }, 150);
     });
 
   </script>
