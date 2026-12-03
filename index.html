@@ -1056,6 +1056,9 @@
         <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" class="btn-foliador-header">
           🗂️ Sistema de Foliado
         </a>
+        <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" class="btn-foliador-header" style="background: linear-gradient(135deg, #1d4ed8, #1e3a8a);">
+          📡 CECOM
+        </a>
         <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view" target="_blank" rel="noopener noreferrer" class="btn-foliador-header" style="background: linear-gradient(135deg, #16a34a, #15803d);">
           📲 Descargar APK
         </a>
@@ -1194,6 +1197,17 @@
             <p class="tramite-desc">Acceso directo al webmail oficial de la Coordinación (tonatico.gob.mx).</p>
           </div>
         </a>
+
+        <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
+          <div class="tramite-top">
+            <span class="tramite-num">CECOM</span>
+            <span class="badge-activo">ACTIVO</span>
+          </div>
+          <div>
+            <h2 class="tramite-titulo">Sistema Interno de CECOM</h2>
+            <p class="tramite-desc">Acceso directo al espacio operativo del Centro de Comando y Coordinación de Operaciones (Partes de Novedades y Turno).</p>
+          </div>
+        </a>
       </div>
 
       <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border-color:#16a34a;">
@@ -1203,6 +1217,16 @@
         </div>
         <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view" target="_blank" rel="noopener noreferrer" class="btn-foliador-card" style="background:#16a34a;">
           📲 Descargar APK
+        </a>
+      </div>
+
+      <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); border-color:#38bdf8;">
+        <div>
+          <h3>Acceso directo al Sistema Interno de CECOM</h3>
+          <p>Ingresa al panel operativo para cambio de turno, servicios programados, radio operador y captura de Partes de Novedades.</p>
+        </div>
+        <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" class="btn-foliador-card" style="background:#2563eb;">
+          📡 Abrir Sistema CECOM
         </a>
       </div>
 
@@ -2408,7 +2432,7 @@
             <li style="margin-bottom: 6px;"><strong>Expediente identificable en Drive:</strong> Carga directa de carpetas por módulo y folio/expediente (01 a 07) separando documentos y evidencias.</li>
             <li style="margin-bottom: 6px;"><strong>Trazabilidad en bitácora:</strong> Registro automático en la hoja <em>Bitacora_Expedientes</em> con usuario, rol, fecha/hora (<em>America/Mexico_City</em>), folio y enlace de Drive.</li>
             <li style="margin-bottom: 6px;"><strong>Acceso por roles administrativos:</strong> Control de sesión para los 6 integrantes del equipo administrativo.</li>
-            <li style="margin-bottom: 6px;"><strong>Correo institucional, UIPPE y Consejos Municipales activos:</strong> Enlaces habilitados al webmail (<em>tonatico.gob.mx:2096</em>), al portal de informes UIPPE (<em>UIPPE-PCTONATICO</em>) y al sistema de Consejos Municipales (<em>cmpc</em>).</li>
+            <li style="margin-bottom: 6px;"><strong>Correo institucional, UIPPE, Consejos Municipales y CECOM activos:</strong> Enlaces habilitados al webmail (<em>tonatico.gob.mx:2096</em>), al portal de informes UIPPE (<em>UIPPE-PCTONATICO</em>), al sistema de Consejos Municipales (<em>cmpc</em>) y al Sistema Interno de CECOM (<em>sistema-interno-cecom</em>).</li>
             <li style="margin-bottom: 6px;"><strong>Aplicación Android (APK):</strong> Acceso directo para descarga e instalación del APK desde Google Drive.</li>
           </ul>
           <p style="margin: 0 0 8px; font-size: 12.5px; color: var(--texto);">
@@ -2435,12 +2459,12 @@
     function cerrarModalActualizaciones() {
       const modal = document.getElementById('modalActualizaciones');
       if (modal) modal.classList.remove('abierta');
-      try { sessionStorage.setItem('pcgiryb_v20_consejos_activo', '1'); } catch (e) {}
+      try { sessionStorage.setItem('pcgiryb_v20_cecom_activo', '1'); } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', function () {
       try {
-        if (!sessionStorage.getItem('pcgiryb_v20_consejos_activo')) {
+        if (!sessionStorage.getItem('pcgiryb_v20_cecom_activo')) {
           abrirModalActualizaciones();
         }
       } catch (e) {
