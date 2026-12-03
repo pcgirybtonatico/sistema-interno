@@ -1060,7 +1060,7 @@
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
     @media (max-width: 740px) {
@@ -1196,6 +1196,16 @@
           </div>
           <button type="button" class="btn-hub" style="background:var(--verde);" onclick="solicitarAccesoPortal('asistencias')">
             Entrar al Portal de Asistencias →
+          </button>
+        </div>
+        <div class="hub-tarjeta" style="border-top: 5px solid #0f172a;">
+          <div>
+            <span class="hub-badge" style="background:#f1f5f9; color:#0f172a;">Atención Ciudadana</span>
+            <h3>Portal Ciudadano</h3>
+            <p>Consulta pública de información, programas, reglamentos y servicios de Protección Civil, GIR y Bomberos de Tonatico.</p>
+          </div>
+          <button type="button" class="btn-hub" style="background:#0f172a;" onclick="solicitarAccesoPortal('ciudadano')">
+            Entrar al Portal Ciudadano →
           </button>
         </div>
       </div>
@@ -2699,6 +2709,13 @@
         notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/asistencias-V2.0/ en una nueva pestaña.";
         btnConf.style.background = "var(--verde)";
         btnConf.textContent = "Ir al Portal de Asistencias →";
+      } else if (portalKey === "ciudadano") {
+        tituloEl.textContent = "🌐 Vas al Portal Ciudadano";
+        msgEl.innerHTML = "Vas a dejar este espacio interno para entrar al <strong>Portal Ciudadano</strong> de Protección Civil, GIR y Bomberos de Tonatico.";
+        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal Ciudadano?</strong><br>• Información pública, programas preventivos, reglamentos y avisos ciudadanos.<br>• Canales de contacto y atención ciudadana.";
+        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/pctonatico/ en una nueva pestaña.";
+        btnConf.style.background = "#0f172a";
+        btnConf.textContent = "Ir al Portal Ciudadano →";
       }
 
       if (modal) modal.classList.add("abierta");
@@ -2735,6 +2752,8 @@
             window.open("https://pcgirybtonatico.github.io/sistema-interno-cecom/", "_blank", "noopener,noreferrer");
           } else if (elegido === "asistencias") {
             window.open("https://pcgirybtonatico.github.io/asistencias-V2.0/", "_blank", "noopener,noreferrer");
+          } else if (elegido === "ciudadano") {
+            window.open("https://pcgirybtonatico.github.io/pctonatico/", "_blank", "noopener,noreferrer");
           }
         });
       }
