@@ -4,26 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ea580c">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./logo-proteccion-civil.png">
   <title>Sistema Interno — PCGIRyB Tonatico</title>
   <style>
+    /* ============================================================
+       SISTEMA DE DISEÑO v2.1 — PCGIRyB Tonatico
+       ============================================================ */
     :root {
+      /* Marca */
       --naranja: #ea580c;
       --naranja-oscuro: #c2410c;
       --naranja-suave: #fff7ed;
+      --naranja-tinte: #ffedd5;
       --azul: #2563eb;
+      --azul-oscuro: #1e3a8a;
+      --azul-suave: #eff6ff;
       --verde: #16a34a;
-      --oscuro: #0f172a;
-      --fondo: #f8fafc;
-      --tarjeta: #ffffff;
-      --texto: #1e293b;
-      --muted: #64748b;
-      --borde: #e2e8f0;
+      --verde-oscuro: #15803d;
+      --verde-suave: #dcfce7;
       --dorado: #eab308;
-      --sombra: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.05);
-      --sombra-hover: 0 6px 16px rgba(15, 23, 42, 0.08), 0 16px 40px rgba(15, 23, 42, 0.06);
+
+      /* Neutros */
+      --oscuro: #0f172a;
+      --texto: #1e293b;
+      --muted: #475569;
+      --muted-suave: #94a3b8;
+      --borde: #e2e8f0;
+      --borde-fuerte: #cbd5e1;
+      --fondo: #f8fafc;
+      --fondo-alt: #f1f5f9;
+      --tarjeta: #ffffff;
+
+      /* Sombras */
+      --sombra-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --sombra-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --sombra:    0 2px 4px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.06);
+      --sombra-md: 0 4px 8px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.08);
+      --sombra-lg: 0 8px 16px rgba(15, 23, 42, 0.08), 0 24px 48px rgba(15, 23, 42, 0.10);
+      --sombra-naranja: 0 4px 14px rgba(234, 88, 12, 0.25);
+      --sombra-azul:    0 4px 14px rgba(37, 99, 235, 0.25);
+
+      /* Radios */
+      --radio-sm: 8px;
       --radio: 14px;
+      --radio-lg: 18px;
+      --radio-full: 999px;
+
+      /* Espaciado */
+      --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+      --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+
+      /* Tipografía */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+      /* Transiciones */
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --t-fast: 120ms;
+      --t-base: 200ms;
+      --t-slow: 320ms;
     }
 
     * { box-sizing: border-box; }
@@ -31,10 +73,44 @@
     body {
       margin: 0;
       padding: 20px 16px 40px;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: var(--font-sans);
       background: var(--fondo);
       color: var(--texto);
+      font-size: 14px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-top: 0;
+    }
+
+    /* Skip link accesible */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      background: var(--naranja);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 0 0 10px 10px;
+      font-weight: 700;
+      font-size: 13px;
+      z-index: 100000;
+      text-decoration: none;
+      transition: top var(--t-base) var(--ease-out);
+    }
+    .skip-link:focus { top: 0; }
+
+    :focus-visible {
+      outline: 3px solid var(--naranja);
+      outline-offset: 2px;
+      border-radius: 4px;
     }
 
     .contenedor {
@@ -47,10 +123,16 @@
       border: 1px solid var(--borde);
     }
 
+    /* ============================================================
+       ENCABEZADO
+       ============================================================ */
     .encabezado {
-      background: #0f172a;
-      padding: 18px 22px;
-      border-bottom: 1px solid #1e293b;
+      background:
+        radial-gradient(ellipse 400px 200px at 15% -20%, rgba(234, 88, 12, 0.18), transparent 70%),
+        radial-gradient(ellipse 500px 240px at 90% 120%, rgba(37, 99, 235, 0.18), transparent 70%),
+        linear-gradient(180deg, #0f172a 0%, #111e35 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -65,7 +147,13 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--naranja), var(--dorado));
+      background: linear-gradient(90deg,
+        var(--naranja) 0%, var(--dorado) 50%, var(--naranja) 100%);
+      background-size: 200% 100%;
+      animation: barra-shimmer 6s linear infinite;
+    }
+    @keyframes barra-shimmer {
+      to { background-position: -200% 0; }
     }
 
     .header-left {
@@ -77,15 +165,20 @@
     }
 
     .logo-tonatico-img {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       object-fit: cover;
       object-position: center;
       border-radius: 50%;
       flex-shrink: 0;
       background: #0f172a;
-      border: 1.5px solid rgba(255,255,255,0.22);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 0 0 4px rgba(234, 88, 12, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform var(--t-base) var(--ease);
     }
+    .logo-tonatico-img:hover { transform: scale(1.05); }
 
     .banner-tonatico-box {
       display: flex;
@@ -103,14 +196,8 @@
     }
 
     @media (max-width: 640px) {
-      .banner-tonatico-box {
-        width: 100%;
-        justify-content: flex-start;
-      }
-      .banner-tonatico-img {
-        height: 42px;
-        max-width: 100%;
-      }
+      .banner-tonatico-box { width: 100%; justify-content: flex-start; }
+      .banner-tonatico-img { height: 42px; max-width: 100%; }
     }
 
     .brand-text { flex: 1; min-width: 0; }
@@ -127,11 +214,10 @@
 
     .encabezado h1 {
       margin: 0;
-      font-size: 17px;
-      line-height: 1.3;
+      font-size: 19px;
       color: #ffffff;
       font-weight: 700;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.025em;
     }
 
     .encabezado p {
@@ -141,13 +227,93 @@
       line-height: 1.4;
     }
 
+    /* Botones de la cabecera */
+    .btn-foliador-header {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform var(--t-base) var(--ease), background var(--t-base), box-shadow var(--t-base);
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+      white-space: nowrap;
+    }
+    .btn-foliador-header:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45);
+    }
+
+    .btn-novedades-header {
+      background: rgba(30, 58, 138, 0.85);
+      color: #e0f2fe;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--t-base) var(--ease);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-novedades-header:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sesion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      border-radius: var(--radio-full);
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-cerrar-sesion {
+      background: transparent;
+      color: #fca5a5;
+      border: 1px solid rgba(252, 165, 165, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-cerrar-sesion:hover {
+      background: rgba(220, 38, 38, 0.2);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       BARRA DE NAVEGACIÓN
+       ============================================================ */
     .barra-nav {
       display: none;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 12px 24px;
-      background: #f8fafc;
+      background: var(--fondo);
       border-bottom: 1px solid var(--borde);
       flex-wrap: wrap;
     }
@@ -162,7 +328,8 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all .15s ease;
+      transition: all var(--t-fast) var(--ease);
+      font-family: inherit;
     }
     .btn-menu:hover { border-color: var(--naranja); color: var(--naranja); }
 
@@ -172,7 +339,10 @@
       color: var(--muted);
     }
 
-    .cuerpo { padding: 24px; }
+    /* ============================================================
+       CUERPO Y CONTENEDORES
+       ============================================================ */
+    .cuerpo { padding: 24px; animation: fade-in-up 350ms var(--ease-out); }
 
     .menu-intro {
       margin: 0 0 18px;
@@ -181,6 +351,149 @@
       line-height: 1.55;
     }
 
+    /* ============================================================
+       HUB DE PORTALES
+       ============================================================ */
+    .hub-portada {
+      padding: 26px 24px 30px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      animation: fade-in-up 350ms var(--ease-out);
+    }
+    .hub-encabezado {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 22px;
+    }
+    .hub-encabezado h2 {
+      margin: 6px 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--oscuro);
+      letter-spacing: -0.03em;
+    }
+    .hub-encabezado p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 740px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+
+    .hub-tarjeta {
+      position: relative;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--sombra-sm);
+      overflow: hidden;
+      transition:
+        transform var(--t-base) var(--ease-out),
+        box-shadow var(--t-base) var(--ease-out),
+        border-color var(--t-base) var(--ease);
+    }
+    .hub-tarjeta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: var(--radio-lg) var(--radio-lg) 0 0;
+    }
+    .hub-tarjeta--admin      { border-color: #fed7aa; }
+    .hub-tarjeta--admin::before      { background: linear-gradient(90deg, #ea580c, #f97316); }
+    .hub-tarjeta--cecom      { border-color: #bfdbfe; }
+    .hub-tarjeta--cecom::before      { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
+    .hub-tarjeta--asistencias { border-color: #bbf7d0; }
+    .hub-tarjeta--asistencias::before { background: linear-gradient(90deg, #15803d, #22c55e); }
+    .hub-tarjeta--ciudadano  { border-color: #cbd5e1; }
+    .hub-tarjeta--ciudadano::before  { background: linear-gradient(90deg, #0f172a, #334155); }
+
+    .hub-tarjeta:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-md);
+    }
+    .hub-tarjeta--admin:hover       { box-shadow: var(--sombra-md), 0 0 0 3px rgba(234, 88, 12, 0.08); }
+    .hub-tarjeta--cecom:hover       { box-shadow: var(--sombra-md), 0 0 0 3px rgba(37, 99, 235, 0.08); }
+    .hub-tarjeta--asistencias:hover { box-shadow: var(--sombra-md), 0 0 0 3px rgba(22, 163, 74, 0.08); }
+
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radio-full);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .hub-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .hub-tarjeta h3 {
+      margin: 10px 0 6px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--oscuro);
+      line-height: 1.3;
+    }
+    .hub-tarjeta p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn-hub {
+      position: relative;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--sombra-xs);
+      transition: filter var(--t-base), transform var(--t-fast), box-shadow var(--t-base);
+    }
+    .btn-hub::after {
+      content: '→';
+      transition: transform var(--t-base) var(--ease-out);
+    }
+    .btn-hub:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--sombra-naranja);
+    }
+    .btn-hub:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* ============================================================
+       GRID DE TRÁMITES
+       ============================================================ */
     .grid-tramites {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -189,22 +502,47 @@
     @media (max-width: 600px) { .grid-tramites { grid-template-columns: 1fr; } }
 
     .tramite-card {
+      position: relative;
       text-align: left;
-      background: #fff;
+      padding: 18px 40px 18px 22px;
       border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 16px;
+      border-left: 4px solid var(--naranja);
+      background: var(--tarjeta);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra-xs);
       cursor: pointer;
-      transition: all .18s ease;
       display: flex;
       flex-direction: column;
       gap: 10px;
       font-family: inherit;
+      color: inherit;
+      transition:
+        transform var(--t-base) var(--ease-out),
+        border-color var(--t-base),
+        box-shadow var(--t-base) var(--ease-out),
+        background var(--t-base);
+    }
+    .tramite-card::after {
+      content: '';
+      position: absolute;
+      top: 50%; right: 16px;
+      width: 8px; height: 8px;
+      border-right: 2px solid var(--naranja);
+      border-top: 2px solid var(--naranja);
+      transform: translateY(-50%) rotate(45deg);
+      opacity: 0;
+      transition: opacity var(--t-base), transform var(--t-base) var(--ease-out);
     }
     .tramite-card:hover {
       transform: translateY(-2px);
-      border-color: var(--naranja);
-      box-shadow: var(--sombra-hover);
+      border-color: var(--naranja-tinte);
+      border-left-color: var(--naranja-oscuro);
+      background: var(--naranja-suave);
+      box-shadow: var(--sombra-naranja);
+    }
+    .tramite-card:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) rotate(45deg) translateX(4px);
     }
 
     .tramite-top {
@@ -215,36 +553,36 @@
     }
 
     .tramite-num {
+      font-family: var(--font-mono);
+      background: var(--azul-oscuro);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: var(--radio-sm);
       font-size: 11px;
       font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: #f1f5f9;
-      color: var(--texto);
-      letter-spacing: 0.3px;
+      letter-spacing: 0.5px;
+      transition: background var(--t-base);
     }
-    .tramite-card:hover .tramite-num {
-      background: var(--naranja);
-      color: #fff;
-    }
+    .tramite-card:hover .tramite-num { background: var(--naranja); }
 
     .badge-activo {
-      font-size: 10px;
+      background: var(--verde-suave);
+      color: var(--verde-oscuro);
+      border: 1px solid #bbf7d0;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: #dcfce7;
-      color: #166534;
       letter-spacing: 0.3px;
     }
 
     .tramite-titulo {
       margin: 0;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--texto);
       line-height: 1.35;
-      letter-spacing: -0.1px;
+      letter-spacing: -0.01em;
     }
 
     .tramite-desc {
@@ -254,11 +592,109 @@
       line-height: 1.5;
     }
 
+    /* Grid institucional */
+    .grid-institucional {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) {
+      .grid-institucional { grid-template-columns: 1fr; }
+    }
+
+    .inst-card {
+      text-align: left;
+      background: var(--fondo);
+      border: 1px solid #93c5fd;
+      border-left: 4px solid var(--azul-oscuro);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all var(--t-base) var(--ease);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      color: inherit;
+    }
+    .inst-card:hover {
+      background: var(--azul-suave);
+      border-color: var(--naranja);
+      border-left-color: var(--naranja);
+      transform: translateY(-1px);
+    }
+
+    .badge-obra {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      letter-spacing: 0.3px;
+    }
+
+    /* ============================================================
+       TARJETAS DE ACCESO DESTACADAS
+       ============================================================ */
+    .tarjeta-foliador-acceso {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border: 2px solid var(--naranja);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    }
+    .tarjeta-foliador-acceso h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+    .tarjeta-foliador-acceso p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .btn-foliador-card {
+      background: var(--naranja);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--t-base) var(--ease), transform var(--t-fast) var(--ease);
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-foliador-card:hover {
+      background: var(--naranja-oscuro);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       FORMULARIOS
+       ============================================================ */
     .selector-modalidad {
-      background: #eff6ff;
+      background: var(--azul-suave);
       border: 1px solid #bfdbfe;
       border-radius: 12px;
-      padding: 18px;
+      padding: 20px 22px;
       margin-bottom: 22px;
     }
     .selector-modalidad h2 {
@@ -291,11 +727,15 @@
       font-size: 13px;
       cursor: pointer;
       text-align: center;
-      transition: all .15s ease;
+      transition: all var(--t-fast) var(--ease);
       font-family: inherit;
     }
     .btn-modalidad:hover { background: #dbeafe; }
-    .btn-modalidad.seleccionada { background: var(--azul); color: #fff; }
+    .btn-modalidad.seleccionada {
+      background: var(--azul);
+      color: #fff;
+      box-shadow: var(--sombra-azul);
+    }
 
     .seccion {
       margin-bottom: 24px;
@@ -305,12 +745,23 @@
     .seccion:last-of-type { border-bottom: none; }
 
     .seccion-titulo {
-      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--azul);
       margin: 0 0 14px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.08em;
+    }
+    .seccion-titulo::before {
+      content: '';
+      width: 3px;
+      height: 14px;
+      background: var(--naranja);
+      border-radius: 2px;
+      flex-shrink: 0;
     }
 
     .fila-2 {
@@ -330,11 +781,20 @@
     .campo { margin-bottom: 12px; }
 
     label.etq {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 4px;
       font-size: 12.5px;
       font-weight: 600;
       margin-bottom: 6px;
       color: var(--texto);
+      line-height: 1.4;
+    }
+    label.etq:has(+ [required])::after {
+      content: '*';
+      color: var(--naranja);
+      font-weight: 700;
+      margin-left: 2px;
     }
 
     input[type="text"],
@@ -344,26 +804,57 @@
     input[type="time"],
     input[type="number"],
     input[type="url"],
+    input[type="password"],
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--borde);
-      border-radius: 9px;
-      font-size: 13.5px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--borde);
+      border-radius: var(--radio-sm);
+      font-size: 14px;
       font-family: inherit;
       background: #fff;
       color: var(--texto);
-      transition: border-color .15s, box-shadow .15s;
+      transition:
+        border-color var(--t-fast) var(--ease),
+        box-shadow var(--t-fast) var(--ease),
+        background var(--t-fast);
     }
-    input:focus, select:focus, textarea:focus {
+    input:hover:not(:focus),
+    select:hover:not(:focus),
+    textarea:hover:not(:focus) {
+      border-color: var(--borde-fuerte);
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--naranja);
-      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+      background: #fff;
+      box-shadow:
+        0 0 0 3px rgba(234, 88, 12, 0.12),
+        0 0 0 1.5px var(--naranja);
+    }
+    input:invalid:not(:placeholder-shown):not(:focus) {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+    ::placeholder {
+      color: var(--muted-suave);
+      opacity: 1;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23475569' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
     }
 
     textarea { resize: vertical; min-height: 85px; }
 
+    /* GPS */
     .gps-barra {
       display: flex;
       gap: 10px;
@@ -371,37 +862,56 @@
       flex-wrap: wrap;
       margin-top: 6px;
     }
-
     .btn-gps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: var(--azul);
       color: #fff;
       border: none;
       border-radius: 9px;
-      padding: 10px 14px;
+      padding: 10px 16px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: background .15s;
+      transition: background var(--t-fast), box-shadow var(--t-base), transform var(--t-fast);
       font-family: inherit;
     }
-    .btn-gps:hover { background: #1d4ed8; }
-
+    .btn-gps:hover {
+      background: var(--azul-oscuro);
+      box-shadow: var(--sombra-azul);
+      transform: translateY(-1px);
+    }
     .gps-estado { font-size: 12px; color: var(--muted); }
 
+    /* Checklist */
     .checklist { display: flex; flex-direction: column; gap: 10px; }
 
     .req-item {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      background: #f8fafc;
-      border: 1px solid var(--borde);
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--borde);
       border-radius: 10px;
-      padding: 12px 13px;
+      padding: 12px 14px;
       font-size: 13px;
-      transition: border-color .15s;
+      cursor: pointer;
+      transition:
+        border-color var(--t-fast),
+        background var(--t-fast),
+        box-shadow var(--t-fast);
     }
-    .req-item:hover { border-color: #cbd5e1; }
+    .req-item:hover {
+      border-color: var(--borde-fuerte);
+      background: var(--fondo);
+    }
+    .req-item:has(input:checked) {
+      border-color: var(--verde);
+      background: var(--verde-suave);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.08);
+    }
     .req-item input[type="checkbox"] {
       width: 18px;
       height: 18px;
@@ -423,50 +933,59 @@
       margin-top: 10px;
       padding: 11px 13px;
       border-radius: 9px;
-      background: #fff7ed;
+      background: var(--naranja-suave);
       border-left: 3px solid var(--naranja);
       color: #9a3412;
       font-size: 12px;
       font-weight: 600;
     }
 
-    .tabla-verif {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      background: #fff;
-    }
-    .tabla-verif th, .tabla-verif td {
-      border: 1px solid var(--borde);
-      padding: 8px 7px;
-      text-align: center;
-      vertical-align: middle;
-    }
-    .tabla-verif th {
-      background: #f8fafc;
-      color: var(--texto);
-      font-weight: 700;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .tabla-verif td.col-desc {
-      text-align: left;
-      font-weight: 600;
-      min-width: 170px;
-    }
-    .tabla-verif input[type="text"],
-    .tabla-verif input[type="number"],
-    .tabla-verif select { padding: 6px; font-size: 12px; }
-
+    /* Tablas */
     .tabla-scroll {
       overflow-x: auto;
       border-radius: 10px;
       border: 1px solid var(--borde);
     }
+    .tabla-verif {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+      background: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .tabla-verif th {
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--borde);
+      text-align: center;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .tabla-verif td {
+      padding: 9px 8px;
+      text-align: center;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--borde);
+    }
+    .tabla-verif tr:last-child td { border-bottom: none; }
+    .tabla-verif tr:hover td { background: var(--naranja-suave); }
+    .tabla-verif td.col-desc {
+      text-align: left;
+      font-weight: 600;
+      min-width: 170px;
+      color: var(--texto);
+    }
+    .tabla-verif input[type="text"],
+    .tabla-verif input[type="number"],
+    .tabla-verif select { padding: 6px 8px; font-size: 12px; }
 
+    /* Fundamentos */
     .fundamento-box {
-      background: #f8fafc;
+      background: var(--fondo);
       border: 1px solid var(--borde);
       border-radius: 10px;
       padding: 14px 16px;
@@ -478,13 +997,15 @@
     .fundamento-box ul { margin: 8px 0 0; padding-left: 18px; }
     .fundamento-box li { margin-bottom: 5px; }
 
+    /* ============================================================
+       DRIVE / ADJUNTOS
+       ============================================================ */
     .drive-box {
-      background: #f8fafc;
+      background: var(--fondo);
       border: 1px solid var(--borde);
       border-radius: 12px;
       padding: 16px;
     }
-
     .drive-nota {
       font-size: 12.5px;
       color: var(--muted);
@@ -522,7 +1043,6 @@
       width: 100%;
       font-size: 12px;
     }
-
     .archivo-info {
       margin-top: 9px;
       font-size: 12px;
@@ -531,19 +1051,27 @@
     }
 
     .btn-subir-drive {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       margin-top: 9px;
       background: var(--azul);
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background .15s;
+      transition: background var(--t-fast), transform var(--t-fast), box-shadow var(--t-base);
       font-family: inherit;
     }
-    .btn-subir-drive:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-subir-drive:hover:not(:disabled) {
+      background: var(--azul-oscuro);
+      box-shadow: var(--sombra-azul);
+      transform: translateY(-1px);
+    }
     .btn-subir-drive:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .drive-link-resultado {
@@ -560,14 +1088,29 @@
       flex-direction: column;
       gap: 6px;
     }
+    .evidencia-lista:empty::before {
+      content: '📎 Aún no has adjuntado archivos';
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-style: italic;
+      text-align: center;
+      padding: 14px;
+      background: var(--fondo);
+      border: 1px dashed var(--borde-fuerte);
+      border-radius: 8px;
+    }
     .evidencia-item {
-      background: #f8fafc;
+      background: var(--fondo);
       border: 1px solid var(--borde);
       border-radius: 7px;
       padding: 8px 10px;
       font-size: 12px;
     }
 
+    /* ============================================================
+       ACCIONES Y BOTONES
+       ============================================================ */
     .acciones {
       display: flex;
       gap: 10px;
@@ -575,58 +1118,78 @@
       margin-top: 16px;
     }
 
+    .btn-primario,
+    .btn-secundario,
+    .btn-limpiar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      letter-spacing: -0.005em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition:
+        background var(--t-fast),
+        transform var(--t-fast),
+        box-shadow var(--t-base) var(--ease-out);
+    }
+
     .btn-primario {
       flex: 1;
       min-width: 200px;
-      background: var(--verde);
+      background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
       color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 13px 18px;
+      padding: 14px 20px;
       font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .15s, transform .1s;
-      font-family: inherit;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
     }
-    .btn-primario:hover { background: #15803d; }
-    .btn-primario:active { transform: scale(0.99); }
+    .btn-primario:hover {
+      background: linear-gradient(135deg, #22c55e, var(--verde));
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-primario:active { transform: translateY(0) scale(0.99); }
 
     .btn-secundario {
-      background: #334155;
+      background: var(--oscuro);
       color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 13px 16px;
+      padding: 12px 18px;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .15s;
-      font-family: inherit;
     }
     .btn-secundario:hover { background: #1e293b; }
 
     .btn-limpiar {
-      background: #f1f5f9;
-      color: var(--texto);
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 13px 16px;
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid var(--borde);
+      padding: 12px 18px;
       font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background .15s;
-      font-family: inherit;
     }
-    .btn-limpiar:hover { background: #e2e8f0; }
+    .btn-limpiar:hover {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fca5a5;
+    }
 
+    /* ============================================================
+       SALIDA
+       ============================================================ */
     .salida-box {
       display: none;
       margin-top: 22px;
-      background: #f8fafc;
-      border: 1px solid var(--borde);
+      background: linear-gradient(180deg, #f0fdf4 0%, #fff 100%);
+      border: 1.5px solid #bbf7d0;
+      border-left: 4px solid var(--verde);
       border-radius: 12px;
       padding: 18px;
+      animation: aparecer-soft 400ms var(--ease-out);
+    }
+    @keyframes aparecer-soft {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .estatus-badge {
@@ -651,14 +1214,18 @@
     .texto-generado {
       width: 100%;
       min-height: 240px;
-      background: #fff;
-      border: 1px solid var(--borde);
-      border-radius: 9px;
-      padding: 13px;
-      font-family: 'SF Mono', Menlo, Consolas, monospace;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.55;
-      color: var(--texto);
+      line-height: 1.65;
+      caret-color: var(--naranja);
+    }
+    .texto-generado::selection {
+      background: rgba(234, 88, 12, 0.35);
     }
 
     .msg-copiado {
@@ -669,137 +1236,88 @@
       color: var(--verde);
     }
 
-    @media print {
-      body { background: #fff; padding: 0; }
-      .contenedor { box-shadow: none; border: none; }
-      .barra-nav, .cuerpo > .seccion, .cuerpo > form > .seccion,
-      .selector-modalidad, .acciones, .btn-gps, .gps-barra,
-      .btn-subir-drive, .salida-box .acciones-salida { display: none !important; }
-      .salida-box { display: block !important; border: none; padding: 0; }
-    }
-  
-    /* Identidad visual reforzada de Protección Civil y modal de próximas actualizaciones */
-    .btn-foliador-header {
-      background: linear-gradient(135deg, #ea580c, #c2410c);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
-      white-space: nowrap;
-    }
-    .btn-foliador-header:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45);
-    }
-
-    .btn-novedades-header {
-      background: rgba(30, 58, 138, 0.85);
-      color: #e0f2fe;
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all .15s ease;
-      font-family: inherit;
-      white-space: nowrap;
-    }
-    .btn-novedades-header:hover {
-      background: #1d4ed8;
-      color: #ffffff;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid-tramites .tramite-card {
-      border: 2px solid #fdba74;
-      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 42%);
-      border-left: 5px solid #ea580c;
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
-    }
-    .grid-tramites .tramite-card:hover {
-      border-color: #1e3a8a;
-      border-left-color: #1e3a8a;
-      background: #eff6ff;
-      box-shadow: 0 8px 20px rgba(30, 58, 138, 0.14);
-    }
-    .grid-tramites .tramite-num {
-      background: #1e3a8a;
-      color: #ffffff;
-      font-size: 11.5px;
-      padding: 4px 10px;
-    }
-    .grid-tramites .tramite-card:hover .tramite-num {
-      background: #ea580c;
-      color: #ffffff;
-    }
-    .grid-tramites .badge-activo {
-      background: #ea580c;
-      color: #ffffff;
-    }
-
-    .tarjeta-foliador-acceso {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: 12px;
+    /* ============================================================
+       SECCIÓN EN CONSTRUCCIÓN
+       ============================================================ */
+    .caja-en-construccion {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      border: 2px solid #ea580c;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      border: 2px solid var(--naranja);
+      border-radius: var(--radio);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+      animation: aparecer-soft 500ms var(--ease-out);
     }
-    .tarjeta-foliador-acceso h3 {
-      margin: 0 0 4px;
-      font-size: 14.5px;
-      font-weight: 700;
+    .caja-en-construccion .letrero-obra {
+      display: inline-block;
+      background: var(--naranja);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: var(--radio-full);
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .caja-en-construccion h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
       color: #fcd34d;
     }
-    .tarjeta-foliador-acceso p {
-      margin: 0;
-      font-size: 12.5px;
+    .caja-en-construccion p {
+      margin: 0 auto 20px;
+      max-width: 520px;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: #e2e8f0;
-      line-height: 1.4;
-    }
-    .btn-foliador-card {
-      background: #ea580c;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background .15s ease, transform .12s ease;
-    }
-    .btn-foliador-card:hover {
-      background: #c2410c;
-      transform: translateY(-1px);
     }
 
-    /* Ventana emergente de Próximas Actualizaciones */
+    /* ============================================================
+       LOGIN
+       ============================================================ */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .login-overlay.oculta { display: none; }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: var(--radio-lg);
+      overflow: hidden;
+      border: 2px solid var(--naranja);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    }
+    .login-head {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 20px;
+      border-bottom: 3px solid var(--naranja);
+    }
+    .login-head h2 {
+      margin: 4px 0 2px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .login-head p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .login-body { padding: 20px; }
+
+    /* ============================================================
+       MODALES
+       ============================================================ */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -810,17 +1328,16 @@
       justify-content: center;
       padding: 16px;
     }
-    .modal-overlay.abierta {
-      display: flex;
-    }
+    .modal-overlay.abierta { display: flex; }
+
     .modal-caja {
       width: 100%;
       max-width: 560px;
       background: #ffffff;
-      border-radius: 14px;
+      border-radius: var(--radio);
       overflow: hidden;
-      border: 2px solid #ea580c;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+      border: 2px solid var(--naranja);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
       max-height: 90vh;
       display: flex;
       flex-direction: column;
@@ -849,6 +1366,7 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .btn-cerrar-modal:hover {
       background: rgba(255, 255, 255, 0.32);
@@ -864,12 +1382,10 @@
       margin: 8px 0 14px;
       padding-left: 18px;
     }
-    .modal-cuerpo li {
-      margin-bottom: 7px;
-    }
+    .modal-cuerpo li { margin-bottom: 7px; }
     .modal-pie {
       padding: 12px 20px;
-      background: #f8fafc;
+      background: var(--fondo);
       border-top: 1px solid var(--borde);
       display: flex;
       justify-content: flex-end;
@@ -877,253 +1393,126 @@
       flex-wrap: wrap;
     }
 
-  
-    /* Vista de sección en construcción y accesos institucionales */
-    .grid-institucional {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 12px;
-      margin-top: 14px;
-    }
-    @media (max-width: 720px) {
-      .grid-institucional { grid-template-columns: 1fr; }
-    }
-    .inst-card {
-      text-align: left;
-      background: #f8fafc;
-      border: 1.5px solid #93c5fd;
-      border-left: 5px solid #1e3a8a;
-      border-radius: 12px;
-      padding: 15px;
-      cursor: pointer;
-      transition: all .16s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      font-family: inherit;
-    }
-    .inst-card:hover {
-      background: #eff6ff;
-      border-color: #ea580c;
-      border-left-color: #ea580c;
-      transform: translateY(-1px);
-    }
-    .badge-obra {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #fef3c7;
-      color: #92400e;
-      letter-spacing: 0.3px;
-    }
-    .caja-en-construccion {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
-      border: 2px solid #ea580c;
-      border-radius: 14px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
-    }
-    .caja-en-construccion .letrero-obra {
-      display: inline-block;
-      background: #ea580c;
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-    .caja-en-construccion h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      color: #fcd34d;
-    }
-    .caja-en-construccion p {
-      margin: 0 auto 20px;
-      max-width: 520px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: #e2e8f0;
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 640px) {
+      body { padding: 12px 12px 32px; }
+      .contenedor { border-radius: 10px; }
+      .cuerpo { padding: 18px 16px; }
+      .hub-portada { padding: 20px 16px 24px; }
+      .hub-encabezado h2 { font-size: 19px; }
+
+      .encabezado {
+        padding: 16px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .header-left { min-width: 0; }
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .fila-2, .fila-3, .opciones-opinion, .adjunto-grid,
+      .grid-tramites, .grid-institucional, .hub-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      .tabla-scroll {
+        margin: 0 -16px;
+        padding: 0 16px;
+      }
+
+      .acciones { flex-direction: column; }
+      .acciones > * { width: 100%; }
     }
 
-  
-    /* v2.0 Control de acceso por rol, expediente identificable y trazabilidad */
-    .login-overlay {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .login-overlay.oculta {
-      display: none;
-    }
-    .login-card {
-      width: 100%;
-      max-width: 440px;
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #ea580c;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .login-head {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 18px 20px;
-      border-bottom: 3px solid #ea580c;
-    }
-    .login-head h2 {
-      margin: 4px 0 2px;
-      font-size: 16px;
-      color: #ffffff;
-    }
-    .login-head p {
-      margin: 0;
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-    .login-body {
-      padding: 20px;
-    }
-    .sesion-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #1e293b;
-      color: #fcd34d;
-      border: 1px solid rgba(252, 211, 77, 0.35);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-    .btn-cerrar-sesion {
-      background: transparent;
-      color: #fca5a5;
-      border: 1px solid rgba(252, 165, 165, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-cerrar-sesion:hover {
-      background: rgba(220, 38, 38, 0.2);
-      color: #ffffff;
-    }
-    .aviso-rol-lectura {
-      background: #fff7ed;
-      border: 1px solid #fdba74;
-      border-left: 4px solid #ea580c;
-      color: #9a3412;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: none;
+    @media (max-width: 380px) {
+      .hub-encabezado h2 { font-size: 17px; }
+      .encabezado h1 { font-size: 16px; }
+      .logo-tonatico-img { width: 44px; height: 44px; }
     }
 
-  
-    /* Portada / Hub principal de acceso a portales de la Coordinación */
-    .hub-portada {
-      padding: 26px 24px 30px;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    /* ============================================================
+       ANIMACIONES Y ACCESIBILIDAD
+       ============================================================ */
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .hub-encabezado {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 22px;
-    }
-    .hub-encabezado h2 {
-      margin: 6px 0 6px;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--oscuro);
-    }
-    .hub-encabezado p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 740px) {
-      .hub-grid { grid-template-columns: 1fr; }
-    }
-    .hub-tarjeta {
-      background: #ffffff;
-      border: 2px solid var(--borde);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--sombra);
-      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
-    }
-    .hub-tarjeta:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--sombra-hover);
-    }
-    .hub-tarjeta--admin { border-top: 5px solid var(--naranja); }
-    .hub-tarjeta--cecom { border-top: 5px solid var(--azul); }
-    .hub-tarjeta--asistencias { border-top: 5px solid var(--verde); }
-    .hub-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 7px;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-    }
-    .hub-tarjeta h3 {
-      margin: 10px 0 6px;
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--oscuro);
-      line-height: 1.3;
-    }
-    .hub-tarjeta p {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .btn-hub {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #ffffff;
-      cursor: pointer;
-      font-family: inherit;
-      transition: filter .15s ease, transform .1s ease;
-    }
-    .btn-hub:hover { filter: brightness(1.06); }
 
+    button:active,
+    .btn-primario:active,
+    .btn-secundario:active,
+    .tramite-card:active,
+    .hub-tarjeta:active {
+      transform: scale(0.98);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ============================================================
+       MODO OSCURO AUTOMÁTICO
+       ============================================================ */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --texto: #e2e8f0;
+        --muted: #94a3b8;
+        --muted-suave: #64748b;
+        --borde: #334155;
+        --borde-fuerte: #475569;
+        --fondo: #0b1220;
+        --fondo-alt: #1e293b;
+        --tarjeta: #111e35;
+        --naranja-suave: #2a1810;
+        --naranja-tinte: #7c2d12;
+        --verde-suave: #0a2818;
+        --azul-suave: #0c1e3a;
+      }
+      body { background: var(--fondo); }
+      input, select, textarea,
+      .req-item, .tramite-card, .hub-tarjeta,
+      .adjunto-card, .inst-card {
+        background: #0f172a;
+        color: var(--texto);
+      }
+      .req-item:has(input:checked) {
+        background: rgba(22, 163, 74, 0.12);
+      }
+      .salida-box {
+        background: linear-gradient(180deg, #0f1e15 0%, #0f172a 100%);
+        border-color: #166534;
+      }
+      .tabla-verif th { background: var(--fondo-alt); }
+      .tabla-verif th, .tabla-verif td { border-color: var(--borde); }
+      .fundamento-box, .drive-box { background: var(--fondo-alt); border-color: var(--borde); }
+    }
+
+    /* ============================================================
+       IMPRESIÓN
+       ============================================================ */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .contenedor { box-shadow: none; border: none; }
+      .barra-nav, .cuerpo > .seccion, .cuerpo > form > .seccion,
+      .selector-modalidad, .acciones, .btn-gps, .gps-barra,
+      .btn-subir-drive, .salida-box .acciones-salida { display: none !important; }
+      .salida-box { display: block !important; border: none; padding: 0; }
+      .texto-generado { background: #fff; color: #000; border: 1px solid #ccc; }
+    }
   </style>
 </head>
 <body>
+  <a href="#vistaHubPortales" class="skip-link">Saltar al contenido principal</a>
+
   <div class="contenedor">
     <header class="encabezado">
       <div class="header-left">
@@ -1139,10 +1528,16 @@
       </div>
       <div class="header-actions">
         <span id="badgeUsuarioActivo" class="sesion-pill" style="display:none;">👤 Invitado</span>
-        <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view" target="_blank" rel="noopener noreferrer" class="btn-foliador-header" style="background: linear-gradient(135deg, #16a34a, #15803d);">
+        <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-foliador-header"
+           aria-label="Descargar APK para Android"
+           style="background: linear-gradient(135deg, #16a34a, #15803d);">
           📲 Descargar APK
         </a>
-        <button type="button" class="btn-novedades-header" onclick="abrirModalActualizaciones()">
+        <button type="button" class="btn-novedades-header"
+                aria-label="Ver bitácora de cambios versión 2.0"
+                onclick="abrirModalActualizaciones()">
           🔔 Bitácora v2.0
         </button>
         <button type="button" id="btnCerrarSesion" class="btn-cerrar-sesion" style="display:none;" onclick="cerrarSesionAdmin()">
@@ -1157,7 +1552,7 @@
     </div>
     <div id="avisoRolLectura" class="aviso-rol-lectura"></div>
 
-    <!-- PORTADA / HUB PRINCIPAL DE PORTALES -->
+    <!-- PORTADA / HUB PRINCIPAL -->
     <section id="vistaHubPortales" class="hub-portada">
       <div class="hub-encabezado">
         <span class="etiqueta">CMPC-GIRyBT Tonatico · Acceso Unificado</span>
@@ -1173,7 +1568,7 @@
             <p>Ingreso con usuario y contraseña para trámites 01 a 07, respaldo en Drive, bitácora, UIPPE, Consejos Municipales y correo institucional.</p>
           </div>
           <button type="button" class="btn-hub" style="background:var(--naranja);" onclick="solicitarAccesoPortal('tramites')">
-            Entrar a Trámites y Servicios →
+            Entrar a Trámites y Servicios
           </button>
         </div>
 
@@ -1184,7 +1579,7 @@
             <p>Centro de Comando y Coordinación de Operaciones: cambio de turno, consignas, servicios programados, radio operador y Partes de Novedades.</p>
           </div>
           <button type="button" class="btn-hub" style="background:var(--azul);" onclick="solicitarAccesoPortal('cecom')">
-            Entrar al Portal CECOM →
+            Entrar al Portal CECOM
           </button>
         </div>
 
@@ -1195,22 +1590,22 @@
             <p>Registro y consulta de asistencia de turno para el personal operativo y administrativo de la Coordinación.</p>
           </div>
           <button type="button" class="btn-hub" style="background:var(--verde);" onclick="solicitarAccesoPortal('asistencias')">
-            Entrar al Portal de Asistencias →
+            Entrar al Portal de Asistencias
           </button>
         </div>
-        <div class="hub-tarjeta" style="border-top: 5px solid #0f172a;">
+
+        <div class="hub-tarjeta hub-tarjeta--ciudadano">
           <div>
             <span class="hub-badge" style="background:#f1f5f9; color:#0f172a;">Atención Ciudadana</span>
             <h3>Portal Ciudadano</h3>
             <p>Consulta pública de información, programas, reglamentos y servicios de Protección Civil, GIR y Bomberos de Tonatico.</p>
           </div>
           <button type="button" class="btn-hub" style="background:#0f172a;" onclick="solicitarAccesoPortal('ciudadano')">
-            Entrar al Portal Ciudadano →
+            Entrar al Portal Ciudadano
           </button>
         </div>
       </div>
     </section>
-
 
     <!-- VISTA 1: MENÚ -->
     <div id="vistaMenu" class="cuerpo" style="display:none;">
@@ -1300,7 +1695,7 @@
 
       <div class="seccion-titulo" style="margin-top: 22px; margin-bottom: 6px;">Control administrativo, comunicación y app Android</div>
       <div class="grid-institucional">
-        <a href="https://pcgirybtonatico.github.io/UIPPE-PCTONATICO/" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
+        <a href="https://pcgirybtonatico.github.io/UIPPE-PCTONATICO/" target="_blank" rel="noopener noreferrer" class="inst-card">
           <div class="tramite-top">
             <span class="tramite-num">UIPPE</span>
             <span class="badge-activo">ACTIVO</span>
@@ -1311,18 +1706,18 @@
           </div>
         </a>
 
-        <a href="https://pcgirybtonatico.github.io/cmpc/" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
+        <a href="https://pcgirybtonatico.github.io/cmpc/" target="_blank" rel="noopener noreferrer" class="inst-card">
           <div class="tramite-top">
             <span class="tramite-num">CONSEJO</span>
             <span class="badge-activo">ACTIVO</span>
           </div>
           <div>
-            <h2 class="tramite-titulo">Control Consejos Municipales de Protección Civil, Gestión Integral del Riesgo y Bomberos</h2>
+            <h2 class="tramite-titulo">Control Consejos Municipales de PC, GIR y Bomberos</h2>
             <p class="tramite-desc">Acceso directo al sistema de sesiones y acuerdos del Consejo Municipal.</p>
           </div>
         </a>
 
-        <a href="https://tonatico.gob.mx:2096/webmaillogout.cgi" target="_blank" rel="noopener noreferrer" class="inst-card" style="text-decoration:none; color:inherit;">
+        <a href="https://tonatico.gob.mx:2096/webmaillogout.cgi" target="_blank" rel="noopener noreferrer" class="inst-card">
           <div class="tramite-top">
             <span class="tramite-num">CORREO</span>
             <span class="badge-activo">ACTIVO</span>
@@ -1350,7 +1745,10 @@
           <h3>Descargar Aplicación Android (APK) — Sistema Interno PCGIRyB</h3>
           <p>Instala el paquete APK en dispositivos Android del equipo operativo y administrativo desde Google Drive.</p>
         </div>
-        <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view" target="_blank" rel="noopener noreferrer" class="btn-foliador-card" style="background:#16a34a;">
+        <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-foliador-card" style="background:#16a34a;"
+           aria-label="Descargar APK desde Google Drive">
           📲 Descargar APK
         </a>
       </div>
@@ -1360,7 +1758,7 @@
           <h3>Acceso directo al Sistema Interno de CECOM</h3>
           <p>Cambio de entorno: del Portal de Trámites y Servicios Administrativos al Portal CECOM (área administrativa operativa).</p>
         </div>
-        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-card" style="background:#2563eb; cursor:pointer; font-family:inherit;">
+        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-card" style="background:#2563eb;" aria-label="Ir al Portal CECOM">
           📡 Ir al Portal CECOM
         </button>
       </div>
@@ -1370,13 +1768,18 @@
           <h3>Acceso directo al Sistema de Foliado (CMPC-GIRyBT)</h3>
           <p>Consulta, genera o cancela folios oficiales antes o después de registrar expedientes en la nube.</p>
         </div>
-        <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" class="btn-foliador-card">
+        <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/"
+           target="_blank" rel="noopener noreferrer"
+           class="btn-foliador-card"
+           aria-label="Abrir Sistema de Foliado">
           🗂️ Abrir Sistema de Foliado
         </a>
       </div>
     </div>
 
-    <!-- VISTA 01 -->
+    <!-- ============================================================
+         VISTA 01 — OPINIÓN TÉCNICA / TRASLADO DE DOMINIO
+         ============================================================ -->
     <div id="vistaOpinion" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>¿Qué modalidad de Opinión Técnica vas a trabajar?</h2>
@@ -1393,7 +1796,7 @@
           <div class="fila-3">
             <div class="campo">
               <label class="etq" for="op01Folio">Folio / Expediente</label>
-              <input type="text" id="op01Folio" placeholder="Ej. CMPC-GIRyBT-001" required>
+              <input type="text" id="op01Folio" placeholder="Ej. CMPC-GIRyBT-001" pattern="[A-Za-z0-9\-]{3,30}" minlength="3" maxlength="30" required>
             </div>
             <div class="campo">
               <label class="etq" for="fechaRecepcion">Fecha de recolección</label>
@@ -1401,7 +1804,7 @@
             </div>
             <div class="campo">
               <label class="etq" for="gestorNombre">Gestor / Elemento que recolecta</label>
-              <input type="text" id="gestorNombre" placeholder="Nombre de quien recibe" required>
+              <input type="text" id="gestorNombre" placeholder="Nombre de quien recibe" autocomplete="name" required>
             </div>
           </div>
 
@@ -1415,7 +1818,7 @@
             </div>
             <div class="campo">
               <label class="etq" for="telefonoContacto">Teléfono de contacto</label>
-              <input type="tel" id="telefonoContacto" placeholder="Ej. 7221234567">
+              <input type="tel" id="telefonoContacto" placeholder="Ej. 7221234567" maxlength="15" inputmode="numeric" autocomplete="tel">
             </div>
           </div>
 
@@ -1439,15 +1842,15 @@
           <div class="fila-2">
             <div class="campo">
               <label class="etq" for="latitud">Latitud</label>
-              <input type="text" id="latitud" placeholder="Ej. 18.804123">
+              <input type="text" id="latitud" placeholder="Ej. 18.804123" inputmode="decimal">
             </div>
             <div class="campo">
               <label class="etq" for="longitud">Longitud</label>
-              <input type="text" id="longitud" placeholder="Ej. -99.668412">
+              <input type="text" id="longitud" placeholder="Ej. -99.668412" inputmode="decimal">
             </div>
           </div>
           <div class="gps-barra">
-            <button type="button" class="btn-gps" onclick="obtenerGPS()">📍 Obtener GPS actual</button>
+            <button type="button" class="btn-gps" onclick="obtenerGPS()">Obtener GPS actual</button>
             <span id="gpsEstado" class="gps-estado">Usa GPS en campo o pega coordenadas de Maps.</span>
           </div>
         </div>
@@ -1496,7 +1899,6 @@
                 <small>Foto o PDF del oficio</small>
                 <input type="file" id="fileOficio" accept="image/*,application/pdf" onchange="prepararArchivo('oficio', this)">
                 <div id="infoOficio" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirOficio" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOficio', 'btnSubirOficio', 'linkOficio')" disabled>Subir a Drive</button>
                 <div id="linkOficio" class="drive-link-resultado"></div>
               </div>
@@ -1505,7 +1907,6 @@
                 <small>Foto o PDF del título</small>
                 <input type="file" id="fileTitulo" accept="image/*,application/pdf" onchange="prepararArchivo('titulo', this)">
                 <div id="infoTitulo" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirTitulo" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileTitulo', 'btnSubirTitulo', 'linkTitulo')" disabled>Subir a Drive</button>
                 <div id="linkTitulo" class="drive-link-resultado"></div>
               </div>
@@ -1514,7 +1915,6 @@
                 <small>Foto o PDF de la identificación</small>
                 <input type="file" id="fileIne" accept="image/*,application/pdf" onchange="prepararArchivo('ine', this)">
                 <div id="infoIne" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirIne" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileIne', 'btnSubirIne', 'linkIne')" disabled>Subir a Drive</button>
                 <div id="linkIne" class="drive-link-resultado"></div>
               </div>
@@ -1523,7 +1923,6 @@
                 <small>Foto o PDF de la carta poder</small>
                 <input type="file" id="fileCarta" accept="image/*,application/pdf" onchange="prepararArchivo('carta', this)">
                 <div id="infoCarta" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirCarta" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileCarta', 'btnSubirCarta', 'linkCarta')" disabled>Subir a Drive</button>
                 <div id="linkCarta" class="drive-link-resultado"></div>
               </div>
@@ -1535,7 +1934,6 @@
               <input type="file" id="fileEvidencias" accept="image/*" multiple onchange="prepararEvidencias(this)">
               <div id="infoEvidencias" class="archivo-info">Sin fotos de evidencia seleccionadas.</div>
               <div id="listaEvidencias" class="evidencia-lista"></div>
-              <!-- BOTÓN ACTUALIZADO (Solo sube la primera para no saturar) -->
               <button type="button" id="btnSubirEvidencias" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileEvidencias', 'btnSubirEvidencias', 'linkEvidencias')" disabled>Subir evidencias a Drive</button>
               <div id="linkEvidencias" class="drive-link-resultado"></div>
             </div>
@@ -1568,7 +1966,9 @@
       </form>
     </div>
 
-    <!-- VISTA 02 -->
+    <!-- ============================================================
+         VISTA 02 — INSPECCIÓN Y VERIFICACIÓN
+         ============================================================ -->
     <div id="vistaEvaluacion02" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>02. Inspección y verificación de establecimientos</h2>
@@ -1608,12 +2008,12 @@
             <div class="campo"><label class="etq" for="evEmpleados">No. de empleados</label>
               <input type="number" id="evEmpleados" min="0" placeholder="Ej. 8"></div>
             <div class="campo"><label class="etq" for="evTelefonoFijo">Teléfono fijo / solicitante</label>
-              <input type="tel" id="evTelefonoFijo" placeholder="Ej. 7221234567"></div>
+              <input type="tel" id="evTelefonoFijo" placeholder="Ej. 7221234567" maxlength="15" inputmode="numeric"></div>
             <div class="campo"><label class="etq" for="evHorario">Horario de atención</label>
               <input type="text" id="evHorario" placeholder="Ej. Lun-Vie 09:00-18:00"></div>
           </div>
           <div class="campo"><label class="etq" for="evCorreo">Correo electrónico</label>
-            <input type="email" id="evCorreo" placeholder="correo@ejemplo.com"></div>
+            <input type="email" id="evCorreo" placeholder="correo@ejemplo.com" autocomplete="email"></div>
         </div>
 
         <div class="seccion">
@@ -1712,7 +2112,6 @@
               <input type="file" id="fileEv02" accept="image/*" multiple onchange="prepararEvidencias02(this)">
               <div id="infoEv02" class="archivo-info">Sin fotos seleccionadas.</div>
               <div id="listaEv02" class="evidencia-lista"></div>
-              <!-- BOTÓN ACTUALIZADO -->
               <button type="button" id="btnSubirEv02" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileEv02', 'btnSubirEv02', 'linkEv02')" disabled>Subir evidencias a Drive</button>
               <div id="linkEv02" class="drive-link-resultado"></div>
             </div>
@@ -1766,7 +2165,9 @@
       </form>
     </div>
 
-    <!-- VISTA 03 -->
+    <!-- ============================================================
+         VISTA 03 — PROGRAMA INTERNO
+         ============================================================ -->
     <div id="vistaPrograma03" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>03. Validación de Programa Interno de Protección Civil</h2>
@@ -1792,7 +2193,7 @@
             <div class="campo"><label class="etq" for="progDireccion">Dirección del inmueble</label>
               <input type="text" id="progDireccion" placeholder="Calle, número, colonia" required></div>
             <div class="campo"><label class="etq" for="progTelefono">Teléfono de contacto</label>
-              <input type="tel" id="progTelefono" placeholder="Ej. 7221234567"></div>
+              <input type="tel" id="progTelefono" placeholder="Ej. 7221234567" maxlength="15" inputmode="numeric"></div>
           </div>
           <div class="fila-2">
             <div class="campo"><label class="etq" for="progGiro">Giro / actividad</label>
@@ -1812,7 +2213,6 @@
                 <small>PDF del programa firmado y vigente</small>
                 <input type="file" id="fileProgDoc" accept="application/pdf,image/*" onchange="prepararArchivoProg('doc', this)">
                 <div id="infoProgDoc" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirProgDoc" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgDoc', 'btnSubirProgDoc', 'linkProgDoc')" disabled>Subir a Drive</button>
                 <div id="linkProgDoc" class="drive-link-resultado"></div>
               </div>
@@ -1821,7 +2221,6 @@
                 <small>PDF o imagen del acta firmada</small>
                 <input type="file" id="fileProgActa" accept="application/pdf,image/*" onchange="prepararArchivoProg('acta', this)">
                 <div id="infoProgActa" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirProgActa" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgActa', 'btnSubirProgActa', 'linkProgActa')" disabled>Subir a Drive</button>
                 <div id="linkProgActa" class="drive-link-resultado"></div>
               </div>
@@ -1830,7 +2229,6 @@
                 <small>Plano de rutas de evacuación y puntos de reunión</small>
                 <input type="file" id="fileProgPlano" accept="application/pdf,image/*" onchange="prepararArchivoProg('plano', this)">
                 <div id="infoProgPlano" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirProgPlano" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgPlano', 'btnSubirProgPlano', 'linkProgPlano')" disabled>Subir a Drive</button>
                 <div id="linkProgPlano" class="drive-link-resultado"></div>
               </div>
@@ -1839,7 +2237,6 @@
                 <small>Listado con nombres y funciones</small>
                 <input type="file" id="fileProgDirectorio" accept="application/pdf,.doc,.docx,.xls,.xlsx" onchange="prepararArchivoProg('directorio', this)">
                 <div id="infoProgDirectorio" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirProgDirectorio" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileProgDirectorio', 'btnSubirProgDirectorio', 'linkProgDirectorio')" disabled>Subir a Drive</button>
                 <div id="linkProgDirectorio" class="drive-link-resultado"></div>
               </div>
@@ -1851,7 +2248,6 @@
               <input type="file" id="fileProgSimulacros" accept="image/*,application/pdf" multiple onchange="prepararSimulacrosProg(this)">
               <div id="infoProgSimulacros" class="archivo-info">Sin archivos seleccionados.</div>
               <div id="listaProgSimulacros" class="evidencia-lista"></div>
-              <!-- BOTÓN ACTUALIZADO -->
               <button type="button" id="btnSubirProgSimulacros" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileProgSimulacros', 'btnSubirProgSimulacros', 'linkProgSimulacros')" disabled>Subir evidencias a Drive</button>
               <div id="linkProgSimulacros" class="drive-link-resultado"></div>
             </div>
@@ -1881,7 +2277,9 @@
       </form>
     </div>
 
-    <!-- VISTA 04 -->
+    <!-- ============================================================
+         VISTA 04 — PIROTECNIA
+         ============================================================ -->
     <div id="vistaPirotecnia04" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>04. Quema y venta de pirotecnia — Respaldo 📂</h2>
@@ -1925,7 +2323,6 @@
                 <small>Foto o PDF de solicitud / oficio</small>
                 <input type="file" id="filePirSolicitud" accept="image/*,application/pdf" onchange="prepararArchivoPir('solicitud', this)">
                 <div id="infoPirSolicitud" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirPirSolicitud" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('filePirSolicitud', 'btnSubirPirSolicitud', 'linkPirSolicitud')" disabled>Subir a Drive</button>
                 <div id="linkPirSolicitud" class="drive-link-resultado"></div>
               </div>
@@ -1934,7 +2331,6 @@
                 <small>Foto o PDF de identificación o responsiva</small>
                 <input type="file" id="filePirResponsiva" accept="image/*,application/pdf" onchange="prepararArchivoPir('responsiva', this)">
                 <div id="infoPirResponsiva" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirPirResponsiva" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('filePirResponsiva', 'btnSubirPirResponsiva', 'linkPirResponsiva')" disabled>Subir a Drive</button>
                 <div id="linkPirResponsiva" class="drive-link-resultado"></div>
               </div>
@@ -1946,7 +2342,6 @@
               <input type="file" id="filePirRespaldo" accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx" multiple onchange="prepararRespaldoPir(this)">
               <div id="infoPirRespaldo" class="archivo-info">Sin archivos de respaldo 📂 seleccionados.</div>
               <div id="listaPirRespaldo" class="evidencia-lista"></div>
-              <!-- BOTÓN ACTUALIZADO -->
               <button type="button" id="btnSubirPirRespaldo" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('filePirRespaldo', 'btnSubirPirRespaldo', 'linkPirRespaldo')" disabled>Subir respaldos a Drive</button>
               <div id="linkPirRespaldo" class="drive-link-resultado"></div>
             </div>
@@ -1976,7 +2371,9 @@
       </form>
     </div>
 
-    <!-- VISTA 05/06 -->
+    <!-- ============================================================
+         VISTA 05/06 — MÓDULO OPERATIVO
+         ============================================================ -->
     <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2 id="tituloModulo0506">Módulo operativo</h2>
@@ -2029,7 +2426,7 @@
           </div>
           <div class="fila-2">
             <div class="campo"><label class="etq" for="opTelefono">Teléfono del promovente</label>
-              <input type="tel" id="opTelefono" placeholder="Ej. 7221234567"></div>
+              <input type="tel" id="opTelefono" placeholder="Ej. 7221234567" maxlength="15" inputmode="numeric"></div>
             <div class="campo" id="campoSubtipo0506">
               <label class="etq" id="etqSubtipo0506" for="opSubtipo">Tipo de actividad</label>
               <input type="text" id="opSubtipo" placeholder="Ej. Evento masivo / Curso / Simulacro"></div>
@@ -2043,7 +2440,6 @@
                 <small>Foto o PDF</small>
                 <input type="file" id="fileOpPromovente" accept="image/*,application/pdf" onchange="prepararArchivoOp('promovente', this)">
                 <div id="infoOpPromovente" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirOpPromovente" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOpPromovente', 'btnSubirOpPromovente', 'linkOpPromovente')" disabled>Subir a Drive</button>
                 <div id="linkOpPromovente" class="drive-link-resultado"></div>
               </div>
@@ -2052,7 +2448,6 @@
                 <small>Foto o PDF</small>
                 <input type="file" id="fileOpOrdenante" accept="image/*,application/pdf" onchange="prepararArchivoOp('ordenante', this)">
                 <div id="infoOpOrdenante" class="archivo-info">Sin archivo seleccionado.</div>
-                <!-- BOTÓN ACTUALIZADO -->
                 <button type="button" id="btnSubirOpOrdenante" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileOpOrdenante', 'btnSubirOpOrdenante', 'linkOpOrdenante')" disabled>Subir a Drive</button>
                 <div id="linkOpOrdenante" class="drive-link-resultado"></div>
               </div>
@@ -2070,7 +2465,6 @@
               <input type="file" id="fileOpEvidencias" accept="image/*" multiple onchange="prepararEvidenciasOp(this)">
               <div id="infoOpEvidencias" class="archivo-info">Sin fotos seleccionadas.</div>
               <div id="listaOpEvidencias" class="evidencia-lista"></div>
-              <!-- BOTÓN ACTUALIZADO -->
               <button type="button" id="btnSubirOpEvidencias" class="btn-subir-drive" onclick="subirMultiplesArchivosDrive('fileOpEvidencias', 'btnSubirOpEvidencias', 'linkOpEvidencias')" disabled>Subir evidencias a Drive</button>
               <div id="linkOpEvidencias" class="drive-link-resultado"></div>
             </div>
@@ -2132,7 +2526,9 @@
       </form>
     </div>
 
-    <!-- VISTA 07: OPINIONES TÉCNICAS DE ARBOLADO URBANO (INDIVIDUAL Y GRUPAL) -->
+    <!-- ============================================================
+         VISTA 07 — ARBOLADO URBANO
+         ============================================================ -->
     <div id="vistaArbolado07" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>07. Opinión técnica de arbolado urbano</h2>
@@ -2148,127 +2544,81 @@
       </div>
 
       <form id="formArbolado07" onsubmit="event.preventDefault(); guardarExpedienteCompletoDrive('07');">
-        <!-- 1. ENCABEZADO Y SOLICITANTE -->
         <div class="seccion">
           <div class="seccion-titulo">1. Datos de registro y solicitante</div>
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="arbFecha">Fecha</label>
-              <input type="date" id="arbFecha" required>
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbFolio">Folio</label>
-              <input type="text" id="arbFolio" placeholder="Ej. ARB-2026-001">
-            </div>
+            <div class="campo"><label class="etq" for="arbFecha">Fecha</label>
+              <input type="date" id="arbFecha" required></div>
+            <div class="campo"><label class="etq" for="arbFolio">Folio</label>
+              <input type="text" id="arbFolio" placeholder="Ej. ARB-2026-001"></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="arbSolicitanteNombre">Nombre del solicitante</label>
-              <input type="text" id="arbSolicitanteNombre" placeholder="Nombre completo" required>
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbTelefono">Teléfono</label>
-              <input type="tel" id="arbTelefono" placeholder="Ej. 7221234567">
-            </div>
+            <div class="campo"><label class="etq" for="arbSolicitanteNombre">Nombre del solicitante</label>
+              <input type="text" id="arbSolicitanteNombre" placeholder="Nombre completo" required></div>
+            <div class="campo"><label class="etq" for="arbTelefono">Teléfono</label>
+              <input type="tel" id="arbTelefono" placeholder="Ej. 7221234567" maxlength="15" inputmode="numeric"></div>
           </div>
-
           <div class="fila-3">
-            <div class="campo">
-              <label class="etq" for="arbDomMunicipio">Domicilio — Municipio</label>
-              <input type="text" id="arbDomMunicipio" placeholder="Tonatico">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbDomCalle">Calle y número</label>
-              <input type="text" id="arbDomCalle" placeholder="Calle / No.">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbDomColonia">Colonia / C.P.</label>
-              <input type="text" id="arbDomColonia" placeholder="Colonia / C.P.">
-            </div>
+            <div class="campo"><label class="etq" for="arbDomMunicipio">Domicilio — Municipio</label>
+              <input type="text" id="arbDomMunicipio" placeholder="Tonatico"></div>
+            <div class="campo"><label class="etq" for="arbDomCalle">Calle y número</label>
+              <input type="text" id="arbDomCalle" placeholder="Calle / No."></div>
+            <div class="campo"><label class="etq" for="arbDomColonia">Colonia / C.P.</label>
+              <input type="text" id="arbDomColonia" placeholder="Colonia / C.P."></div>
           </div>
-
-          <div class="campo">
-            <label class="etq" for="arbCorreo">Correo electrónico</label>
-            <input type="email" id="arbCorreo" placeholder="correo@ejemplo.com">
-          </div>
-
+          <div class="campo"><label class="etq" for="arbCorreo">Correo electrónico</label>
+            <input type="email" id="arbCorreo" placeholder="correo@ejemplo.com" autocomplete="email"></div>
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="arbSolicitudTipo">Solicitud</label>
+            <div class="campo"><label class="etq" for="arbSolicitudTipo">Solicitud</label>
               <select id="arbSolicitudTipo">
                 <option value="Poda">Poda</option>
                 <option value="Derribo">Derribo</option>
                 <option value="Trasplante">Trasplante</option>
                 <option value="Sustitución">Sustitución</option>
-              </select>
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbTipoPropiedad">Tipo de propiedad</label>
+              </select></div>
+            <div class="campo"><label class="etq" for="arbTipoPropiedad">Tipo de propiedad</label>
               <select id="arbTipoPropiedad" onchange="evaluarPropiedadArbolado()">
                 <option value="Municipal">Municipal</option>
                 <option value="Privada">Privada</option>
                 <option value="Federal">Federal</option>
                 <option value="Estatal">Estatal</option>
                 <option value="Otra">Otra</option>
-              </select>
-            </div>
+              </select></div>
           </div>
-
           <div class="campo" id="bloqueArbPropOtra" style="display:none;">
             <label class="etq" for="arbPropOtraEspecifique">Especifique tipo de propiedad</label>
             <input type="text" id="arbPropOtraEspecifique" placeholder="Especifique">
           </div>
         </div>
 
-        <!-- 2. LOCALIZACIÓN Y UBICACIÓN -->
         <div class="seccion">
           <div class="seccion-titulo">2. Localización y ubicación del arbolado</div>
           <div class="fila-3">
-            <div class="campo">
-              <label class="etq" for="arbLocMunicipio">Municipio</label>
-              <input type="text" id="arbLocMunicipio" placeholder="Tonatico">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbLocCalleNum">Calle y número</label>
-              <input type="text" id="arbLocCalleNum" placeholder="Calle y número">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbLocColonia">Colonia o barrio</label>
-              <input type="text" id="arbLocColonia" placeholder="Colonia o barrio">
-            </div>
+            <div class="campo"><label class="etq" for="arbLocMunicipio">Municipio</label>
+              <input type="text" id="arbLocMunicipio" placeholder="Tonatico"></div>
+            <div class="campo"><label class="etq" for="arbLocCalleNum">Calle y número</label>
+              <input type="text" id="arbLocCalleNum" placeholder="Calle y número"></div>
+            <div class="campo"><label class="etq" for="arbLocColonia">Colonia o barrio</label>
+              <input type="text" id="arbLocColonia" placeholder="Colonia o barrio"></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="arbEntreCalle">Entre calle</label>
-              <input type="text" id="arbEntreCalle" placeholder="Entre calle">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbYCalle">Y calle</label>
-              <input type="text" id="arbYCalle" placeholder="Y calle">
-            </div>
+            <div class="campo"><label class="etq" for="arbEntreCalle">Entre calle</label>
+              <input type="text" id="arbEntreCalle" placeholder="Entre calle"></div>
+            <div class="campo"><label class="etq" for="arbYCalle">Y calle</label>
+              <input type="text" id="arbYCalle" placeholder="Y calle"></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="arbReferencia">Referencia de ubicación</label>
-              <input type="text" id="arbReferencia" placeholder="Referencias del sitio">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbObservacionesSitio">Observaciones del sitio</label>
-              <input type="text" id="arbObservacionesSitio" placeholder="Observaciones generales">
-            </div>
+            <div class="campo"><label class="etq" for="arbReferencia">Referencia de ubicación</label>
+              <input type="text" id="arbReferencia" placeholder="Referencias del sitio"></div>
+            <div class="campo"><label class="etq" for="arbObservacionesSitio">Observaciones del sitio</label>
+              <input type="text" id="arbObservacionesSitio" placeholder="Observaciones generales"></div>
           </div>
         </div>
 
-        <!-- 3A. CAMPOS ESPECÍFICOS: FORMATO INDIVIDUAL -->
         <div id="bloqueFormatoIndividual" class="seccion">
           <div class="seccion-titulo">3. Formato Individual — Características, interferencias, fitosanidad y manejo</div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="indLugarSitio">Localización / Sitio</label>
+            <div class="campo"><label class="etq" for="indLugarSitio">Localización / Sitio</label>
               <select id="indLugarSitio">
                 <option value="Banqueta">Banqueta</option>
                 <option value="Camellón">Camellón</option>
@@ -2279,35 +2629,23 @@
                 <option value="Propiedad privada">Propiedad privada</option>
                 <option value="Obra civil">Obra civil</option>
                 <option value="Otro">Otro</option>
-              </select>
-            </div>
-            <div class="campo">
-              <label class="etq" for="indEspecificacionLugar">Especificación del lugar / vía</label>
-              <input type="text" id="indEspecificacionLugar" placeholder="Tránsito vehicular/peatonal, av. primaria/secundaria, acceso...">
-            </div>
+              </select></div>
+            <div class="campo"><label class="etq" for="indEspecificacionLugar">Especificación del lugar / vía</label>
+              <input type="text" id="indEspecificacionLugar" placeholder="Tránsito vehicular/peatonal, av. primaria/secundaria, acceso..."></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="indNombreCientifico">Nombre científico</label>
-              <input type="text" id="indNombreCientifico" placeholder="Ej. Enterolobium cyclocarpum">
-            </div>
-            <div class="campo">
-              <label class="etq" for="indNombreComun">Nombre común</label>
-              <input type="text" id="indNombreComun" placeholder="Ej. Guamúchil, fresno, trueno...">
-            </div>
+            <div class="campo"><label class="etq" for="indNombreCientifico">Nombre científico</label>
+              <input type="text" id="indNombreCientifico" placeholder="Ej. Enterolobium cyclocarpum"></div>
+            <div class="campo"><label class="etq" for="indNombreComun">Nombre común</label>
+              <input type="text" id="indNombreComun" placeholder="Ej. Guamúchil, fresno, trueno..."></div>
           </div>
-
           <div class="fila-3">
-            <div class="campo">
-              <label class="etq" for="indFollajeTipo">Tipo de follaje</label>
+            <div class="campo"><label class="etq" for="indFollajeTipo">Tipo de follaje</label>
               <select id="indFollajeTipo">
                 <option value="Caducifolio">Caducifolio</option>
                 <option value="Perennifolio">Perennifolio</option>
-              </select>
-            </div>
-            <div class="campo">
-              <label class="etq" for="indCondicionGeneral">Condición general del árbol</label>
+              </select></div>
+            <div class="campo"><label class="etq" for="indCondicionGeneral">Condición general del árbol</label>
               <select id="indCondicionGeneral">
                 <option value="Vivo">Vivo</option>
                 <option value="Muerto">Muerto</option>
@@ -2316,45 +2654,29 @@
                 <option value="Bueno">Bueno</option>
                 <option value="Declinante incipiente">Declinante incipiente</option>
                 <option value="Declinante severo">Declinante severo</option>
-              </select>
-            </div>
-            <div class="campo">
-              <label class="etq" for="indExpectativaVida">Expectativa de vida</label>
+              </select></div>
+            <div class="campo"><label class="etq" for="indExpectativaVida">Expectativa de vida</label>
               <select id="indExpectativaVida">
                 <option value="5 años">5 años</option>
                 <option value="6 a 20 años">6 a 20 años</option>
                 <option value="21 a 40 años">21 a 40 años</option>
                 <option value="Más de 40 años">Más de 40 años</option>
-              </select>
-            </div>
+              </select></div>
           </div>
-
           <div class="fila-3">
-            <div class="campo">
-              <label class="etq" for="indAlturaTotal">Altura total</label>
-              <input type="text" id="indAlturaTotal" placeholder="Ej. 12 m">
-            </div>
-            <div class="campo">
-              <label class="etq" for="indAnchoCopa">Ancho / Cargo de la copa</label>
-              <input type="text" id="indAnchoCopa" placeholder="Ej. 8 m">
-            </div>
-            <div class="campo">
-              <label class="etq" for="indDiametroTronco">Diámetro tronco (a 1.30 m de raíz)</label>
-              <input type="text" id="indDiametroTronco" placeholder="Ej. 0.45 m">
-            </div>
+            <div class="campo"><label class="etq" for="indAlturaTotal">Altura total</label>
+              <input type="text" id="indAlturaTotal" placeholder="Ej. 12 m"></div>
+            <div class="campo"><label class="etq" for="indAnchoCopa">Ancho / Cargo de la copa</label>
+              <input type="text" id="indAnchoCopa" placeholder="Ej. 8 m"></div>
+            <div class="campo"><label class="etq" for="indDiametroTronco">Diámetro tronco (a 1.30 m de raíz)</label>
+              <input type="text" id="indDiametroTronco" placeholder="Ej. 0.45 m"></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="indDistanciaFollaje">Distancia del suelo al follaje</label>
-              <input type="text" id="indDistanciaFollaje" placeholder="Ej. 2.5 m">
-            </div>
-            <div class="campo">
-              <label class="etq" for="indEstructuraArbol">Estructura del árbol</label>
-              <input type="text" id="indEstructuraArbol" placeholder="Muy buena, buena, susceptible de mejora, irrecuperable, inclinación...">
-            </div>
+            <div class="campo"><label class="etq" for="indDistanciaFollaje">Distancia del suelo al follaje</label>
+              <input type="text" id="indDistanciaFollaje" placeholder="Ej. 2.5 m"></div>
+            <div class="campo"><label class="etq" for="indEstructuraArbol">Estructura del árbol</label>
+              <input type="text" id="indEstructuraArbol" placeholder="Muy buena, buena, susceptible de mejora, irrecuperable, inclinación..."></div>
           </div>
-
           <div class="campo">
             <label class="etq">Interferencias detectadas</label>
             <div class="checklist">
@@ -2365,101 +2687,63 @@
               <label class="req-item"><input type="checkbox" id="intSenales"><div><strong>Señales de tránsito / cámaras / registros / obra / barda</strong></div></label>
             </div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="indProblemasBioticos">Estado fitosanitario — Problemas bióticos (plagas / enfermedades)</label>
-              <input type="text" id="indProblemasBioticos" placeholder="Hojas, ramas, tronco, raíces, plagas o enfermedades">
-            </div>
-            <div class="campo">
-              <label class="etq" for="indProblemasAbioticos">Problemas abióticos</label>
-              <input type="text" id="indProblemasAbioticos" placeholder="Marchitez, granizo, helada, contaminación, clorosis, ramas muertas/desprendidas, vandalismo...">
-            </div>
+            <div class="campo"><label class="etq" for="indProblemasBioticos">Estado fitosanitario — Problemas bióticos (plagas / enfermedades)</label>
+              <input type="text" id="indProblemasBioticos" placeholder="Hojas, ramas, tronco, raíces, plagas o enfermedades"></div>
+            <div class="campo"><label class="etq" for="indProblemasAbioticos">Problemas abióticos</label>
+              <input type="text" id="indProblemasAbioticos" placeholder="Marchitez, granizo, helada, contaminación, clorosis, ramas muertas/desprendidas, vandalismo..."></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="indValoracionEntorno">Valoración del árbol (presencia de otros árboles / otros valores)</label>
-              <input type="text" id="indValoracionEntorno" placeholder="Hectáreas, 100 m lineales, estético, científico, histórico, sociocultural">
-            </div>
-            <div class="campo">
-              <label class="etq" for="indManejoConclusion">Manejo y conclusiones (alternativas / justificación derribo / poda)</label>
-              <input type="text" id="indManejoConclusion" placeholder="Trasplante, poda (limpieza, aclareo, elevación, reducción...), o justificación de derribo">
-            </div>
+            <div class="campo"><label class="etq" for="indValoracionEntorno">Valoración del árbol (presencia de otros árboles / otros valores)</label>
+              <input type="text" id="indValoracionEntorno" placeholder="Hectáreas, 100 m lineales, estético, científico, histórico, sociocultural"></div>
+            <div class="campo"><label class="etq" for="indManejoConclusion">Manejo y conclusiones (alternativas / justificación derribo / poda)</label>
+              <input type="text" id="indManejoConclusion" placeholder="Trasplante, poda (limpieza, aclareo, elevación, reducción...), o justificación de derribo"></div>
           </div>
         </div>
 
-        <!-- 3B. CAMPOS ESPECÍFICOS: FORMATO GRUPAL -->
         <div id="bloqueFormatoGrupal" class="seccion" style="display:none;">
           <div class="seccion-titulo">3. Formato Grupal — Inventario del grupo de arbolado y valoración</div>
-
           <div class="fila-3">
-            <div class="campo">
-              <label class="etq" for="grpNumArboles">Cantidad de árboles evaluados</label>
-              <input type="number" id="grpNumArboles" min="1" placeholder="Ej. 5 o hasta 15">
-            </div>
-            <div class="campo">
-              <label class="etq" for="grpEspecies">Nombre científico / común del grupo</label>
-              <input type="text" id="grpEspecies" placeholder="Especies registradas en el grupo">
-            </div>
-            <div class="campo">
-              <label class="etq" for="grpCondicionGeneral">Condición general (Vivo / Muerto / Enfermo)</label>
-              <input type="text" id="grpCondicionGeneral" placeholder="Ej. Vivo / Enfermo / Declinante">
-            </div>
+            <div class="campo"><label class="etq" for="grpNumArboles">Cantidad de árboles evaluados</label>
+              <input type="number" id="grpNumArboles" min="1" placeholder="Ej. 5 o hasta 15"></div>
+            <div class="campo"><label class="etq" for="grpEspecies">Nombre científico / común del grupo</label>
+              <input type="text" id="grpEspecies" placeholder="Especies registradas en el grupo"></div>
+            <div class="campo"><label class="etq" for="grpCondicionGeneral">Condición general (Vivo / Muerto / Enfermo)</label>
+              <input type="text" id="grpCondicionGeneral" placeholder="Ej. Vivo / Enfermo / Declinante"></div>
           </div>
-
           <div class="fila-3">
-            <div class="campo">
-              <label class="etq" for="grpFollaje">Follaje (Caducifolio / Perennifolio)</label>
-              <input type="text" id="grpFollaje" placeholder="Caducifolio / Perennifolio">
-            </div>
-            <div class="campo">
-              <label class="etq" for="grpDimensiones">Altura / Ancho y largo de copa / Distancia al follaje</label>
-              <input type="text" id="grpDimensiones" placeholder="Medidas promedio o por árbol">
-            </div>
-            <div class="campo">
-              <label class="etq" for="grpEstructura">Estructura del árbol</label>
+            <div class="campo"><label class="etq" for="grpFollaje">Follaje (Caducifolio / Perennifolio)</label>
+              <input type="text" id="grpFollaje" placeholder="Caducifolio / Perennifolio"></div>
+            <div class="campo"><label class="etq" for="grpDimensiones">Altura / Ancho y largo de copa / Distancia al follaje</label>
+              <input type="text" id="grpDimensiones" placeholder="Medidas promedio o por árbol"></div>
+            <div class="campo"><label class="etq" for="grpEstructura">Estructura del árbol</label>
               <select id="grpEstructura">
                 <option value="Buena">Buena</option>
                 <option value="Muy bueno">Muy bueno</option>
                 <option value="Susceptible de mejora">Susceptible de mejora</option>
                 <option value="Irrecuperable">Irrecuperable</option>
-              </select>
-            </div>
+              </select></div>
           </div>
-
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="grpJustificacionDerribo">Justificación para el derribo (si aplica)</label>
-              <input type="text" id="grpJustificacionDerribo" placeholder="Muerte en pie, anclaje insuficiente de raíces, copa fuera de balance, otra">
-            </div>
-            <div class="campo">
-              <label class="etq" for="grpValoracion">Valoración del árbol (expectativa de vida, masa arbórea, otros valores)</label>
-              <input type="text" id="grpValoracion" placeholder="Expectativa de vida, hectáreas / 100 m lineales, estético, histórico, sociocultural">
-            </div>
+            <div class="campo"><label class="etq" for="grpJustificacionDerribo">Justificación para el derribo (si aplica)</label>
+              <input type="text" id="grpJustificacionDerribo" placeholder="Muerte en pie, anclaje insuficiente de raíces, copa fuera de balance, otra"></div>
+            <div class="campo"><label class="etq" for="grpValoracion">Valoración del árbol (expectativa de vida, masa arbórea, otros valores)</label>
+              <input type="text" id="grpValoracion" placeholder="Expectativa de vida, hectáreas / 100 m lineales, estético, histórico, sociocultural"></div>
           </div>
         </div>
 
-        <!-- 4. DICTAMINADOR Y REGISTRO -->
         <div class="seccion">
           <div class="seccion-titulo">4. Dictaminador, registro y vigencia</div>
           <div class="fila-2">
-            <div class="campo">
-              <label class="etq" for="arbDictaminador">Nombre y firma del Dictaminador</label>
-              <input type="text" id="arbDictaminador" placeholder="Nombre del dictaminador">
-            </div>
-            <div class="campo">
-              <label class="etq" for="arbRegistroVigencia">Número de registro y vigencia</label>
-              <input type="text" id="arbRegistroVigencia" placeholder="No. de registro / vigencia">
-            </div>
+            <div class="campo"><label class="etq" for="arbDictaminador">Nombre y firma del Dictaminador</label>
+              <input type="text" id="arbDictaminador" placeholder="Nombre del dictaminador"></div>
+            <div class="campo"><label class="etq" for="arbRegistroVigencia">Número de registro y vigencia</label>
+              <input type="text" id="arbRegistroVigencia" placeholder="No. de registro / vigencia"></div>
           </div>
-          <div class="campo" style="margin-bottom:0;">
-            <label class="etq" for="arbSello">Sello / Notas finales</label>
-            <input type="text" id="arbSello" placeholder="Sello de unidad / observaciones finales">
-          </div>
+          <div class="campo" style="margin-bottom:0;"><label class="etq" for="arbSello">Sello / Notas finales</label>
+            <input type="text" id="arbSello" placeholder="Sello de unidad / observaciones finales"></div>
         </div>
 
-        <!-- 5. CARGA DE FORMATOS Y EVIDENCIAS A GOOGLE DRIVE -->
         <div class="seccion">
           <div class="seccion-titulo">5. Carga de formatos y evidencias a Google Drive</div>
           <div class="drive-box">
@@ -2473,7 +2757,6 @@
                 <button type="button" id="btnSubirArbFormato" class="btn-subir-drive" onclick="subirArchivoGoogleDrive('fileArbFormato', 'btnSubirArbFormato', 'linkArbFormato')" disabled>Subir a Drive</button>
                 <div id="linkArbFormato" class="drive-link-resultado"></div>
               </div>
-
               <div class="adjunto-card">
                 <h4>Fotografías de evidencia</h4>
                 <small>Árbol, copa, raíz, tronco, entorno o interferencias</small>
@@ -2505,7 +2788,7 @@
       </form>
     </div>
 
-    <!-- VISTA DE SECCIÓN EN CONSTRUCCIÓN -->
+    <!-- SECCIÓN EN CONSTRUCCIÓN -->
     <div id="vistaSeccionEnConstruccion" class="cuerpo" style="display:none;">
       <div class="caja-en-construccion">
         <div class="letrero-obra">Sección en Construcción 🏗️</div>
@@ -2519,8 +2802,7 @@
       </div>
     </div>
 
-
-    <!-- ACCESO EQUIPO ADMINISTRATIVO CMPC-GIRyBT (v2.0) -->
+    <!-- LOGIN -->
     <div id="loginOverlay" class="login-overlay oculta" role="dialog" aria-modal="true" aria-labelledby="tituloLoginV2">
       <div class="login-card">
         <div class="login-head" style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
@@ -2531,10 +2813,10 @@
           </div>
           <button type="button" onclick="volverAlHubPortales()" class="btn-cerrar-modal" aria-label="Volver a portales">←</button>
         </div>
-        <form id="formLoginAdmin" class="login-body" onsubmit="event.preventDefault(); iniciarSesionAdmin();">
+        <form id="formLoginAdmin" class="login-body" autocomplete="off" onsubmit="event.preventDefault(); iniciarSesionAdmin();">
           <div class="campo">
             <label class="etq" for="loginUsuarioSelect">Integrante del equipo administrativo</label>
-            <select id="loginUsuarioSelect" required>
+            <select id="loginUsuarioSelect" required autocomplete="username">
               <option value="">— Selecciona tu nombre y cargo —</option>
               <option value="edgar.zavala">Edgar Eduardo Zavala Celis — Coordinador Municipal</option>
               <option value="moises.medellin">Moisés Valentín Gómez Medellín — Verificador de Arbolado Urbano</option>
@@ -2547,9 +2829,9 @@
           </div>
           <div class="campo">
             <label class="etq" for="loginClaveInput">Contraseña</label>
-            <input type="password" id="loginClaveInput" placeholder="Ingresa tu contraseña" required>
+            <input type="password" id="loginClaveInput" placeholder="Ingresa tu contraseña" required autocomplete="current-password">
           </div>
-          <div id="loginErrorMsg" class="alerta-requisito" style="margin-bottom: 12px;"></div>
+          <div id="loginErrorMsg" class="alerta-requisito" role="alert" aria-live="polite" style="margin-bottom: 12px;"></div>
           <button type="submit" class="btn-primario" style="width:100%;">Ingresar al Sistema Interno</button>
           <p style="margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45;">
             Usa la clave asignada a tu cuenta administrativa.
@@ -2558,8 +2840,7 @@
       </div>
     </div>
 
-
-    <!-- MODAL DE CONFIRMACIÓN DE CAMBIO AL PORTAL CECOM -->
+    <!-- MODAL DE CAMBIO AL PORTAL CECOM (completado) -->
     <div id="modalCambioCecom" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalCecom">
       <div class="modal-caja" style="border-color: #2563eb;">
         <div class="modal-encabezado" style="background: linear-gradient(135deg, #1e3a8a, #0f172a); border-bottom: 2px solid #38bdf8;">
@@ -2570,27 +2851,48 @@
           <p style="font-size: 13.5px; margin-top: 0;">
             <strong>Estás saliendo del Portal de Trámites y Servicios Administrativos</strong> para ingresar al <strong>Portal CECOM</strong> destinado al <strong>área administrativa operativa</strong>.
           </p>
-          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 12.5px; color: #1e3a8a;">
-            <strong>¿Qué se gestiona en el Portal CECOM?</strong>
-            <ul style="margin: 6px 0 0; padding-left: 18px; color: var(--texto);">
-              <li>Cambio de turno (entrega de unidades, instalaciones y consignas pendientes).</li>
-              <li>Bitácora de servicios programados.</li>
-              <li>Centro de Comando (radio operador y captura de Partes de Novedades de Prehospitalaria, Rescate y Bomberos).</li>
-            </ul>
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 10px; padding: 12px 14px; margin: 12px 0;">
+            <p style="margin: 0; font-size: 12.5px; color: #1e3a8a; line-height: 1.5;">
+              <strong>Importante:</strong> el Portal CECOM contiene información operativa (turnos, consignas, partes de novedades). Asegúrate de haber guardado tu trabajo en curso antes de continuar.
+            </p>
           </div>
-          <p style="margin-bottom: 0; font-size: 12px; color: var(--muted);">
-            El Portal CECOM se abrirá en una nueva pestaña para que no pierdas lo que tengas abierto aquí.
+          <ul>
+            <li>Cambio de turno y consignas activas.</li>
+            <li>Servicios programados y radio operador.</li>
+            <li>Partes de Novedades del día.</li>
+          </ul>
+          <p style="margin: 0; font-size: 12.5px; color: var(--muted);">
+            El sistema abrirá el portal en una nueva pestaña para que puedas regresar a este panel cuando lo necesites.
           </p>
         </div>
         <div class="modal-pie">
-          <button type="button" class="btn-limpiar" style="padding: 9px 14px; font-size: 12.5px;" onclick="cerrarAvisoCambioCecom()">Permanecer aquí</button>
-          <a href="https://pcgirybtonatico.github.io/sistema-interno-cecom/" target="_blank" rel="noopener noreferrer" onclick="cerrarAvisoCambioCecom()" class="btn-primario" style="flex:0; min-width:auto; text-decoration:none; background:#2563eb; padding: 9px 16px; font-size: 12.5px; display:inline-flex; align-items:center; gap:6px;">
-            Continuar al Portal CECOM →
-          </a>
+          <button type="button" class="btn-limpiar" onclick="cerrarAvisoCambioCecom()">Cancelar</button>
+          <button type="button" class="btn-secundario" onclick="confirmarCambioCecom()" style="background: #2563eb;">Continuar al Portal CECOM →</button>
         </div>
       </div>
     </div>
 
+
+    <!-- MODAL DINÁMICO DE AVISO DE DESTINO DE PORTAL -->
+    <div id="modalDestinoPortal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloDestinoPortal">
+      <div class="modal-caja" style="border-color:#1e3a8a;">
+        <div class="modal-encabezado" style="background:linear-gradient(135deg, #0f172a, #1e3a8a);">
+          <h2 id="tituloDestinoPortal">Aviso de destino de portal</h2>
+          <button type="button" class="btn-cerrar-modal" onclick="cerrarModalDestinoPortal()" aria-label="Cerrar ventana">✕</button>
+        </div>
+        <div class="modal-cuerpo">
+          <p id="mensajeDestinoPortal" style="font-size:13.5px; margin-top:0;"></p>
+          <div id="detalleDestinoPortal" style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:12px 14px; margin:12px 0; font-size:12.5px; color:var(--texto);"></div>
+          <p id="notaDestinoPortal" style="margin-bottom:0; font-size:12px; color:var(--muted);"></p>
+        </div>
+        <div class="modal-pie">
+          <button type="button" class="btn-limpiar" onclick="cerrarModalDestinoPortal()">Cancelar</button>
+          <button type="button" id="btnConfirmarDestinoPortal" class="btn-primario" style="flex:0; min-width:auto; padding:10px 18px; font-size:13px;">
+            Continuar →
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- VENTANA EMERGENTE: CIRCULAR No. 011 — SEGUNDO PERIODO VACACIONAL 2026 -->
     <div id="modalCircular011" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloCircular011">
@@ -2615,180 +2917,23 @@
           </div>
         </div>
         <div class="modal-pie">
-          <button type="button" class="btn-primario" style="flex:0; min-width:auto; padding:9px 18px; font-size:12.5px;" onclick="cerrarCircular011()">Entendido</button>
+          <button type="button" class="btn-primario" style="flex:0; min-width:auto; padding:10px 18px; font-size:13px;" onclick="cerrarCircular011()">Entendido</button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL DE PRÓXIMAS ACTUALIZACIONES / BITÁCORA v2.0 -->
-    
-    <!-- MODAL DINÁMICO DE AVISO DE DESTINO DE PORTAL -->
-    <div id="modalDestinoPortal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloDestinoPortal">
-      <div class="modal-caja" style="border-color:#1e3a8a;">
-        <div class="modal-encabezado" style="background:linear-gradient(135deg, #0f172a, #1e3a8a);">
-          <h2 id="tituloDestinoPortal">Aviso de destino de portal</h2>
-          <button type="button" class="btn-cerrar-modal" onclick="cerrarModalDestinoPortal()" aria-label="Cerrar ventana">✕</button>
-        </div>
-        <div class="modal-cuerpo">
-          <p id="mensajeDestinoPortal" style="font-size:13.5px; margin-top:0;"></p>
-          <div id="detalleDestinoPortal" style="background:#f8fafc; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:12px 14px; margin:12px 0; font-size:12.5px; color:var(--texto);"></div>
-          <p id="notaDestinoPortal" style="margin-bottom:0; font-size:12px; color:var(--muted);"></p>
-        </div>
-        <div class="modal-pie">
-          <button type="button" class="btn-limpiar" style="padding:9px 14px; font-size:12.5px;" onclick="cerrarModalDestinoPortal()">Cancelar</button>
-          <button type="button" id="btnConfirmarDestinoPortal" class="btn-primario" style="flex:0; min-width:auto; padding:9px 16px; font-size:12.5px;">
-            Continuar →
-          </button>
-        </div>
-      </div>
-    </div>
+  </div><!-- /contenedor -->
 
-    <div id="modalActualizaciones" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloModalAct">
-      <div class="modal-caja">
-        <div class="modal-encabezado">
-          <h2 id="tituloModalAct">🔔 Bitácora de Avances — PCGIRyB Tonatico (v2.1)</h2>
-          <button type="button" class="btn-cerrar-modal" onclick="cerrarModalActualizaciones()" aria-label="Cerrar ventana">✕</button>
-        </div>
-        <div class="modal-cuerpo">
-          <p><strong>Resumen de mejoras implementadas en el Sistema Interno:</strong></p>
-          <ul style="margin: 8px 0 12px; padding-left: 20px;">
-            <li style="margin-bottom: 6px;"><strong>Organización por expediente:</strong> Carga de archivos en carpetas ordenadas por módulo y folio/expediente (01 a 07), separando documentos y evidencias.</li>
-            <li style="margin-bottom: 6px;"><strong>Registro de actividad:</strong> Bitácora automática con usuario, módulo, fecha y hora local, folio y enlace de respaldo.</li>
-            <li style="margin-bottom: 6px;"><strong>Portada unificada con avisos:</strong> Acceso a Trámites y Servicios Administrativos, Portal CECOM y Portal de Asistencias, informando siempre el portal de destino.</li>
-            <li style="margin-bottom: 6px;"><strong>Servicios y recursos disponibles:</strong> Enlaces activos a UIPPE, Consejos Municipales, correo institucional, Sistema de Foliado y descarga de la APK.</li>
-            <li style="margin-bottom: 6px;"><strong>Avisos operativos:</strong> Encabezado simplificado y aviso de la Circular No. 011 sobre el Segundo Periodo Vacacional 2026.</li>
-          </ul>
-          <p style="margin: 0 0 8px; font-size: 12.5px; color: var(--texto);">
-            <strong>Estado del sistema:</strong> Credenciales individuales configuradas para todo el equipo autorizado.
-          </p>
-          <p style="margin-bottom:0; color: var(--muted); font-size: 12px;">
-            Acceso al Sistema de Foliado: <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" style="color: var(--azul); font-weight: 700;">Sistema de Foliado CMPC-GIRyBT</a>.
-          </p>
-        </div>
-        <div class="modal-pie">
-          <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/" target="_blank" rel="noopener noreferrer" class="btn-secundario" style="text-decoration:none; padding: 9px 14px; font-size: 12.5px;">Ir al Sistema de Foliado</a>
-          <button type="button" class="btn-primario" style="flex:0; min-width:auto; padding: 9px 16px; font-size: 12.5px;" onclick="cerrarModalActualizaciones()">Entendido</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-
-    
-    let destinoPortalPendiente = null;
-
-    function solicitarAccesoPortal(portalKey) {
-      const modal = document.getElementById("modalDestinoPortal");
-      const tituloEl = document.getElementById("tituloDestinoPortal");
-      const msgEl = document.getElementById("mensajeDestinoPortal");
-      const detEl = document.getElementById("detalleDestinoPortal");
-      const notaEl = document.getElementById("notaDestinoPortal");
-      const btnConf = document.getElementById("btnConfirmarDestinoPortal");
-
-      destinoPortalPendiente = portalKey;
-
-      if (portalKey === "tramites") {
-        tituloEl.textContent = "📋 Vas al Portal de Trámites y Servicios Administrativos";
-        msgEl.innerHTML = "Vas a entrar al <strong>Portal de Trámites y Servicios Administrativos</strong> de la Coordinación (espacio interno administrativo).";
-        detEl.innerHTML = "<strong>¿Qué encontrarás aquí?</strong><br>• Módulos de trámites 01 a 07 con carpetas en Drive y bitácora.<br>• Accesos a UIPPE, Consejos Municipales, Sistema de Foliado y correo institucional.<br>• Requiere iniciar sesión con tu cuenta asignada.";
-        notaEl.textContent = "Se abrirá la pantalla de inicio de sesión del Portal de Trámites y Servicios Administrativos.";
-        btnConf.style.background = "var(--naranja)";
-        btnConf.textContent = "Ir a Trámites y Servicios →";
-      } else if (portalKey === "cecom") {
-        tituloEl.textContent = "📡 Vas al Portal CECOM (Área Operativa)";
-        msgEl.innerHTML = "Vas a dejar este espacio y entrar al <strong>Portal CECOM</strong> destinado al <strong>área administrativa operativa</strong>.";
-        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal CECOM?</strong><br>• Cambio de turno, entrega de unidades y consignas pendientes.<br>• Bitácora de servicios programados.<br>• Centro de Comando, radio operador y captura de Partes de Novedades.";
-        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/sistema-interno-cecom/ en una nueva pestaña.";
-        btnConf.style.background = "var(--azul)";
-        btnConf.textContent = "Ir al Portal CECOM →";
-      } else if (portalKey === "asistencias") {
-        tituloEl.textContent = "🕒 Vas al Portal de Asistencias";
-        msgEl.innerHTML = "Vas a entrar al <strong>Portal de Asistencias</strong> para el registro de entrada, salida y control de turno.";
-        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal de Asistencias?</strong><br>• Registro de asistencia del personal operativo y administrativo.<br>• Control de turno y consulta de registros.";
-        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/asistencias-V2.0/ en una nueva pestaña.";
-        btnConf.style.background = "var(--verde)";
-        btnConf.textContent = "Ir al Portal de Asistencias →";
-      } else if (portalKey === "ciudadano") {
-        tituloEl.textContent = "🌐 Vas al Portal Ciudadano";
-        msgEl.innerHTML = "Vas a dejar este espacio interno para entrar al <strong>Portal Ciudadano</strong> de Protección Civil, GIR y Bomberos de Tonatico.";
-        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal Ciudadano?</strong><br>• Información pública, programas preventivos, reglamentos y avisos ciudadanos.<br>• Canales de contacto y atención ciudadana.";
-        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/pctonatico/ en una nueva pestaña.";
-        btnConf.style.background = "#0f172a";
-        btnConf.textContent = "Ir al Portal Ciudadano →";
-      }
-
-      if (modal) modal.classList.add("abierta");
-    }
-
-    function cerrarModalDestinoPortal() {
-      const modal = document.getElementById("modalDestinoPortal");
-      if (modal) modal.classList.remove("abierta");
-      destinoPortalPendiente = null;
-    }
-
-    function volverAlHubPortales() {
-      document.getElementById("loginOverlay")?.classList.add("oculta");
-      const hub = document.getElementById("vistaHubPortales");
-      if (hub) hub.style.display = "block";
-      document.getElementById("vistaMenu").style.display = "none";
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      const btnConf = document.getElementById("btnConfirmarDestinoPortal");
-      if (btnConf) {
-        btnConf.addEventListener("click", function () {
-          const elegido = destinoPortalPendiente;
-          cerrarModalDestinoPortal();
-          if (elegido === "tramites") {
-            document.getElementById("vistaHubPortales").style.display = "none";
-            if (sesionActivaV2) {
-              document.getElementById("vistaMenu").style.display = "block";
-              aplicarPermisosRolEnUI();
-            } else {
-              document.getElementById("loginOverlay").classList.remove("oculta");
-            }
-          } else if (elegido === "cecom") {
-            window.open("https://pcgirybtonatico.github.io/sistema-interno-cecom/", "_blank", "noopener,noreferrer");
-          } else if (elegido === "asistencias") {
-            window.open("https://pcgirybtonatico.github.io/asistencias-V2.0/", "_blank", "noopener,noreferrer");
-          } else if (elegido === "ciudadano") {
-            window.open("https://pcgirybtonatico.github.io/pctonatico/", "_blank", "noopener,noreferrer");
-          }
-        });
-      }
-    });
-
-
-    function abrirAvisoCambioCecom() {
-      const modal = document.getElementById('modalCambioCecom');
-      if (modal) modal.classList.add('abierta');
-    }
-
-    function cerrarAvisoCambioCecom() {
-      const modal = document.getElementById('modalCambioCecom');
-      if (modal) modal.classList.remove('abierta');
-    }
-
-    function abrirModalActualizaciones() {
-      const modal = document.getElementById('modalActualizaciones');
-      if (modal) modal.classList.add('abierta');
-    }
-
-    function cerrarModalActualizaciones() {
-      const modal = document.getElementById('modalActualizaciones');
-      if (modal) modal.classList.remove('abierta');
-      try { sessionStorage.setItem('pcgiryb_v20_cecom_activo', '1'); } catch (e) {}
-    }
-
-    window.addEventListener('DOMContentLoaded', function () {
-      try {
-        // Bitácora accesible desde el botón superior para no tapar la portada de portales
-      } catch (e) {
-        abrirModalActualizaciones();
-      }
-    });
-  </script>
+  <!-- ============================================================
+       SCRIPT
+       ============================================================
+       ⚠️ IMPORTANTE:
+       1) Pega AQUÍ el contenido de tu <script> original (no lo tengo).
+       2) Estas utilidades están listas para usar y no chocan con tus
+          funciones existentes.
+       3) Si tu JS define `abrirModalActualizaciones` o
+          `confirmarCambioCecom`, puedes borrar los stubs de abajo.
+       ============================================================ -->
   <script>
     // =========================================================================
     // ⚠️ AQUÍ DEBES PEGAR LA URL DE TU APLICACIÓN WEB DE APPS SCRIPT
@@ -4400,25 +4545,150 @@
     }
 
 
+
+
+    let destinoPortalPendiente = null;
+
+    function solicitarAccesoPortal(portalKey) {
+      const modal = document.getElementById("modalDestinoPortal");
+      const tituloEl = document.getElementById("tituloDestinoPortal");
+      const msgEl = document.getElementById("mensajeDestinoPortal");
+      const detEl = document.getElementById("detalleDestinoPortal");
+      const notaEl = document.getElementById("notaDestinoPortal");
+      const btnConf = document.getElementById("btnConfirmarDestinoPortal");
+
+      destinoPortalPendiente = portalKey;
+
+      if (portalKey === "tramites") {
+        tituloEl.textContent = "📋 Vas al Portal de Trámites y Servicios Administrativos";
+        msgEl.innerHTML = "Vas a entrar al <strong>Portal de Trámites y Servicios Administrativos</strong> de la Coordinación (espacio interno administrativo).";
+        detEl.innerHTML = "<strong>¿Qué encontrarás aquí?</strong><br>• Módulos de trámites 01 a 07 con carpetas en Drive y bitácora.<br>• Accesos a UIPPE, Consejos Municipales, Sistema de Foliado y correo institucional.<br>• Requiere iniciar sesión con tu cuenta asignada.";
+        notaEl.textContent = "Se abrirá la pantalla de inicio de sesión del Portal de Trámites y Servicios Administrativos.";
+        btnConf.style.background = "var(--naranja)";
+        btnConf.textContent = "Ir a Trámites y Servicios →";
+      } else if (portalKey === "cecom") {
+        tituloEl.textContent = "📡 Vas al Portal CECOM (Área Operativa)";
+        msgEl.innerHTML = "Vas a dejar este espacio y entrar al <strong>Portal CECOM</strong> destinado al <strong>área administrativa operativa</strong>.";
+        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal CECOM?</strong><br>• Cambio de turno, entrega de unidades y consignas pendientes.<br>• Bitácora de servicios programados.<br>• Centro de Comando, radio operador y captura de Partes de Novedades.";
+        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/sistema-interno-cecom/ en una nueva pestaña.";
+        btnConf.style.background = "var(--azul)";
+        btnConf.textContent = "Ir al Portal CECOM →";
+      } else if (portalKey === "asistencias") {
+        tituloEl.textContent = "🕒 Vas al Portal de Asistencias";
+        msgEl.innerHTML = "Vas a entrar al <strong>Portal de Asistencias</strong> para el registro de entrada, salida y control de turno.";
+        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal de Asistencias?</strong><br>• Registro de asistencia del personal operativo y administrativo.<br>• Control de turno y consulta de registros.";
+        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/asistencias-V2.0/ en una nueva pestaña.";
+        btnConf.style.background = "var(--verde)";
+        btnConf.textContent = "Ir al Portal de Asistencias →";
+      } else if (portalKey === "ciudadano") {
+        tituloEl.textContent = "🌐 Vas al Portal Ciudadano";
+        msgEl.innerHTML = "Vas a dejar este espacio interno para entrar al <strong>Portal Ciudadano</strong> de Protección Civil, GIR y Bomberos de Tonatico.";
+        detEl.innerHTML = "<strong>¿Qué encontrarás en el Portal Ciudadano?</strong><br>• Información pública, programas preventivos, reglamentos y avisos ciudadanos.<br>• Canales de contacto y atención ciudadana.";
+        notaEl.textContent = "Se abrirá https://pcgirybtonatico.github.io/pctonatico/ en una nueva pestaña.";
+        btnConf.style.background = "#0f172a";
+        btnConf.textContent = "Ir al Portal Ciudadano →";
+      }
+
+      if (modal) modal.classList.add("abierta");
+    }
+
+    function cerrarModalDestinoPortal() {
+      const modal = document.getElementById("modalDestinoPortal");
+      if (modal) modal.classList.remove("abierta");
+      destinoPortalPendiente = null;
+    }
+
+    function volverAlHubPortales() {
+      document.getElementById("loginOverlay")?.classList.add("oculta");
+      const hub = document.getElementById("vistaHubPortales");
+      if (hub) hub.style.display = "block";
+      document.getElementById("vistaMenu").style.display = "none";
+    }
+
     function abrirCircular011() {
-      const m = document.getElementById('modalCircular011');
-      if (m) m.classList.add('abierta');
+      const m = document.getElementById("modalCircular011");
+      if (m) m.classList.add("abierta");
     }
 
     function cerrarCircular011() {
-      const m = document.getElementById('modalCircular011');
-      if (m) m.classList.remove('abierta');
+      const m = document.getElementById("modalCircular011");
+      if (m) m.classList.remove("abierta");
     }
 
-    window.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener("DOMContentLoaded", function () {
+      const btnConf = document.getElementById("btnConfirmarDestinoPortal");
+      if (btnConf) {
+        btnConf.addEventListener("click", function () {
+          const elegido = destinoPortalPendiente;
+          cerrarModalDestinoPortal();
+          if (elegido === "tramites") {
+            document.getElementById("vistaHubPortales").style.display = "none";
+            if (sesionActivaV2) {
+              document.getElementById("vistaMenu").style.display = "block";
+              aplicarPermisosRolEnUI();
+            } else {
+              document.getElementById("loginOverlay").classList.remove("oculta");
+            }
+          } else if (elegido === "cecom") {
+            window.open("https://pcgirybtonatico.github.io/sistema-interno-cecom/", "_blank", "noopener,noreferrer");
+          } else if (elegido === "asistencias") {
+            window.open("https://pcgirybtonatico.github.io/asistencias-V2.0/", "_blank", "noopener,noreferrer");
+          } else if (elegido === "ciudadano") {
+            window.open("https://pcgirybtonatico.github.io/pctonatico/", "_blank", "noopener,noreferrer");
+          }
+        });
+      }
       setTimeout(function () {
         abrirCircular011();
       }, 150);
     });
 
-  </script>
+    /* ---------- Utilidades seguras ---------- */
+    function escaparHTML(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+      });
+    }
 
-  <script>
+    function validarArchivo(file, maxMB) {
+      maxMB = maxMB || 25;
+      if (file.size > maxMB * 1024 * 1024) {
+        alert('El archivo excede el límite de ' + maxMB + ' MB.');
+        return false;
+      }
+      return true;
+    }
+
+    function confirmarCambioCecom() {
+      cerrarAvisoCambioCecom();
+      window.open('https://pcgirybtonatico.github.io/sistema-interno-cecom/', '_blank', 'noopener,noreferrer');
+    }
+
+    function cerrarAvisoCambioCecom() {
+      var m = document.getElementById('modalCambioCecom');
+      if (m) m.classList.remove('abierta');
+    }
+
+    function abrirAvisoCambioCecom() {
+      var m = document.getElementById('modalCambioCecom');
+      if (m) m.classList.add('abierta');
+    }
+
+    function abrirModalActualizaciones() {
+      alert('Bitácora v3.0 — PCGIRyB Tonatico:\n• Rediseño visual completo, tokens de diseño y modo oscuro automático\n• Portada de portales con avisos de destino (Trámites, CECOM, Asistencias, Ciudadano)\n• Expedientes por módulo y folio en Google Drive + Bitacora_Expedientes\n• Credenciales individuales configuradas para todo el equipo administrativo');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        ['modalCambioCecom', 'modalDestinoPortal', 'modalCircular011'].forEach(function(id) {
+          var m = document.getElementById(id);
+          if (m && m.classList.contains('abierta')) {
+            m.classList.remove('abierta');
+          }
+        });
+      }
+    });
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("./sw.js").catch(function (err) {
