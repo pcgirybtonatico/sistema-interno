@@ -3,48 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ea580c">
+  <meta name="theme-color" content="#b91c1c">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./logo-proteccion-civil.png">
   <title>Sistema Interno — PCGIRyB Tonatico</title>
   <style>
     /* ============================================================
-       SISTEMA DE DISEÑO v2.1 — PCGIRyB Tonatico
+       SISTEMA DE DISEÑO v2.1 — PCGIRyB Tonatico — NAVIDEÑO
        ============================================================ */
     :root {
-      /* Marca */
-      --naranja: #ea580c;
-      --naranja-oscuro: #c2410c;
-      --naranja-suave: #fff7ed;
-      --naranja-tinte: #ffedd5;
-      --azul: #2563eb;
-      --azul-oscuro: #1e3a8a;
-      --azul-suave: #eff6ff;
-      --verde: #16a34a;
-      --verde-oscuro: #15803d;
+      /* Marca — paleta navideña */
+      --naranja: #b91c1c;
+      --naranja-oscuro: #991b1b;
+      --naranja-suave: #fef2f2;
+      --naranja-tinte: #fecaca;
+      --azul: #15803d;
+      --azul-oscuro: #14532d;
+      --azul-suave: #f0fdf4;
+      --verde: #15803d;
+      --verde-oscuro: #14532d;
       --verde-suave: #dcfce7;
-      --dorado: #eab308;
+      --dorado: #d4af37;
 
       /* Neutros */
-      --oscuro: #0f172a;
-      --texto: #1e293b;
-      --muted: #475569;
-      --muted-suave: #94a3b8;
-      --borde: #e2e8f0;
-      --borde-fuerte: #cbd5e1;
-      --fondo: #f8fafc;
-      --fondo-alt: #f1f5f9;
+      --oscuro: #0b2b1d;
+      --texto: #1c2b22;
+      --muted: #4b5f52;
+      --muted-suave: #93a89a;
+      --borde: #dfe8e0;
+      --borde-fuerte: #c2d3c6;
+      --fondo: #f6faf6;
+      --fondo-alt: #eef5ef;
       --tarjeta: #ffffff;
 
       /* Sombras */
-      --sombra-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --sombra-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --sombra:    0 2px 4px rgba(15, 23, 42, 0.05), 0 8px 20px rgba(15, 23, 42, 0.06);
-      --sombra-md: 0 4px 8px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 23, 42, 0.08);
-      --sombra-lg: 0 8px 16px rgba(15, 23, 42, 0.08), 0 24px 48px rgba(15, 23, 42, 0.10);
-      --sombra-naranja: 0 4px 14px rgba(234, 88, 12, 0.25);
-      --sombra-azul:    0 4px 14px rgba(37, 99, 235, 0.25);
+      --sombra-xs: 0 1px 2px rgba(11, 43, 29, 0.06);
+      --sombra-sm: 0 1px 3px rgba(11, 43, 29, 0.07), 0 1px 2px rgba(11, 43, 29, 0.05);
+      --sombra:    0 2px 4px rgba(11, 43, 29, 0.06), 0 8px 20px rgba(11, 43, 29, 0.07);
+      --sombra-md: 0 4px 8px rgba(11, 43, 29, 0.07), 0 12px 28px rgba(11, 43, 29, 0.09);
+      --sombra-lg: 0 8px 16px rgba(11, 43, 29, 0.09), 0 24px 48px rgba(11, 43, 29, 0.11);
+      --sombra-naranja: 0 4px 14px rgba(185, 28, 28, 0.25);
+      --sombra-azul:    0 4px 14px rgba(21, 128, 61, 0.25);
 
       /* Radios */
       --radio-sm: 8px;
@@ -90,7 +90,6 @@
       margin-top: 0;
     }
 
-    /* Skip link accesible */
     .skip-link {
       position: fixed;
       top: -100px;
@@ -123,14 +122,12 @@
       border: 1px solid var(--borde);
     }
 
-    /* ============================================================
-       ENCABEZADO
-       ============================================================ */
+    /* ENCABEZADO */
     .encabezado {
       background:
-        radial-gradient(ellipse 400px 200px at 15% -20%, rgba(234, 88, 12, 0.18), transparent 70%),
-        radial-gradient(ellipse 500px 240px at 90% 120%, rgba(37, 99, 235, 0.18), transparent 70%),
-        linear-gradient(180deg, #0f172a 0%, #111e35 100%);
+        radial-gradient(ellipse 400px 200px at 15% -20%, rgba(185, 28, 28, 0.30), transparent 70%),
+        radial-gradient(ellipse 500px 240px at 90% 120%, rgba(21, 128, 61, 0.34), transparent 70%),
+        linear-gradient(180deg, #0b2b1d 0%, #0e3524 100%);
       padding: 20px 24px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
@@ -148,7 +145,7 @@
       top: 0; left: 0; right: 0;
       height: 3px;
       background: linear-gradient(90deg,
-        var(--naranja) 0%, var(--dorado) 50%, var(--naranja) 100%);
+        #b91c1c 0%, #d4af37 30%, #f8fafc 50%, #d4af37 70%, #15803d 100%);
       background-size: 200% 100%;
       animation: barra-shimmer 6s linear infinite;
     }
@@ -171,11 +168,11 @@
       object-position: center;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #0f172a;
+      background: #0b2b1d;
       border: 2px solid rgba(255, 255, 255, 0.15);
       box-shadow:
-        0 0 0 4px rgba(234, 88, 12, 0.15),
-        0 4px 12px rgba(0, 0, 0, 0.4);
+        0 0 0 4px rgba(212, 175, 55, 0.28),
+        0 4px 12px rgba(0, 0, 0, 0.45);
       transition: transform var(--t-base) var(--ease);
     }
     .logo-tonatico-img:hover { transform: scale(1.05); }
@@ -227,11 +224,10 @@
       line-height: 1.4;
     }
 
-    /* Botones de la cabecera */
     .btn-foliador-header {
-      background: linear-gradient(135deg, #ea580c, #c2410c);
+      background: linear-gradient(135deg, #b91c1c, #991b1b);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.55);
       border-radius: 10px;
       padding: 9px 14px;
       font-size: 12.5px;
@@ -242,19 +238,19 @@
       gap: 6px;
       cursor: pointer;
       transition: transform var(--t-base) var(--ease), background var(--t-base), box-shadow var(--t-base);
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.35);
       white-space: nowrap;
     }
     .btn-foliador-header:hover {
       transform: translateY(-1px);
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.45);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.45);
     }
 
     .btn-novedades-header {
-      background: rgba(30, 58, 138, 0.85);
-      color: #e0f2fe;
-      border: 1px solid rgba(147, 197, 253, 0.35);
+      background: rgba(20, 83, 45, 0.90);
+      color: #dcfce7;
+      border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: 10px;
       padding: 9px 12px;
       font-size: 12px;
@@ -265,7 +261,7 @@
       white-space: nowrap;
     }
     .btn-novedades-header:hover {
-      background: #1d4ed8;
+      background: #15803d;
       color: #ffffff;
     }
 
@@ -280,9 +276,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #1e293b;
-      color: #fcd34d;
-      border: 1px solid rgba(252, 211, 77, 0.35);
+      background: #0f3d2a;
+      color: #f5d76e;
+      border: 1px solid rgba(212, 175, 55, 0.45);
       border-radius: var(--radio-full);
       padding: 5px 11px;
       font-size: 11.5px;
@@ -304,9 +300,7 @@
       color: #ffffff;
     }
 
-    /* ============================================================
-       BARRA DE NAVEGACIÓN
-       ============================================================ */
+    /* BARRA DE NAVEGACIÓN */
     .barra-nav {
       display: none;
       align-items: center;
@@ -339,9 +333,7 @@
       color: var(--muted);
     }
 
-    /* ============================================================
-       CUERPO Y CONTENEDORES
-       ============================================================ */
+    /* CUERPO Y CONTENEDORES */
     .cuerpo { padding: 24px; animation: fade-in-up 350ms var(--ease-out); }
 
     .menu-intro {
@@ -351,12 +343,10 @@
       line-height: 1.55;
     }
 
-    /* ============================================================
-       HUB DE PORTALES
-       ============================================================ */
+    /* HUB DE PORTALES */
     .hub-portada {
       padding: 26px 24px 30px;
-      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      background: linear-gradient(180deg, #f6faf6 0%, #ffffff 100%);
       animation: fade-in-up 350ms var(--ease-out);
     }
     .hub-encabezado {
@@ -411,22 +401,22 @@
       height: 4px;
       border-radius: var(--radio-lg) var(--radio-lg) 0 0;
     }
-    .hub-tarjeta--admin      { border-color: #fed7aa; }
-    .hub-tarjeta--admin::before      { background: linear-gradient(90deg, #ea580c, #f97316); }
-    .hub-tarjeta--cecom      { border-color: #bfdbfe; }
-    .hub-tarjeta--cecom::before      { background: linear-gradient(90deg, #1e3a8a, #3b82f6); }
-    .hub-tarjeta--asistencias { border-color: #bbf7d0; }
-    .hub-tarjeta--asistencias::before { background: linear-gradient(90deg, #15803d, #22c55e); }
-    .hub-tarjeta--ciudadano  { border-color: #cbd5e1; }
-    .hub-tarjeta--ciudadano::before  { background: linear-gradient(90deg, #0f172a, #334155); }
+    .hub-tarjeta--admin      { border-color: #fecaca; }
+    .hub-tarjeta--admin::before      { background: linear-gradient(90deg, #b91c1c, #dc2626); }
+    .hub-tarjeta--cecom      { border-color: #bbf7d0; }
+    .hub-tarjeta--cecom::before      { background: linear-gradient(90deg, #14532d, #22c55e); }
+    .hub-tarjeta--asistencias { border-color: #fde68a; }
+    .hub-tarjeta--asistencias::before { background: linear-gradient(90deg, #b8860b, #f0c75e); }
+    .hub-tarjeta--ciudadano  { border-color: #cfd8d0; }
+    .hub-tarjeta--ciudadano::before  { background: linear-gradient(90deg, #0b2b1d, #2f5f45); }
 
     .hub-tarjeta:hover {
       transform: translateY(-4px);
       box-shadow: var(--sombra-md);
     }
-    .hub-tarjeta--admin:hover       { box-shadow: var(--sombra-md), 0 0 0 3px rgba(234, 88, 12, 0.08); }
-    .hub-tarjeta--cecom:hover       { box-shadow: var(--sombra-md), 0 0 0 3px rgba(37, 99, 235, 0.08); }
-    .hub-tarjeta--asistencias:hover { box-shadow: var(--sombra-md), 0 0 0 3px rgba(22, 163, 74, 0.08); }
+    .hub-tarjeta--admin:hover       { box-shadow: var(--sombra-md), 0 0 0 3px rgba(185, 28, 28, 0.10); }
+    .hub-tarjeta--cecom:hover       { box-shadow: var(--sombra-md), 0 0 0 3px rgba(21, 128, 61, 0.10); }
+    .hub-tarjeta--asistencias:hover { box-shadow: var(--sombra-md), 0 0 0 3px rgba(212, 175, 55, 0.16); }
 
     .hub-badge {
       display: inline-flex;
@@ -491,9 +481,7 @@
       transform: translateX(4px);
     }
 
-    /* ============================================================
-       GRID DE TRÁMITES
-       ============================================================ */
+    /* GRID DE TRÁMITES */
     .grid-tramites {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -592,7 +580,6 @@
       line-height: 1.5;
     }
 
-    /* Grid institucional */
     .grid-institucional {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -606,7 +593,7 @@
     .inst-card {
       text-align: left;
       background: var(--fondo);
-      border: 1px solid #93c5fd;
+      border: 1px solid #86efac;
       border-left: 4px solid var(--azul-oscuro);
       border-radius: 12px;
       padding: 15px;
@@ -637,14 +624,12 @@
       letter-spacing: 0.3px;
     }
 
-    /* ============================================================
-       TARJETAS DE ACCESO DESTACADAS
-       ============================================================ */
+    /* TARJETAS DE ACCESO DESTACADAS */
     .tarjeta-foliador-acceso {
       margin-top: 16px;
       padding: 16px 18px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #0b2b1d 0%, #14532d 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -652,13 +637,13 @@
       gap: 14px;
       flex-wrap: wrap;
       border: 2px solid var(--naranja);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 6px 18px rgba(11, 43, 29, 0.22);
     }
     .tarjeta-foliador-acceso h3 {
       margin: 0 0 4px;
       font-size: 14.5px;
       font-weight: 700;
-      color: #fcd34d;
+      color: #f5d76e;
     }
     .tarjeta-foliador-acceso p {
       margin: 0;
@@ -687,12 +672,10 @@
       transform: translateY(-1px);
     }
 
-    /* ============================================================
-       FORMULARIOS
-       ============================================================ */
+    /* FORMULARIOS */
     .selector-modalidad {
       background: var(--azul-suave);
-      border: 1px solid #bfdbfe;
+      border: 1px solid #bbf7d0;
       border-radius: 12px;
       padding: 20px 22px;
       margin-bottom: 22px;
@@ -730,7 +713,7 @@
       transition: all var(--t-fast) var(--ease);
       font-family: inherit;
     }
-    .btn-modalidad:hover { background: #dbeafe; }
+    .btn-modalidad:hover { background: #dcfce7; }
     .btn-modalidad.seleccionada {
       background: var(--azul);
       color: #fff;
@@ -832,7 +815,7 @@
       border-color: var(--naranja);
       background: #fff;
       box-shadow:
-        0 0 0 3px rgba(234, 88, 12, 0.12),
+        0 0 0 3px rgba(185, 28, 28, 0.14),
         0 0 0 1.5px var(--naranja);
     }
     input:invalid:not(:placeholder-shown):not(:focus) {
@@ -846,7 +829,7 @@
 
     select {
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23475569' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234b5f52' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       padding-right: 36px;
@@ -910,7 +893,7 @@
     .req-item:has(input:checked) {
       border-color: var(--verde);
       background: var(--verde-suave);
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.08);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.08);
     }
     .req-item input[type="checkbox"] {
       width: 18px;
@@ -935,7 +918,7 @@
       border-radius: 9px;
       background: var(--naranja-suave);
       border-left: 3px solid var(--naranja);
-      color: #9a3412;
+      color: #991b1b;
       font-size: 12px;
       font-weight: 600;
     }
@@ -955,7 +938,7 @@
       font-variant-numeric: tabular-nums;
     }
     .tabla-verif th {
-      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      background: linear-gradient(180deg, #f6faf6, #eef5ef);
       font-size: 10.5px;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -997,9 +980,7 @@
     .fundamento-box ul { margin: 8px 0 0; padding-left: 18px; }
     .fundamento-box li { margin-bottom: 5px; }
 
-    /* ============================================================
-       DRIVE / ADJUNTOS
-       ============================================================ */
+    /* DRIVE / ADJUNTOS */
     .drive-box {
       background: var(--fondo);
       border: 1px solid var(--borde);
@@ -1108,9 +1089,7 @@
       font-size: 12px;
     }
 
-    /* ============================================================
-       ACCIONES Y BOTONES
-       ============================================================ */
+    /* ACCIONES Y BOTONES */
     .acciones {
       display: flex;
       gap: 10px;
@@ -1144,11 +1123,11 @@
       color: #fff;
       padding: 14px 20px;
       font-size: 14px;
-      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
     }
     .btn-primario:hover {
       background: linear-gradient(135deg, #22c55e, var(--verde));
-      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.35);
       transform: translateY(-1px);
     }
     .btn-primario:active { transform: translateY(0) scale(0.99); }
@@ -1159,7 +1138,7 @@
       padding: 12px 18px;
       font-size: 13px;
     }
-    .btn-secundario:hover { background: #1e293b; }
+    .btn-secundario:hover { background: #14532d; }
 
     .btn-limpiar {
       background: transparent;
@@ -1174,9 +1153,7 @@
       border-color: #fca5a5;
     }
 
-    /* ============================================================
-       SALIDA
-       ============================================================ */
+    /* SALIDA */
     .salida-box {
       display: none;
       margin-top: 22px;
@@ -1214,9 +1191,9 @@
     .texto-generado {
       width: 100%;
       min-height: 240px;
-      background: #0f172a;
-      color: #e2e8f0;
-      border: 1px solid #1e293b;
+      background: #0b2b1d;
+      color: #e8f0ea;
+      border: 1px solid #14532d;
       border-radius: 10px;
       padding: 16px;
       font-family: var(--font-mono);
@@ -1225,7 +1202,7 @@
       caret-color: var(--naranja);
     }
     .texto-generado::selection {
-      background: rgba(234, 88, 12, 0.35);
+      background: rgba(185, 28, 28, 0.35);
     }
 
     .msg-copiado {
@@ -1236,17 +1213,15 @@
       color: var(--verde);
     }
 
-    /* ============================================================
-       SECCIÓN EN CONSTRUCCIÓN
-       ============================================================ */
+    /* SECCIÓN EN CONSTRUCCIÓN */
     .caja-en-construccion {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #0b2b1d 0%, #14532d 100%);
       color: #ffffff;
       border: 2px solid var(--naranja);
       border-radius: var(--radio);
       padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 10px 28px rgba(11, 43, 29, 0.24);
       animation: aparecer-soft 500ms var(--ease-out);
     }
     .caja-en-construccion .letrero-obra {
@@ -1263,7 +1238,7 @@
     .caja-en-construccion h2 {
       margin: 0 0 10px;
       font-size: 18px;
-      color: #fcd34d;
+      color: #f5d76e;
     }
     .caja-en-construccion p {
       margin: 0 auto 20px;
@@ -1273,13 +1248,11 @@
       color: #e2e8f0;
     }
 
-    /* ============================================================
-       LOGIN
-       ============================================================ */
+    /* LOGIN */
     .login-overlay {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #0b2b1d 0%, #14532d 100%);
       z-index: 10000;
       display: flex;
       align-items: center;
@@ -1298,7 +1271,7 @@
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
     }
     .login-head {
-      background: #0f172a;
+      background: #0b2b1d;
       color: #ffffff;
       padding: 18px 20px;
       border-bottom: 3px solid var(--naranja);
@@ -1315,14 +1288,12 @@
     }
     .login-body { padding: 20px; }
 
-    /* ============================================================
-       MODALES
-       ============================================================ */
+    /* MODALES */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(11, 43, 29, 0.68);
       z-index: 9999;
       align-items: center;
       justify-content: center;
@@ -1343,7 +1314,7 @@
       flex-direction: column;
     }
     .modal-encabezado {
-      background: linear-gradient(135deg, #ea580c, #1e3a8a);
+      background: linear-gradient(135deg, #b91c1c, #14532d);
       color: #ffffff;
       padding: 16px 20px;
       display: flex;
@@ -1393,9 +1364,7 @@
       flex-wrap: wrap;
     }
 
-    /* ============================================================
-       RESPONSIVE
-       ============================================================ */
+    /* RESPONSIVE */
     @media (max-width: 640px) {
       body { padding: 12px 12px 32px; }
       .contenedor { border-radius: 10px; }
@@ -1434,9 +1403,7 @@
       .logo-tonatico-img { width: 44px; height: 44px; }
     }
 
-    /* ============================================================
-       ANIMACIONES Y ACCESIBILIDAD
-       ============================================================ */
+    /* ANIMACIONES Y ACCESIBILIDAD */
     @keyframes fade-in-up {
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -1459,36 +1426,34 @@
       }
     }
 
-    /* ============================================================
-       MODO OSCURO AUTOMÁTICO
-       ============================================================ */
+    /* MODO OSCURO AUTOMÁTICO NAVIDEÑO */
     @media (prefers-color-scheme: dark) {
       :root {
-        --texto: #e2e8f0;
-        --muted: #94a3b8;
-        --muted-suave: #64748b;
-        --borde: #334155;
-        --borde-fuerte: #475569;
-        --fondo: #0b1220;
-        --fondo-alt: #1e293b;
-        --tarjeta: #111e35;
-        --naranja-suave: #2a1810;
-        --naranja-tinte: #7c2d12;
+        --texto: #e8f0ea;
+        --muted: #a3b8a9;
+        --muted-suave: #6b8375;
+        --borde: #2a4033;
+        --borde-fuerte: #3d5a49;
+        --fondo: #07120d;
+        --fondo-alt: #0f231a;
+        --tarjeta: #0b1f16;
+        --naranja-suave: #2a1010;
+        --naranja-tinte: #7f1d1d;
         --verde-suave: #0a2818;
-        --azul-suave: #0c1e3a;
+        --azul-suave: #0c2417;
       }
       body { background: var(--fondo); }
       input, select, textarea,
       .req-item, .tramite-card, .hub-tarjeta,
       .adjunto-card, .inst-card {
-        background: #0f172a;
+        background: #0b1f16;
         color: var(--texto);
       }
       .req-item:has(input:checked) {
-        background: rgba(22, 163, 74, 0.12);
+        background: rgba(21, 128, 61, 0.12);
       }
       .salida-box {
-        background: linear-gradient(180deg, #0f1e15 0%, #0f172a 100%);
+        background: linear-gradient(180deg, #0a1f15 0%, #07120d 100%);
         border-color: #166534;
       }
       .tabla-verif th { background: var(--fondo-alt); }
@@ -1496,9 +1461,7 @@
       .fundamento-box, .drive-box { background: var(--fondo-alt); border-color: var(--borde); }
     }
 
-    /* ============================================================
-       IMPRESIÓN
-       ============================================================ */
+    /* IMPRESIÓN */
     @media print {
       body { background: #fff; padding: 0; }
       .contenedor { box-shadow: none; border: none; }
@@ -1532,7 +1495,7 @@
            target="_blank" rel="noopener noreferrer"
            class="btn-foliador-header"
            aria-label="Descargar APK para Android"
-           style="background: linear-gradient(135deg, #16a34a, #15803d);">
+           style="background: linear-gradient(135deg, #15803d, #14532d);">
           📲 Descargar APK
         </a>
         <button type="button" class="btn-novedades-header"
@@ -1563,7 +1526,7 @@
       <div class="hub-grid">
         <div class="hub-tarjeta hub-tarjeta--admin">
           <div>
-            <span class="hub-badge" style="background:#fff7ed; color:#c2410c;">Área Administrativa</span>
+            <span class="hub-badge" style="background:#fef2f2; color:#991b1b;">Área Administrativa</span>
             <h3>Trámites y Servicios Administrativos</h3>
             <p>Ingreso con usuario y contraseña para trámites 01 a 07, respaldo en Drive, bitácora, UIPPE, Consejos Municipales y correo institucional.</p>
           </div>
@@ -1574,7 +1537,7 @@
 
         <div class="hub-tarjeta hub-tarjeta--cecom">
           <div>
-            <span class="hub-badge" style="background:#eff6ff; color:#1d4ed8;">Área Operativa</span>
+            <span class="hub-badge" style="background:#f0fdf4; color:#15803d;">Área Operativa</span>
             <h3>Portal CECOM</h3>
             <p>Centro de Comando y Coordinación de Operaciones: cambio de turno, consignas, servicios programados, radio operador y Partes de Novedades.</p>
           </div>
@@ -1585,22 +1548,22 @@
 
         <div class="hub-tarjeta hub-tarjeta--asistencias">
           <div>
-            <span class="hub-badge" style="background:#dcfce7; color:#166534;">Control de Turno</span>
+            <span class="hub-badge" style="background:#fdf6dd; color:#8a6d1f;">Control de Turno</span>
             <h3>Portal de Asistencias</h3>
             <p>Registro y consulta de asistencia de turno para el personal operativo y administrativo de la Coordinación.</p>
           </div>
-          <button type="button" class="btn-hub" style="background:var(--verde);" onclick="solicitarAccesoPortal('asistencias')">
+          <button type="button" class="btn-hub" style="background:var(--dorado); color:#0b2b1d;" onclick="solicitarAccesoPortal('asistencias')">
             Entrar al Portal de Asistencias
           </button>
         </div>
 
         <div class="hub-tarjeta hub-tarjeta--ciudadano">
           <div>
-            <span class="hub-badge" style="background:#f1f5f9; color:#0f172a;">Atención Ciudadana</span>
+            <span class="hub-badge" style="background:#eef5ef; color:#0b2b1d;">Atención Ciudadana</span>
             <h3>Portal Ciudadano</h3>
             <p>Consulta pública de información, programas, reglamentos y servicios de Protección Civil, GIR y Bomberos de Tonatico.</p>
           </div>
-          <button type="button" class="btn-hub" style="background:#0f172a;" onclick="solicitarAccesoPortal('ciudadano')">
+          <button type="button" class="btn-hub" style="background:#0b2b1d;" onclick="solicitarAccesoPortal('ciudadano')">
             Entrar al Portal Ciudadano
           </button>
         </div>
@@ -1740,25 +1703,25 @@
         </button>
       </div>
 
-      <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border-color:#16a34a;">
+      <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #064e3b 0%, #0b2b1d 100%); border-color:#d4af37;">
         <div>
           <h3>Descargar Aplicación Android (APK) — Sistema Interno PCGIRyB</h3>
           <p>Instala el paquete APK en dispositivos Android del equipo operativo y administrativo desde Google Drive.</p>
         </div>
         <a href="https://drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j/view"
            target="_blank" rel="noopener noreferrer"
-           class="btn-foliador-card" style="background:#16a34a;"
+           class="btn-foliador-card" style="background:#15803d;"
            aria-label="Descargar APK desde Google Drive">
           📲 Descargar APK
         </a>
       </div>
 
-      <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); border-color:#38bdf8;">
+      <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #7f1d1d 0%, #0b2b1d 100%); border-color:#d4af37;">
         <div>
           <h3>Acceso directo al Sistema Interno de CECOM</h3>
           <p>Cambio de entorno: del Portal de Trámites y Servicios Administrativos al Portal CECOM (área administrativa operativa).</p>
         </div>
-        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-card" style="background:#2563eb;" aria-label="Ir al Portal CECOM">
+        <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-card" style="background:#b91c1c;" aria-label="Ir al Portal CECOM">
           📡 Ir al Portal CECOM
         </button>
       </div>
@@ -1777,9 +1740,7 @@
       </div>
     </div>
 
-    <!-- ============================================================
-         VISTA 01 — OPINIÓN TÉCNICA / TRASLADO DE DOMINIO
-         ============================================================ -->
+    <!-- VISTA 01 -->
     <div id="vistaOpinion" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>¿Qué modalidad de Opinión Técnica vas a trabajar?</h2>
@@ -1966,9 +1927,7 @@
       </form>
     </div>
 
-    <!-- ============================================================
-         VISTA 02 — INSPECCIÓN Y VERIFICACIÓN
-         ============================================================ -->
+    <!-- VISTA 02 -->
     <div id="vistaEvaluacion02" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>02. Inspección y verificación de establecimientos</h2>
@@ -2165,9 +2124,7 @@
       </form>
     </div>
 
-    <!-- ============================================================
-         VISTA 03 — PROGRAMA INTERNO
-         ============================================================ -->
+    <!-- VISTA 03 -->
     <div id="vistaPrograma03" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>03. Validación de Programa Interno de Protección Civil</h2>
@@ -2277,9 +2234,7 @@
       </form>
     </div>
 
-    <!-- ============================================================
-         VISTA 04 — PIROTECNIA
-         ============================================================ -->
+    <!-- VISTA 04 -->
     <div id="vistaPirotecnia04" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>04. Quema y venta de pirotecnia — Respaldo 📂</h2>
@@ -2371,9 +2326,7 @@
       </form>
     </div>
 
-    <!-- ============================================================
-         VISTA 05/06 — MÓDULO OPERATIVO
-         ============================================================ -->
+    <!-- VISTA 05/06 -->
     <div id="vistaOperativo0506" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2 id="tituloModulo0506">Módulo operativo</h2>
@@ -2526,9 +2479,7 @@
       </form>
     </div>
 
-    <!-- ============================================================
-         VISTA 07 — ARBOLADO URBANO
-         ============================================================ -->
+    <!-- VISTA 07 — ARBOLADO URBANO -->
     <div id="vistaArbolado07" class="cuerpo" style="display:none;">
       <div class="selector-modalidad">
         <h2>07. Opinión técnica de arbolado urbano</h2>
