@@ -1580,6 +1580,75 @@
       .salida-box { display: block !important; border: none; padding: 0; }
       .texto-generado { background: #fff; color: #000; border: 1px solid #ccc; }
     }
+  
+    /* ============================================================
+       CONTRASTE DE ALTA LEGIBILIDAD (CLARO Y OSCURO)
+       ============================================================ */
+    .hub-tarjeta h3 {
+      color: #0b2b1d !important;
+    }
+    .tramite-titulo {
+      color: #1c2b22 !important;
+    }
+    .modal-caja {
+      background: #ffffff !important;
+      color: #1e293b !important;
+    }
+    .modal-cuerpo,
+    .modal-cuerpo p,
+    .modal-cuerpo li {
+      color: #1e293b !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hub-tarjeta {
+        background: #0e2419 !important;
+        border-color: #2f523e !important;
+      }
+      .hub-tarjeta h3 {
+        color: #f8fafc !important;
+      }
+      .hub-tarjeta p {
+        color: #cbd5e1 !important;
+      }
+      .tramite-card {
+        background: #0e2419 !important;
+        border-color: #2f523e !important;
+      }
+      .tramite-titulo {
+        color: #f8fafc !important;
+      }
+      .tramite-desc {
+        color: #cbd5e1 !important;
+      }
+      .modal-caja {
+        background: #0e2419 !important;
+        color: #f1f5f9 !important;
+        border-color: #d4af37 !important;
+      }
+      .modal-cuerpo,
+      .modal-cuerpo p,
+      .modal-cuerpo li {
+        color: #f1f5f9 !important;
+      }
+      .modal-cuerpo div[style*="background:#f6faf6"],
+      .modal-cuerpo div[style*="background: #f6faf6"] {
+        background: #163324 !important;
+        border-color: #3b694e !important;
+        color: #f8fafc !important;
+      }
+      .modal-cuerpo div[style*="background:#fef2f2"],
+      .modal-cuerpo div[style*="background: #fef2f2"] {
+        background: #331316 !important;
+        border-color: #7f1d1d !important;
+        color: #fecaca !important;
+      }
+      .modal-pie {
+        background: #091810 !important;
+        border-top-color: #2a4033 !important;
+      }
+    }
+
   </style>
 </head>
 <body>
