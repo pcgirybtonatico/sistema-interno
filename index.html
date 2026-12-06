@@ -1644,6 +1644,16 @@
         color: #fecaca !important;
       }
 
+
+      .modal-cuerpo h3 {
+        color: #f8fafc !important;
+      }
+      .modal-cuerpo div[style*="background:#ffffff"] {
+        background: #0b1f16 !important;
+        border-color: #2f523e !important;
+        color: #e2e8f0 !important;
+      }
+
       .modal-caja #contadorRedireccionSegura {
         color: #f4d03f !important;
       }
@@ -1870,8 +1880,8 @@
               <span class="badge-activo">ACTIVO</span>
             </div>
             <div>
-              <h2 class="tramite-titulo">Control Consejos Municipales de PC, GIR y Bomberos</h2>
-              <p class="tramite-desc">Acceso directo al sistema de sesiones y acuerdos del Consejo Municipal.</p>
+              <h2 class="tramite-titulo">Consejo Municipal de Protección Civil</h2>
+              <p class="tramite-desc">Acceso directo al sistema de sesiones y acuerdos del Consejo Municipal de PC, GIR y Bomberos.</p>
             </div>
           </a>
 
@@ -1919,6 +1929,19 @@
           <button type="button" onclick="abrirAvisoCambioCecom()" class="btn-foliador-card" style="background:#b91c1c;" aria-label="Ir al Portal CECOM">
             📡 Ir al Portal CECOM
           </button>
+        </div>
+
+        <div class="tarjeta-foliador-acceso" style="margin-top:14px; background: linear-gradient(135deg, #14532d 0%, #0b2b1d 100%); border-color:#d4af37;">
+          <div>
+            <h3>🏛️ Acceso directo al Consejo Municipal de Protección Civil</h3>
+            <p>Consulta y gestiona sesiones, actas y acuerdos del Consejo Municipal de Protección Civil, GIR y Bomberos.</p>
+          </div>
+          <a href="https://pcgirybtonatico.github.io/sistema-interno-cmpc/"
+             target="_blank" rel="noopener noreferrer"
+             class="btn-foliador-card" style="background:#15803d;"
+             aria-label="Abrir Consejo Municipal de Protección Civil">
+            🏛️ Abrir Consejo Municipal
+          </a>
         </div>
 
         <div class="tarjeta-foliador-acceso">
@@ -3048,26 +3071,68 @@
     </div>
   </div>
 
-  <!-- VENTANA EMERGENTE: CIRCULAR No. 011 — SEGUNDO PERIODO VACACIONAL 2026 -->
+  <!-- VENTANA EMERGENTE DE AVISOS OFICIALES: SEGUNDO INFORME + CIRCULAR No. 011 -->
   <div id="modalCircular011" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="tituloCircular011">
-    <div class="modal-caja">
+    <div class="modal-caja" style="max-width: 620px;">
       <div class="modal-encabezado">
-        <h2 id="tituloCircular011">📌 CIRCULAR No. 011 · Segundo Periodo Vacacional 2026</h2>
+        <h2 id="tituloCircular011">📢 Avisos Institucionales · Tonatico 2025-2027</h2>
         <button type="button" class="btn-cerrar-modal" onclick="cerrarCircular011()" aria-label="Cerrar">×</button>
       </div>
       <div class="modal-cuerpo">
-        <p style="margin-top:0; font-size:13px;">
-          Se informa a todas y todos los servidores públicos del Ayuntamiento de Tonatico que, con motivo de la programación del <strong>Segundo Periodo Vacacional 2026</strong>, podrán acudir a la <strong>Dirección de Recursos Humanos</strong> para solicitar y entregar su formato de vacaciones dentro del siguiente plazo:
-        </p>
-        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:13px; color:#991b1b; text-align:center;">
-          <strong>Plazo para solicitar y entregar formato:</strong><br>
-          <span style="font-size:14px; font-weight:800; color:#b91c1c;">DEL 30 DE NOVIEMBRE AL 11 DE DICIEMBRE DE 2026</span>
+        <!-- BLOQUE 1: SEGUNDO INFORME DE GOBIERNO MUNICIPAL -->
+        <div style="background:#f6faf6; border:1px solid #c2d3c6; border-left:4px solid #15803d; border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <span style="display:inline-block; background:#15803d; color:#ffffff; font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:999px; letter-spacing:0.4px; text-transform:uppercase;">
+              🏛️ Invitación Oficial · Cabildo
+            </span>
+            <span style="font-size:11.5px; font-weight:700; color:#b91c1c;">
+              Lunes 7 de diciembre · 10:00 h
+            </span>
+          </div>
+
+          <img src="segundo-informe-gobierno.png"
+               alt="Segundo Informe de Gobierno Municipal — Prof. Jorge Hernández Uribe"
+               style="width:100%; max-height:260px; object-fit:contain; border-radius:8px; margin-bottom:10px; display:block;"
+               onerror="this.style.display='none'">
+
+          <h3 style="margin:0 0 6px; font-size:16px; font-weight:800;">
+            Segundo Informe de Gobierno Municipal
+          </h3>
+          <p style="margin:0 0 8px; font-size:13px; line-height:1.5;">
+            Este <strong>lunes 7 de diciembre, a las 10:00 horas</strong>, el Presidente Municipal Constitucional de Tonatico, <strong>Prof. Jorge Hernández Uribe</strong>, rendirá el <strong>Segundo Informe de Gobierno Municipal</strong> en Sesión Solemne de Cabildo.
+          </p>
+          <div style="background:#ffffff; border:1px solid #dfe8e0; border-radius:8px; padding:9px 12px; font-size:12px; color:#1c2b22;">
+            <strong>📺 Transmisión en vivo (10:00 AM) desde los medios oficiales:</strong><br>
+            • <strong>Facebook:</strong> Gobierno Municipal Tonatico 2025-2027<br>
+            • <strong>YouTube:</strong> Gobierno Municipal Tonatico 2025
+          </div>
         </div>
-        <div style="background:#f6faf6; border:1px solid #dfe8e0; border-radius:10px; padding:10px 14px; margin:10px 0; font-size:12.5px;">
-          <strong>Periodo vacacional:</strong> Del <strong>21 de diciembre de 2026</strong> al <strong>5 de enero de 2027</strong>.
-        </div>
-        <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #b91c1c; border-radius:10px; padding:10px 14px; font-size:12.5px; color:#7f1d1d;">
-          <strong>Importante:</strong> En caso de no acudir a solicitar su formato de vacaciones dentro del plazo establecido, se dará por hecho que no tomará su periodo vacacional, por lo que será comisionado(a) a otra área que deberá continuar brindando el servicio.
+
+        <hr style="border:none; border-top:1px dashed #c2d3c6; margin:14px 0;">
+
+        <!-- BLOQUE 2: CIRCULAR No. 011 — SEGUNDO PERIODO VACACIONAL 2026 -->
+        <div>
+          <div style="margin-bottom:8px;">
+            <span style="display:inline-block; background:#b91c1c; color:#ffffff; font-size:10.5px; font-weight:800; padding:3px 10px; border-radius:999px; letter-spacing:0.4px; text-transform:uppercase;">
+              📌 CIRCULAR No. 011 · Recursos Humanos
+            </span>
+          </div>
+          <h3 style="margin:0 0 6px; font-size:15px; font-weight:800;">
+            Segundo Periodo Vacacional 2026
+          </h3>
+          <p style="margin-top:0; font-size:13px;">
+            Se informa a todas y todos los servidores públicos del Ayuntamiento de Tonatico que, con motivo de la programación del <strong>Segundo Periodo Vacacional 2026</strong>, podrán acudir a la <strong>Dirección de Recursos Humanos</strong> para solicitar y entregar su formato de vacaciones dentro del siguiente plazo:
+          </p>
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:12px 14px; margin:10px 0; font-size:13px; color:#991b1b; text-align:center;">
+            <strong>Plazo para solicitar y entregar formato:</strong><br>
+            <span style="font-size:14px; font-weight:800; color:#b91c1c;">DEL 30 DE NOVIEMBRE AL 11 DE DICIEMBRE DE 2026</span>
+          </div>
+          <div style="background:#f6faf6; border:1px solid #dfe8e0; border-radius:10px; padding:10px 14px; margin:10px 0; font-size:12.5px;">
+            <strong>Periodo vacacional:</strong> Del <strong>21 de diciembre de 2026</strong> al <strong>5 de enero de 2027</strong>.
+          </div>
+          <div style="background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #b91c1c; border-radius:10px; padding:10px 14px; font-size:12.5px; color:#7f1d1d;">
+            <strong>Importante:</strong> En caso de no acudir a solicitar su formato de vacaciones dentro del plazo establecido, se dará por hecho que no tomará su periodo vacacional, por lo que será comisionado(a) a otra área que deberá continuar brindando el servicio.
+          </div>
         </div>
       </div>
       <div class="modal-pie">
@@ -3232,6 +3297,12 @@
         abrirAvisoCambioCecom();
       } else if (tipo === 'asistencias') {
         window.location.href = 'https://pcgirybtonatico.github.io/sistema-interno-asistencias/';
+      } else if (tipo === 'consejo') {
+        iniciarRedireccionConCuentaRegresiva(
+          'https://pcgirybtonatico.github.io/sistema-interno-cmpc/',
+          '🏛️ Consejo Municipal de Protección Civil',
+          '<strong>Sesiones y Acuerdos:</strong><br>• Acceso al sistema del Consejo Municipal de Protección Civil, GIR y Bomberos.'
+        );
       } else if (tipo === 'ciudadano') {
         window.location.href = 'https://pcgirybtonatico.github.io/portal-ciudadano/';
       }
