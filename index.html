@@ -1926,7 +1926,7 @@
             <h3>🗂️ Acceso directo al Sistema de Foliado (CMPC-GIRyBT)</h3>
             <p>Consulta, genera o cancela folios oficiales antes o después de registrar expedientes en la nube.</p>
           </div>
-          <a href="https://pcgirybtonatico.github.io/folios-CMPC-GIRyBT/"
+          <a href="https://pcgirybtonatico.github.io/sistema-interno-folios/"
              target="_blank" rel="noopener noreferrer"
              class="btn-foliador-card"
              aria-label="Abrir Sistema de Foliado">
@@ -3231,9 +3231,9 @@
       } else if (tipo === 'cecom') {
         abrirAvisoCambioCecom();
       } else if (tipo === 'asistencias') {
-        window.location.href = 'https://pcgirybtonatico.github.io/asistencias/';
+        window.location.href = 'https://pcgirybtonatico.github.io/sistema-interno-asistencias/';
       } else if (tipo === 'ciudadano') {
-        window.location.href = 'https://pcgirybtonatico.github.io/ciudadano/';
+        window.location.href = 'https://pcgirybtonatico.github.io/portal-ciudadano/';
       }
     }
 
@@ -4516,9 +4516,9 @@
       } else if (tipo === 'cecom') {
         abrirAvisoCambioCecom();
       } else if (tipo === 'asistencias') {
-        window.open('https://pcgirybtonatico.github.io/asistencias-V2.0/', '_blank', 'noopener,noreferrer');
+        window.open('https://pcgirybtonatico.github.io/sistema-interno-asistencias/', '_blank', 'noopener,noreferrer');
       } else if (tipo === 'ciudadano') {
-        window.open('https://pcgirybtonatico.github.io/pctonatico/', '_blank', 'noopener,noreferrer');
+        window.open('https://pcgirybtonatico.github.io/portal-ciudadano/', '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -4695,13 +4695,13 @@
         );
       } else if (tipo === 'asistencias') {
         iniciarRedireccionConCuentaRegresiva(
-          'https://pcgirybtonatico.github.io/asistencias-V2.0/',
+          'https://pcgirybtonatico.github.io/sistema-interno-asistencias/',
           '🕒 Portal de Asistencias',
           '<strong>Control de Turno:</strong><br>• Registro de entrada y salida del personal operativo y administrativo.'
         );
       } else if (tipo === 'ciudadano') {
         iniciarRedireccionConCuentaRegresiva(
-          'https://pcgirybtonatico.github.io/pctonatico/',
+          'https://pcgirybtonatico.github.io/portal-ciudadano/',
           '🌐 Portal Ciudadano',
           '<strong>Atención Ciudadana:</strong><br>• Estás saliendo del panel interno hacia el portal público de PCGIRyB Tonatico.'
         );
@@ -4722,7 +4722,7 @@
         { selector: 'a[href*="UIPPE-PCTONATICO"]', titulo: '📊 UIPPE — Informes Trimestrales', desc: 'Portal de seguimiento y entrega de informes trimestrales ante la UIPPE.' },
         { selector: 'a[href*="/cmpc/"]', titulo: '🏛️ Consejo Municipal de PC, GIR y Bomberos', desc: 'Sistema de control de sesiones, actas y acuerdos del Consejo Municipal.' },
         { selector: 'a[href*="tonatico.gob.mx:2096"]', titulo: '✉️ Correo Institucional (tonatico.gob.mx)', desc: 'Acceso al webmail oficial de la Coordinación Municipal.' },
-        { selector: 'a[href*="folios-CMPC-GIRyBT"]', titulo: '🗂️ Sistema de Foliado (CMPC-GIRyBT)', desc: 'Generación, consulta y cancelación de folios oficiales.' },
+        { selector: 'a[href*="sistema-interno-folios"]', titulo: '🗂️ Sistema de Foliado (CMPC-GIRyBT)', desc: 'Generación, consulta y cancelación de folios oficiales.' },
         { selector: 'a[href*="drive.google.com/file/d/1u7xy3c5vggyI_8qLfDI2ZIpbrMIz760j"]', titulo: '📲 Descarga de APK Android — PCGIRyB', desc: 'Se abrirá Google Drive para descargar el instalador de la aplicación Android.' }
       ];
 
