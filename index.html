@@ -1664,6 +1664,122 @@
       }
     }
 
+  
+    /* ============================================================
+       ESFERAS COLGANTES Y ADORNO NAVIDEÑO EN PORTAL DE BIENVENIDA
+       ============================================================ */
+    .encabezado {
+      position: relative;
+      overflow: visible;
+    }
+    .navidad-esferas-wrap {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6faf6 100%);
+      border-bottom: 1px solid var(--borde);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 0 22px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .esfera-colgante {
+      position: relative;
+      width: 34px;
+      height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: esferaSwing 3.4s ease-in-out infinite;
+    }
+    .esfera-colgante.der {
+      animation-delay: -1.7s;
+    }
+    .esfera-colgante::before {
+      content: '';
+      width: 1.5px;
+      height: 10px;
+      background: #d4af37;
+    }
+    .esfera-tapa {
+      width: 10px;
+      height: 5px;
+      background: linear-gradient(90deg, #b8860b, #f4d03f, #b8860b);
+      border-radius: 2px 2px 0 0;
+      margin-bottom: -1px;
+      z-index: 2;
+    }
+    .esfera-cuerpo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.28), inset 4px 4px 8px rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.16);
+    }
+    .esfera-cuerpo::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      width: 8px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-28deg);
+    }
+    .esfera-cuerpo.roja {
+      background: radial-gradient(circle at 32% 30%, #ef4444, #b91c1c 65%, #7f1d1d 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .esfera-cuerpo.verde {
+      background: radial-gradient(circle at 32% 30%, #22c55e, #15803d 65%, #14532d 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .gorro-santa-centro {
+      position: relative;
+      margin-top: 2px;
+      font-size: 24px;
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+    .franja-bastones-navidad {
+      height: 8px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626 0px,
+        #dc2626 10px,
+        #ffffff 10px,
+        #ffffff 20px
+      );
+      border-bottom: 1px solid rgba(185, 28, 28, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes esferaSwing {
+      0%, 100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(4deg); }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .navidad-esferas-wrap {
+        background: linear-gradient(180deg, #0b1f16 0%, #07120d 100%);
+        border-bottom-color: #2a4033;
+      }
+      .franja-bastones-navidad {
+        background: repeating-linear-gradient(
+          -45deg,
+          #b91c1c 0px,
+          #b91c1c 10px,
+          #e2e8f0 10px,
+          #e2e8f0 20px
+        );
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1719,6 +1835,19 @@
         <span id="migajaTexto" class="migaja">Menú general</span>
       </div>
       <div id="avisoRolLectura" class="aviso-rol-lectura"></div>
+
+      <div class="navidad-esferas-wrap" aria-hidden="true">
+        <div class="esfera-colgante izq">
+          <div class="esfera-tapa"></div>
+          <div class="esfera-cuerpo roja"></div>
+        </div>
+        <div class="gorro-santa-centro">🎅</div>
+        <div class="esfera-colgante der">
+          <div class="esfera-tapa"></div>
+          <div class="esfera-cuerpo verde"></div>
+        </div>
+      </div>
+      <div class="franja-bastones-navidad" aria-hidden="true"></div>
 
       <!-- PORTADA / HUB PRINCIPAL -->
       <section id="vistaHubPortales" class="hub-portada">
