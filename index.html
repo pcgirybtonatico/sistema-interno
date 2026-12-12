@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./logo-proteccion-civil.png">
-  <title>Sistema Interno — PCGIRyB Tonatico</title>
+  <title>Sistema Interno — PCGIRyB Tonatico · Edición Navideña</title>
   <style>
     /* ============================================================
        SISTEMA DE DISEÑO v2.1 — PCGIRyB Tonatico — NAVIDEÑO
@@ -1831,186 +1831,119 @@
       100% { filter: brightness(1.35) drop-shadow(0 0 16px rgba(255, 255, 255, 0.9)); transform: scale(1.03); }
     }
 
-
-
+  
     /* ============================================================
-       REFINAMIENTO VISUAL — ESTÉTICA INSTITUCIONAL ROBUSTA
-       Capa exclusivamente visual: conserva la estructura y lógica.
+       PINO NAVIDEÑO CON LUCES Y LETRERO EN PANTALLA DE BIENVENIDA
        ============================================================ */
-    :root {
-      --naranja: #17633f;
-      --naranja-oscuro: #104c30;
-      --naranja-suave: #edf6f0;
-      --naranja-tinte: #bdd9c6;
-      --azul: #174b3a;
-      --azul-oscuro: #103829;
-      --azul-suave: #f1f6f2;
-      --verde: #17633f;
-      --verde-oscuro: #104c30;
-      --verde-suave: #e8f3eb;
-      --dorado: #b18a43;
-      --dorado-claro: #e0c27d;
-      --dorado-oscuro: #80652f;
-      --oscuro: #102a20;
-      --texto: #1d3027;
-      --muted: #56675d;
-      --muted-suave: #7e9185;
-      --borde: #d8e2da;
-      --borde-fuerte: #b9cabe;
-      --fondo: #f2f5f2;
-      --fondo-alt: #e9efea;
-      --tarjeta: #ffffff;
-      --sombra-xs: 0 1px 2px rgba(16, 42, 32, .06);
-      --sombra-sm: 0 2px 5px rgba(16, 42, 32, .07);
-      --sombra: 0 3px 8px rgba(16, 42, 32, .08), 0 12px 24px rgba(16, 42, 32, .06);
-      --sombra-md: 0 6px 14px rgba(16, 42, 32, .10), 0 18px 34px rgba(16, 42, 32, .08);
-      --sombra-lg: 0 10px 24px rgba(16, 42, 32, .12), 0 28px 52px rgba(16, 42, 32, .09);
-      --sombra-naranja: 0 5px 14px rgba(16, 76, 48, .17), 0 0 0 1px rgba(23, 99, 63, .12);
-      --sombra-azul: 0 5px 14px rgba(16, 76, 48, .17), 0 0 0 1px rgba(23, 99, 63, .12);
-      --sombra-dorada: 0 4px 14px rgba(177, 138, 67, .18);
-      --radio-sm: 7px;
-      --radio: 11px;
-      --radio-lg: 14px;
-    }
-
-    body {
-      padding: 28px 18px 48px;
+    .pino-bienvenida-box {
+      margin: 18px auto 6px;
+      padding: 20px 16px 18px;
+      border-radius: 16px;
       background:
-        linear-gradient(135deg, rgba(16, 56, 41, .035) 25%, transparent 25%) 0 0 / 22px 22px,
-        linear-gradient(315deg, rgba(16, 56, 41, .025) 25%, transparent 25%) 0 0 / 22px 22px,
-        #edf2ee;
-      color: var(--texto);
+        radial-gradient(circle at 50% 25%, rgba(252, 211, 77, 0.22), transparent 55%),
+        linear-gradient(180deg, #0b2b1d 0%, #071a11 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 10px 26px rgba(11, 43, 29, 0.18), inset 0 0 24px rgba(212, 175, 55, 0.08);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    .snow-layer, .christmas-lights, .navidad-esferas-wrap,
-    .franja-bastones-navidad, .pill-navidad { display: none !important; }
-    .contenedor {
-      max-width: 1000px;
-      border: 1px solid #cdd9d0;
-      border-radius: 12px;
-      box-shadow: 0 8px 22px rgba(16, 42, 32, .10), 0 1px 3px rgba(16, 42, 32, .06);
+    .pino-escena {
+      position: relative;
+      width: 210px;
+      height: 225px;
+      margin: 0 auto 10px;
     }
-    .encabezado {
-      background: linear-gradient(118deg, #102f23 0%, #174a35 58%, #1e5a40 100%);
-      padding: 22px 26px;
-      border-bottom: 3px solid #b18a43;
+    .pino-estrella {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      line-height: 1;
+      z-index: 5;
+      filter: drop-shadow(0 0 10px rgba(252, 211, 77, 0.95));
+      animation: estrellaBrillo 1.8s ease-in-out infinite alternate;
     }
-    .encabezado::before { display: none; }
-    .logo-tonatico-img {
-      border-radius: 10px;
-      border: 2px solid rgba(255,255,255,.7);
-      box-shadow: 0 2px 8px rgba(0,0,0,.22);
+    .pino-copa {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-style: solid;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
     }
-    .etiqueta {
-      color: #d8c28f;
-      letter-spacing: .12em;
+    .pino-copa--1 {
+      top: 24px;
+      border-width: 0 42px 58px 42px;
+      border-color: transparent transparent #15803d transparent;
+      z-index: 4;
     }
-    .encabezado h1 { font-size: 21px; letter-spacing: -.02em; }
-    .encabezado p { color: #d4e0d8; }
-    .btn-foliador-header, .btn-novedades-header, .btn-cerrar-sesion {
-      border-radius: 7px;
-      box-shadow: none;
+    .pino-copa--2 {
+      top: 58px;
+      border-width: 0 64px 72px 64px;
+      border-color: transparent transparent #166534 transparent;
+      z-index: 3;
     }
-    .btn-foliador-header {
-      background: #f7f8f6;
-      color: #174b35;
-      border: 1px solid rgba(255,255,255,.72);
+    .pino-copa--3 {
+      top: 100px;
+      border-width: 0 88px 84px 88px;
+      border-color: transparent transparent #14532d transparent;
+      z-index: 2;
     }
-    .btn-foliador-header:hover { background: #e8efe9; color: #103829; box-shadow: none; }
-    .btn-novedades-header {
-      background: rgba(255,255,255,.08);
-      border-color: rgba(255,255,255,.32);
-      color: #f6f8f6;
+    .pino-tronco {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 28px;
+      background: linear-gradient(90deg, #5c2d0c, #854d0e, #451a03);
+      border-radius: 4px;
+      z-index: 1;
     }
-    .btn-novedades-header:hover { background: rgba(255,255,255,.17); box-shadow: none; }
-    .sesion-pill {
-      background: rgba(255,255,255,.10);
-      color: #f5e7bf;
-      border-color: rgba(224,194,125,.45);
+    .pino-luz {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      z-index: 6;
+      animation: luzPinoDestello 1.4s ease-in-out infinite;
     }
-    .barra-nav { background: #f6f8f6; }
-    .hub-portada { background: #f7f9f7; padding: 30px 28px 34px; }
-    .hub-encabezado { margin-bottom: 24px; }
-    .hub-encabezado .etiqueta { color: #6b7e71; }
-    .hub-encabezado h2 { color: #153a2a; font-size: 24px; }
-    .hub-grid { gap: 16px; }
-    .hub-tarjeta {
-      border: 1px solid #d6e0d8;
-      border-radius: 11px;
-      padding: 22px;
-      box-shadow: 0 2px 6px rgba(16,42,32,.055);
-    }
-    .hub-tarjeta::before { height: 3px; }
-    .hub-tarjeta--admin, .hub-tarjeta--cecom,
-    .hub-tarjeta--asistencias, .hub-tarjeta--ciudadano { border-color: #d6e0d8; }
-    .hub-tarjeta--admin::before,
-    .hub-tarjeta--cecom::before,
-    .hub-tarjeta--asistencias::before,
-    .hub-tarjeta--ciudadano::before { background: linear-gradient(90deg,#174b35,#b18a43); }
-    .hub-tarjeta:hover,
-    .hub-tarjeta--admin:hover,
-    .hub-tarjeta--cecom:hover,
-    .hub-tarjeta--asistencias:hover { transform: translateY(-2px); box-shadow: var(--sombra-md); }
-    .hub-badge { background: #edf3ee !important; color: #315743 !important; }
-    .hub-badge::before { color: #588268; }
-    .hub-tarjeta h3 { color: #173a2a; font-size: 16px; }
-    .btn-hub {
-      background: #174b35 !important;
-      border: 1px solid #103d2b;
-      border-radius: 7px;
-      box-shadow: none;
-    }
-    .btn-hub:hover { background: #103d2b !important; box-shadow: 0 4px 10px rgba(16,76,48,.18); }
-    .cuerpo { padding: 28px; }
-    .tramite-card, .inst-card {
-      border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(16,42,32,.05);
-    }
-    .tramite-card { border-left-color: #1c6844; }
-    .tramite-card::after { border-color: #1c6844; }
-    .tramite-card:hover {
-      border-color: #b8d0bf;
-      border-left-color: #104c30;
-      background: #f3f8f4;
-      box-shadow: var(--sombra-sm);
-    }
-    .tramite-num { background: #174b35; border-radius: 5px; }
-    .tramite-card:hover .tramite-num { background: #103829; }
-    .inst-card { border-color: #d6e0d8; border-left-color: #174b35; }
-    .inst-card:hover { background: #f3f8f4; border-color: #b8d0bf; border-left-color: #104c30; }
-    .tarjeta-foliador-acceso {
-      background: linear-gradient(115deg, #133b2a, #1b5138);
-      border: 1px solid #b18a43;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(16,42,32,.12);
-    }
-    .tarjeta-foliador-acceso h3 { color: #f0dfb2; }
-    .btn-foliador-card { background: #f4f6f3; color: #174b35; border-radius: 7px; }
-    .btn-foliador-card:hover { background: #e6ede7; }
-    .selector-modalidad { box-shadow: none; }
-    .seccion-titulo { color: #174b35; }
-    .seccion-titulo::before { background: #b18a43; }
-    input:focus, select:focus, textarea:focus {
-      border-color: #367653;
-      box-shadow: 0 0 0 3px rgba(54,118,83,.14);
-    }
-    .btn-gps { background: #174b35; border-radius: 7px; }
-    .btn-gps:hover { background: #103829; box-shadow: var(--sombra-sm); }
-    .req-item:has(input:checked) { border-color: #6c9b7a; background: #edf6f0; box-shadow: 0 0 0 2px rgba(23,99,63,.07); }
-    .tabla-verif th { background: #edf2ee; }
+    .pino-luz--dorada { background: #fde047; box-shadow: 0 0 10px 2px #fde047; }
+    .pino-luz--roja   { background: #f87171; box-shadow: 0 0 10px 2px #ef4444; animation-delay: 0.35s; }
+    .pino-luz--azul   { background: #38bdf8; box-shadow: 0 0 10px 2px #0ea5e9; animation-delay: 0.7s; }
+    .pino-luz--verde  { background: #4ade80; box-shadow: 0 0 10px 2px #22c55e; animation-delay: 1.05s; }
 
-    @media (max-width: 640px) {
-      body { padding: 10px 8px 24px; }
-      .encabezado { padding: 18px 16px; gap: 12px; }
-      .header-left { min-width: 0; }
-      .logo-tonatico-img { width: 48px; height: 48px; }
-      .encabezado h1 { font-size: 18px; }
-      .header-actions { width: 100%; }
-      .hub-portada { padding: 22px 16px 24px; }
-      .hub-encabezado h2 { font-size: 21px; }
-      .cuerpo { padding: 20px 16px; }
+    .pino-letrero {
+      margin-top: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 208, 63, 0.35);
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .pino-letrero-titulo {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #f4d03f;
+      letter-spacing: 0.2px;
+      text-shadow: 0 2px 10px rgba(244, 208, 63, 0.35);
+    }
+    .pino-letrero-sub {
+      margin-top: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.6px;
+    }
+    @keyframes estrellaBrillo {
+      0%   { transform: translateX(-50%) scale(0.95); filter: drop-shadow(0 0 6px rgba(252, 211, 77, 0.7)); }
+      100% { transform: translateX(-50%) scale(1.12); filter: drop-shadow(0 0 16px rgba(255, 255, 255, 1)); }
+    }
+    @keyframes luzPinoDestello {
+      0%, 100% { opacity: 0.35; transform: scale(0.82); }
+      50%      { opacity: 1;    transform: scale(1.25); }
     }
 
   </style>
@@ -2026,7 +1959,7 @@
         <div class="header-left">
           <img src="logo-proteccion-civil.png" alt="Logo Protección Civil Tonatico" class="logo-tonatico-img" onerror="this.style.display='none'">
           <div class="brand-text">
-            <span class="etiqueta">Sistema Interno · Protección Civil</span>
+            <span class="etiqueta">Sistema Interno · Edición Navideña</span>
             <h1>PCGIRyB Tonatico</h1>
             <p>Panel interno de trámites y servicios · Protección Civil, GIR y Bomberos</p>
           </div>
@@ -2086,8 +2019,38 @@
       <section id="vistaHubPortales" class="hub-portada">
         <div class="hub-encabezado">
           <span class="etiqueta">CMPC-GIRyBT Tonatico · Acceso Unificado</span>
-          <h2>Selecciona el portal al que deseas ingresar</h2>
+          <h2>🎄 Selecciona el portal al que deseas ingresar 🎁</h2>
           <p>Cada acceso te indicará a qué portal vas a entrar antes de abrirlo para evitar confusiones entre áreas administrativas y operativas.</p>
+        </div>
+
+        <div class="pino-bienvenida-box" aria-label="Pino navideño con luces y felicitación decembrina 2026">
+          <div class="pino-escena" aria-hidden="true">
+            <div class="pino-estrella">⭐</div>
+            <div class="pino-copa pino-copa--1"></div>
+            <div class="pino-copa pino-copa--2"></div>
+            <div class="pino-copa pino-copa--3"></div>
+            <div class="pino-tronco"></div>
+
+            <!-- Luces encendidas en el pino -->
+            <span class="pino-luz pino-luz--roja" style="top:56px; left:92px;"></span>
+            <span class="pino-luz pino-luz--dorada" style="top:68px; left:114px;"></span>
+            <span class="pino-luz pino-luz--azul" style="top:86px; left:78px;"></span>
+            <span class="pino-luz pino-luz--dorada" style="top:96px; left:105px;"></span>
+            <span class="pino-luz pino-luz--roja" style="top:104px; left:130px;"></span>
+            <span class="pino-luz pino-luz--verde" style="top:126px; left:64px;"></span>
+            <span class="pino-luz pino-luz--dorada" style="top:132px; left:94px;"></span>
+            <span class="pino-luz pino-luz--azul" style="top:138px; left:122px;"></span>
+            <span class="pino-luz pino-luz--roja" style="top:144px; left:146px;"></span>
+            <span class="pino-luz pino-luz--dorada" style="top:164px; left:52px;"></span>
+            <span class="pino-luz pino-luz--verde" style="top:168px; left:82px;"></span>
+            <span class="pino-luz pino-luz--roja" style="top:172px; left:112px;"></span>
+            <span class="pino-luz pino-luz--dorada" style="top:170px; left:140px;"></span>
+            <span class="pino-luz pino-luz--azul" style="top:166px; left:162px;"></span>
+          </div>
+          <div class="pino-letrero">
+            <div class="pino-letrero-titulo">🎄 Felices Fiestas Decembrinas 2026 🎄</div>
+            <div class="pino-letrero-sub">CMPCGIRyB Tonatico</div>
+          </div>
         </div>
 
         <div class="hub-grid">
@@ -3394,7 +3357,7 @@
           <li><strong>🗂️ Foliado arriba en servicios</strong> — Acceso directo al Sistema de Foliado ubicado en la parte superior dentro de Trámites y Servicios.</li>
           <li><strong>💼 Aguinaldo y prima vacacional + Circular No. 011</strong> — Aviso institucional de firmas y depósitos condicionados, junto con el aviso del Segundo Periodo Vacacional 2026.</li>
           <li><strong>🔗 Rutas actualizadas</strong> — Enlaces puestos al día para Asistencias, Portal Ciudadano, Folios, UIPPE y Consejo Municipal.</li>
-          <li><strong>🎄 Esferas colgantes y Drive</strong> — Adorno navideño en la portada de bienvenida y bloqueo de duplicados al subir archivos a Drive.</li>
+          <li><strong>🎄 Pino con luces y bienvenida limpia</strong> — Se retiró el anuncio emergente inicial y se colocó el pino navideño iluminado con el letrero Felices Fiestas Decembrinas 2026 · CMPCGIRyB Tonatico en el portal interno.</li>
         </ul>
       </div>
       <div class="modal-pie">
@@ -5110,7 +5073,6 @@
         }
       });
 
-      setTimeout(() => { abrirCircular011(); }, 250);
     });
 
     /* ============================================================
